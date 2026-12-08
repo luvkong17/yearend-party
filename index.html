@@ -213,8 +213,11 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
 @media(max-width:860px){.groups{grid-template-columns:minmax(0,1fr);max-width:480px;margin:0 auto}.tickets.n2{grid-template-columns:minmax(0,1fr)}}
 [hidden]{display:none!important}
 .glow{animation:gl 5s ease-in-out infinite}
+.pulse{opacity:var(--o);animation:pl 5s ease-in-out infinite}
+@keyframes pl{0%,100%{opacity:calc(var(--o) * .08)}50%{opacity:var(--o)}}
+.hero.photo #back{mix-blend-mode:screen}
 @keyframes gl{0%,100%{opacity:var(--o)}50%{opacity:calc(var(--o) * .45)}}
-@media(prefers-reduced-motion:reduce){.glow{animation:none}.entry{transition:none}}
+@media(prefers-reduced-motion:reduce){.glow,.pulse{animation:none}.entry{transition:none}}
 @media(max-width:600px){.heroFrame i{width:28px;height:28px}}
 /* 휴대폰: 컴퓨터 화면처럼 카드 주변으로 배경이 넉넉히 보이도록 첫 화면 카드를 작게 */
 @media(max-width:600px){
@@ -475,12 +478,13 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
     </defs>`;
     // 뒤쪽: 사진 속 보케가 숨 쉬듯 밝아졌다 어두워지고, 흐린 보케 몇 개가 더 떠 있다
     let b = defs;
-    for (const q of img.b) { const [x, y] = P(q); b += bokeh(x, y, q[2] * k * 1.05, q[3], (0.35 + rnd() * 0.25).toFixed(2), 'p1'); }
-    const n = W <= 600 ? 10 : 14;
+    // 밝아졌다 흐려지는 보케 (예전 화면처럼 화면 곳곳에서 숨 쉬듯 깜빡임)
+    const pulse = (x, y, r, c, o, blur) =>
+      `<circle class="pulse" style="--o:${o};animation-duration:${(3.5 + rnd() * 3).toFixed(2)}s;animation-delay:-${(rnd() * 6).toFixed(2)}s" cx="${x}" cy="${y}" r="${r}" fill="${c}" filter="url(#${blur})"/>`;
+    for (const q of img.b) { const [x, y] = P(q); b += pulse(x, y, q[2] * k * 1.15, q[3], (0.55 + rnd() * 0.3).toFixed(2), 'p1'); }
+    const n = W <= 600 ? 24 : Math.round(Math.min(34, W * H / 26000));
     for (let i = 0; i < n; i++) {
-      const edge = i % 2 ? rnd() * 0.22 : 0.78 + rnd() * 0.22;
-      const x = W / H <= 1 ? rnd() * W : edge * W, y = W / H <= 1 ? edge * H : rnd() * H;
-      b += bokeh(x, y, S * (0.02 + rnd() * 0.035), warm[Math.floor(rnd() * warm.length)], (0.12 + rnd() * 0.2).toFixed(2), 'p2');
+      b += pulse(rnd() * W, rnd() * H, S * (0.025 + rnd() * 0.05), warm[Math.floor(rnd() * warm.length)], (0.3 + rnd() * 0.35).toFixed(2), 'p2');
     }
     back.setAttribute('viewBox', `0 0 ${W} ${H}`);
     back.innerHTML = b;
