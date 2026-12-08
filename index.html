@@ -84,6 +84,8 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
   font-size:17px;font-weight:700;text-decoration:none;
   box-shadow:0 10px 24px -10px rgba(0,0,0,.6),0 0 24px -6px rgba(243,162,90,.55);transition:transform .2s,box-shadow .2s}
 .entry svg{width:20px;height:20px}
+.inviteDday{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:24px 0 0;font-size:15px;color:var(--ink)}
+.inviteDday+.entry{margin-top:20px}
 .entry:hover{transform:translateY(-2px);box-shadow:0 14px 30px -10px rgba(0,0,0,.6),0 0 32px -4px rgba(243,162,90,.7)}
 .entry:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 
@@ -218,6 +220,9 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
   #viewInvite .eventFacts div{grid-template-columns:3.4em 1fr}
   #viewInvite .eventFacts dd{font-size:15px}
   #viewInvite .eventFacts .addr{font-size:13px}
+  #viewInvite .inviteDday{margin-top:16px;font-size:13px;gap:8px}
+  #viewInvite .inviteDday .dday{font-size:12px;padding:3px 11px}
+  #viewInvite .inviteDday+.entry{margin-top:14px}
   #viewInvite .entry{margin-top:22px;min-height:46px;padding:0 24px;font-size:15px}
   #viewInvite .entry svg{width:18px;height:18px}
 
@@ -293,6 +298,7 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
         <div><dt>일시</dt><dd><time datetime="2026-12-29">2026.12.29 화요일</time></dd></div>
         <div><dt>장소</dt><dd>한남 북엇국<small class="addr">서울 용산구 독서당로 65-7</small></dd></div>
       </dl>
+      <p class="inviteDday" id="inviteDday" hidden><span class="dday" id="inviteDdayBadge"></span><span id="inviteDdayText"></span></p>
       <a class="entry" href="#login">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
         입장하기
@@ -489,6 +495,12 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
       document.getElementById('whoRole').hidden = session.role !== 'admin';
       renderProgram();
       if (session.role === 'admin') showDraw();
+    }
+    if (view === 'invitation') {
+      const left = daysLeft();
+      document.getElementById('inviteDday').hidden = left < 0;
+      document.getElementById('inviteDdayBadge').textContent = left > 0 ? 'D-' + left : 'D-DAY';
+      document.getElementById('inviteDdayText').textContent = left > 0 ? '12월 28일까지 미리 준비해 주세요' : '오늘은 송년의밤! 모두 입장해 주세요';
     }
     window.scrollTo(0, 0);
     if (view === 'login') nameIn.focus({ preventScroll: true });
