@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2026 글앤그림 송년의밤 연말파티</title>
-<meta name="claude:search" content="연말 송년회 초대장 한 장짜리 페이지. 행사 제목, 일시, 장소와 입장하기 버튼이 와인색 카드 안에 담겨 있고, 행사 전에는 확인하기 버튼이 준비 안내 공지 화면을 열고, 당일에는 입장하기를 누르면 이름과 4자리 입장 코드를 넣는 같은 디자인의 입장 카드가 열리고, 입장하면 파티 프로그램이 나오는데, 행사 전에는 D-day와 함께 드레스코드·선물 교환 준비 안내와 체크리스트를, 행사 당일에는 진행 순서를 티켓 카드로 보여준다. 운영자는 선물 뽑기 도구를 쓸 수 있다. 뒤로는 어두운 숲빛 밤에 전나무 가지와 따뜻한 보케 조명이 번진다. 본문은 하나의 글꼴로 통일되어 있고, Year-end Party 장식 문구만 뾰족한 펜 필기체다. 크리스마스 파티 초대장, 이벤트 안내 카드.">
+<meta name="claude:search" content="연말 송년회 초대장 한 장짜리 페이지. 행사 제목, 일시, 장소와 입장하기 버튼이 와인색 카드 안에 담겨 있고, 행사 전에는 확인하기 버튼이 준비 안내 공지 화면을 열고, 당일에는 입장하기를 누르면 이름과 4자리 입장 코드를 넣는 같은 디자인의 입장 카드가 열리고, 입장하면 파티 프로그램이 나오는데, 행사 전에는 D-day와 함께 드레스코드·선물 교환 준비 안내를, 행사 당일에는 진행 순서를 티켓 카드로 보여준다. 운영자는 선물 뽑기 도구를 쓸 수 있다. 뒤로는 어두운 숲빛 밤에 전나무 가지와 따뜻한 보케 조명이 번진다. 본문은 하나의 글꼴로 통일되어 있고, Year-end Party 장식 문구만 뾰족한 펜 필기체다. 크리스마스 파티 초대장, 이벤트 안내 카드.">
 <meta name="description" content="우리의 한 페이지 · 글앤그림 송년회 초대장과 이벤트 안내">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,7 +47,7 @@ body{margin:0;color:var(--ink);overflow-x:clip;background:var(--bg);
 @media (max-aspect-ratio:1/1){.photoBg{background-image:url(bg-tall.webp)}}
 .hero.photo .photoBg{opacity:1}
 /* 스크롤이 긴 페이지에서도 사진·보케가 화면에 고정되도록 */
-.hero.photo .photoBg,.hero.photo .scene{position:fixed}
+.hero.photo .photoBg,.hero.photo .scene{position:fixed;inset:0 auto auto 0;width:100%;height:100vh;height:100lvh}
 /* 글이 많은 공지·프로그램 화면은 사진 위에 옅은 어둠을 깔아 글씨를 또렷하게 */
 .photoBg::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity .6s ease;
   background:radial-gradient(90% 70% at 50% 40%,rgba(6,14,11,.5),rgba(6,14,11,.2) 75%)}
@@ -358,7 +358,7 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
       <h1 id="noticeTitle">송년의밤 미리 알림</h1>
     </header>
     <div class="phase"><span class="dday" id="noticeDday"></span><span>12월 28일까지 미리 준비해 주세요</span></div>
-    <p class="noticeLead">12월 29일(화) 한남 북엇국에서 만나요. 아래 카드를 눌러 준비할 것을 확인하고, 다 준비하면 체크해 두세요.</p>
+    <p class="noticeLead">12월 29일(화) 한남 북엇국에서 만나요. 아래 카드를 눌러 준비할 것을 확인해 주세요.</p>
     <div class="groups" id="noticeGroups"></div>
     <p class="noticeFoot">당일에는 첫 화면의 <b>입장하기</b>로 파티 프로그램에 들어올 수 있어요. · <a href="#login">운영자 로그인</a></p>
   </section>
@@ -631,15 +631,15 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
       prep: { card: '내 착장에 글앤그림 작품 하나를 숨겨주세요.',
         desc: '글앤그림 작품을 떠올리게 하는 색깔이나 소품을 하나만 더해 주세요. 옷장에 있는 옷, 양말, 액세서리로도 충분합니다. 당일에는 서로 어떤 작품인지 맞혀보고, ‘듣고 보니 제일 그럴듯한 착장’도 뽑아볼게요!',
         note: '준비 마감 · 12월 28일(월)까지',
-        checks: ['떠올릴 글앤그림 작품 정하기', '작품을 닮은 색깔이나 소품 고르기', '29일에 입고 올 착장 준비 끝'] },
+        chip: '12.28까지 준비' },
       party: { card: '서로의 착장 속 작품을 맞히고, 베스트 착장을 뽑아요.',
         desc: '오늘 착장에 숨긴 글앤그림 작품을 서로 맞혀보세요. 설명을 듣고 나면 ‘듣고 보니 제일 그럴듯한 착장’을 함께 뽑아요!', note: '' } },
     gift: { en: 'Gift Exchange', ko: '선물 교환', tone: '#1d3a2c',
       art: '<path d="M13 29h38v27H13z"/><path d="M10 21h44v8H10z"/><path d="M32 21v35"/><path d="M32 21c-5-9-15-8-12-2 2 3 8 2 12 2z"/><path d="M32 21c5-9 15-8 12-2-2 3-8 2-12 2z"/>',
       prep: { card: '뽑기로 만난 동료에게 작은 선물',
         desc: '사전에 뽑기로 선물 받을 분을 정할 예정입니다. 뽑은 분에게 어울릴 만한 선물을 2만~3만 원대로 준비해 주세요. 포장에는 받는 분 이름만 적어주시고, 누가 준비했는지는 당일 공개할 때까지 비밀이에요.',
-        note: '받을 분은 운영진이 따로 알려드려요 · 준비 마감 12월 28일(월)까지',
-        checks: ['운영진에게 받을 분 전달받기', '2만~3만 원대 선물 준비하기', '포장에 받는 분 이름만 적기'] },
+        note: '준비 마감 · 12월 28일(월)까지',
+        chip: '12.28까지 준비' },
       party: { card: '준비한 선물을 전하고, 누가 준비했는지 공개해요.',
         desc: '포장에 적힌 이름대로 선물을 전해 주세요. 마지막으로 누가 누구의 선물을 준비했는지 공개합니다!', note: '' } },
     quiz: { en: 'Golden Bell', ko: '퀴즈 - 도전! 글앤그림 골든벨', tone: '#4a3416',
