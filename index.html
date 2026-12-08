@@ -46,6 +46,12 @@ body{margin:0;color:var(--ink);overflow-x:clip;background:var(--bg);
   background:#0d1f18 url(bg-wide.webp) center/cover no-repeat}
 @media (max-aspect-ratio:1/1){.photoBg{background-image:url(bg-tall.webp)}}
 .hero.photo .photoBg{opacity:1}
+/* 스크롤이 긴 페이지에서도 사진·보케가 화면에 고정되도록 */
+.hero.photo .photoBg,.hero.photo .scene{position:fixed}
+/* 글이 많은 공지·프로그램 화면은 사진 위에 옅은 어둠을 깔아 글씨를 또렷하게 */
+.photoBg::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity .6s ease;
+  background:radial-gradient(90% 70% at 50% 40%,rgba(6,14,11,.5),rgba(6,14,11,.2) 75%)}
+.hero.wide .photoBg::after{opacity:1}
 
 .card{position:relative;z-index:0;width:min(560px,100%);background:var(--card);
   border:1px solid var(--line);border-radius:6px;
@@ -573,7 +579,6 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
     program.hidden = view !== 'program';
     notice.hidden = view !== 'notice';
     hero.classList.toggle('wide', view === 'program' || view === 'notice');
-    hero.classList.toggle('photo', view === 'invitation');
     if (view === 'notice') renderNotice();
     if (view === 'program') {
       document.getElementById('whoName').textContent = session.name;
