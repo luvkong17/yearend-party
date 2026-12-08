@@ -41,6 +41,11 @@ body{margin:0;color:var(--ink);overflow-x:clip;background:var(--bg);
     linear-gradient(160deg,#16302a,#0b1412 55%,#0a0f0e)}
 .scene{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
 .front{z-index:1}
+/* 첫 화면 사진 배경 (가로·세로 이미지를 화면 비율에 맞춰 사용) */
+.photoBg{position:absolute;inset:0;z-index:-2;pointer-events:none;opacity:0;transition:opacity .6s ease;
+  background:#0d1f18 url(bg-wide.webp) center/cover no-repeat}
+@media (max-aspect-ratio:1/1){.photoBg{background-image:url(bg-tall.webp)}}
+.hero.photo .photoBg{opacity:1}
 
 .card{position:relative;z-index:0;width:min(560px,100%);background:var(--card);
   border:1px solid var(--line);border-radius:6px;
@@ -291,7 +296,8 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
 </style>
 </head>
 <body>
-<main class="hero cover" id="invitation">
+<main class="hero cover photo" id="invitation">
+  <div class="photoBg" aria-hidden="true"></div>
   <svg class="scene" id="back" aria-hidden="true"></svg>
   <div class="card" id="viewInvite">
     <div class="heroFrame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -436,8 +442,56 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
   const bokeh = (x, y, r, c, o, blur) =>
     `<circle class="glow" style="--o:${o};animation-delay:-${(rnd() * 5).toFixed(2)}s" cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity="${o}" filter="url(#${blur})"/>`;
 
+  // 사진 속 전구(l)와 보케(b) 위치: 원본 이미지 좌표 [x, y, 반지름, 색]
+  const PHOTO = {
+    wide: { w: 1672, h: 941,
+      l: [[1181,103],[1405,133],[1520,6],[1612,116],[1659,258]],
+      b: [[83,178,48,'#e0574a'],[235,115,34,'#fde3ad'],[175,25,30,'#f6c27a'],[160,315,26,'#e0574a'],[155,610,40,'#f3a25a'],
+          [460,25,40,'#f6c27a'],[700,10,40,'#e0574a'],[1575,725,45,'#fde3ad'],[1490,740,40,'#f3a25a'],[1612,815,40,'#f6c27a'],
+          [1065,845,45,'#f3a25a'],[1440,880,50,'#e0574a'],[1650,625,35,'#e0574a'],[990,870,35,'#e0574a']] },
+    tall: { w: 941, h: 1672,
+      l: [[603,150],[725,38],[791,172],[884,99],[918,258]],
+      b: [[25,195,40,'#e0574a'],[110,50,34,'#f6c27a'],[168,155,38,'#fde3ad'],[65,338,28,'#e0574a'],[175,10,35,'#e0574a'],
+          [862,1488,36,'#fde3ad'],[820,1415,34,'#f3a25a'],[725,1585,55,'#e0574a'],[908,1418,32,'#e0574a'],[900,1545,32,'#f6c27a'],
+          [600,1572,35,'#e0574a'],[340,1462,32,'#f3a25a']] }
+  };
+  const hero = document.getElementById('invitation');
+  const drawPhoto = (W, H) => {
+    const img = W / H <= 1 ? PHOTO.tall : PHOTO.wide;
+    const k = Math.max(W / img.w, H / img.h), ox = (W - img.w * k) / 2, oy = (H - img.h * k) / 2;
+    const P = ([x, y]) => [ox + x * k, oy + y * k];
+    const S = Math.min(W, H);
+    seed = 7;
+    const defs = `<defs>
+      <filter id="p1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${Math.max(6, 14 * k)}"/></filter>
+      <filter id="p2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${S * 0.012}"/></filter>
+      <radialGradient id="halo"><stop offset="0" stop-color="#fff4d6"/><stop offset=".35" stop-color="#ffd08a" stop-opacity=".7"/><stop offset="1" stop-color="#ffb062" stop-opacity="0"/></radialGradient>
+    </defs>`;
+    // 뒤쪽: 사진 속 보케가 숨 쉬듯 밝아졌다 어두워지고, 흐린 보케 몇 개가 더 떠 있다
+    let b = defs;
+    for (const q of img.b) { const [x, y] = P(q); b += bokeh(x, y, q[2] * k * 1.05, q[3], (0.35 + rnd() * 0.25).toFixed(2), 'p1'); }
+    const n = W <= 600 ? 10 : 14;
+    for (let i = 0; i < n; i++) {
+      const edge = i % 2 ? rnd() * 0.22 : 0.78 + rnd() * 0.22;
+      const x = W / H <= 1 ? rnd() * W : edge * W, y = W / H <= 1 ? edge * H : rnd() * H;
+      b += bokeh(x, y, S * (0.02 + rnd() * 0.035), warm[Math.floor(rnd() * warm.length)], (0.12 + rnd() * 0.2).toFixed(2), 'p2');
+    }
+    back.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    back.innerHTML = b;
+    // 앞쪽: 사진 속 전구에 반짝이는 빛무리
+    let f = defs;
+    for (const q of img.l) {
+      const [x, y] = P(q), r = Math.max(10, 26 * k);
+      f += `<circle class="glow" style="--o:.85;animation-delay:-${(rnd() * 5).toFixed(2)}s" cx="${x}" cy="${y}" r="${r}" fill="url(#halo)" opacity=".85"/>`;
+    }
+    front.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    front.innerHTML = f;
+  };
+
   const draw = () => {
     const W = back.clientWidth, H = back.clientHeight, narrow = W <= 600;
+    if (!W || !H) return;
+    if (hero.classList.contains('photo')) return drawPhoto(W, H);
     // 휴대폰에서도 컴퓨터 화면처럼 가지·불빛이 크게 보이도록 기준 크기를 키운다
     const S = narrow ? Math.min(W * 1.3, H * 0.6) : Math.min(W, H);
     seed = 11;
@@ -485,6 +539,7 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
   };
   const ro = new ResizeObserver(draw);
   ro.observe(back);
+  new MutationObserver(draw).observe(hero, { attributes: true, attributeFilter: ['class'] });
 }
 </script>
 <script>
@@ -518,6 +573,7 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
     program.hidden = view !== 'program';
     notice.hidden = view !== 'notice';
     hero.classList.toggle('wide', view === 'program' || view === 'notice');
+    hero.classList.toggle('photo', view === 'invitation');
     if (view === 'notice') renderNotice();
     if (view === 'program') {
       document.getElementById('whoName').textContent = session.name;
