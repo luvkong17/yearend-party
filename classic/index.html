@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 글앤그림 송년의밤 연말파티</title>
+<meta name="claude:search" content="연말 송년회 초대장 한 장짜리 페이지. 행사 제목, 일시, 장소와 입장하기 버튼이 와인색 카드 안에 담겨 있고, 행사 전에는 확인하기 버튼이 준비 안내 공지 화면을 열고, 당일에는 입장하기를 누르면 이름과 4자리 입장 코드를 넣는 같은 디자인의 입장 카드가 열리고, 입장하면 파티 프로그램이 나오는데, 행사 전에는 D-day와 함께 드레스코드·선물 교환 준비 안내와 체크리스트를, 행사 당일에는 진행 순서를 티켓 카드로 보여준다. 운영자는 선물 뽑기 도구를 쓸 수 있다. 뒤로는 어두운 숲빛 밤에 전나무 가지와 따뜻한 보케 조명이 번진다. 본문은 하나의 글꼴로 통일되어 있고, Year-end Party 장식 문구만 뾰족한 펜 필기체다. 크리스마스 파티 초대장, 이벤트 안내 카드.">
+<meta name="description" content="우리의 한 페이지 · 글앤그림 송년회 초대장과 이벤트 안내">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Herr+Von+Muellerhoff&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/*
+VOICE: 따뜻하고 단정한 연말 초대장, 말수 적게.
+IDEA: 트리 불빛 앞에 놓인 초대 카드 한 장 — 금박 모서리 장식이 있는 인쇄물.
+PICTURE: 짙은 숲빛 밤, 모서리로 들어온 전나무 가지, 초점이 흐려진 주황·빨강·크림빛 보케 조명.
+COLOUR and TYPE: 밤 #0b1412, 전나무 #1d3a2c, 보케 #f3a25a/#e0574a/#fde3ad, 와인 카드 #2a0912, 샴페인 글자 #f3e6c9. 글꼴은 Pretendard로 통일하고, 장식 문구만 필기체 Herr Von Muellerhoff.
+LAYOUT: 화면 한가운데 카드 하나, 위에서 아래로 한 줄 흐름.
+*/
+:root{color-scheme:dark;
+  --bg:#0b1412;
+  --card:rgba(42,9,18,.9);
+  --ink:#f3e6c9;
+  --soft:#cbb592;
+  --gold:#d9b46a;
+  --line:rgba(217,180,106,.4);
+  --btn:#d9b46a;
+  --btnInk:#2a0912}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);overflow-x:clip;background:var(--bg);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  font-size:16px;line-height:1.55}
+*,button,input{font-family:inherit}
+
+.hero{min-height:100svh;display:grid;place-items:center;padding:clamp(20px,5vw,56px) 16px;position:relative;isolation:isolate;overflow:hidden;
+  background:
+    radial-gradient(60% 50% at 30% 45%,rgba(253,227,173,.14),transparent 70%),
+    radial-gradient(70% 60% at 80% 20%,rgba(30,62,50,.8),transparent 70%),
+    linear-gradient(160deg,#16302a,#0b1412 55%,#0a0f0e)}
+.scene{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+.front{z-index:1}
+
+.card{position:relative;z-index:0;width:min(560px,100%);background:var(--card);
+  border:1px solid var(--line);border-radius:6px;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  padding:clamp(44px,8vw,72px) clamp(22px,6vw,56px) clamp(40px,7vw,60px);
+  text-align:center;
+  box-shadow:0 30px 90px -20px rgba(0,0,0,.75),0 0 60px -10px rgba(243,162,90,.25),0 0 0 8px rgba(42,9,18,.55),0 0 0 9px var(--line)}
+
+.heroFrame i{position:absolute;width:42px;height:42px;border:1.5px solid var(--gold)}
+.heroFrame i::after{content:"";position:absolute;width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
+.heroFrame i:nth-child(1){top:14px;left:14px;border-right:0;border-bottom:0}
+.heroFrame i:nth-child(2){top:14px;right:14px;border-left:0;border-bottom:0}
+.heroFrame i:nth-child(3){bottom:14px;left:14px;border-right:0;border-top:0}
+.heroFrame i:nth-child(4){bottom:14px;right:14px;border-left:0;border-top:0}
+.heroFrame i:nth-child(1)::after{top:-4px;left:-4px}
+.heroFrame i:nth-child(2)::after{top:-4px;right:-4px}
+.heroFrame i:nth-child(3)::after{bottom:-4px;left:-4px}
+.heroFrame i:nth-child(4)::after{bottom:-4px;right:-4px}
+
+.overline{display:flex;align-items:center;justify-content:center;gap:12px;
+  font-size:13px;font-weight:600;color:var(--gold);letter-spacing:.04em}
+.overline span{flex:0 1 44px;height:1px;background:var(--gold);opacity:.7}
+
+.script{margin:14px 0 2px;font-family:"Herr Von Muellerhoff","Pretendard Variable",cursive;
+  font-size:clamp(54px,13vw,80px);font-weight:400;font-style:normal;white-space:nowrap;
+  line-height:1.1;color:var(--gold);text-shadow:0 0 24px rgba(243,162,90,.35)}
+
+h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
+  letter-spacing:-.02em;text-wrap:balance;word-break:keep-all}
+.sub{margin:14px 0 0;font-size:17px;font-weight:400;color:var(--soft)}
+
+.eventFacts{margin:34px auto 0;padding:22px 0;max-width:360px;display:grid;gap:12px;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.eventFacts div{display:grid;grid-template-columns:4.5em 1fr;align-items:baseline;text-align:left}
+.eventFacts dt{font-size:13px;font-weight:600;color:var(--gold)}
+.eventFacts dd{margin:0;font-size:17px;font-weight:500;white-space:nowrap}
+.eventFacts .addr{display:block;margin-top:2px;font-size:13px;font-weight:400;color:var(--soft);white-space:normal}
+
+.entry{margin-top:34px;display:inline-flex;align-items:center;gap:10px;min-height:52px;
+  padding:0 30px;border-radius:999px;background:var(--btn);color:var(--btnInk);
+  font-size:17px;font-weight:700;text-decoration:none;
+  box-shadow:0 10px 24px -10px rgba(0,0,0,.6),0 0 24px -6px rgba(243,162,90,.55);transition:transform .2s,box-shadow .2s}
+.entry svg{width:20px;height:20px}
+.inviteDday{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:24px 0 0;font-size:15px;color:var(--ink)}
+.inviteDday+.entry{margin-top:20px}
+.noticeLead{max-width:640px;margin:-10px auto clamp(24px,4vw,36px);text-align:center;font-size:15px;line-height:1.7;color:var(--ink);word-break:keep-all;text-shadow:0 1px 12px rgba(0,0,0,.7)}
+.noticeFoot{margin:clamp(24px,4vw,36px) auto 0;padding:12px 18px;width:fit-content;max-width:100%;border-radius:999px;background:rgba(42,9,18,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-align:center;font-size:14px;color:var(--soft);word-break:keep-all}
+.noticeFoot b{color:var(--ink)}
+.noticeFoot a{display:inline-block;padding:6px 2px;color:var(--gold);font-weight:600;text-underline-offset:4px}
+.entry:hover{transform:translateY(-2px);box-shadow:0 14px 30px -10px rgba(0,0,0,.6),0 0 32px -4px rgba(243,162,90,.7)}
+.entry:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+
+/* 로그인 */
+.loginCard{width:min(440px,100%);text-align:center}
+.loginCard h1{margin-top:2px}
+.loginCard form{margin-top:30px;text-align:left;display:grid}
+.loginCard label{margin-top:16px;font-size:14px;font-weight:600;color:var(--gold)}
+.loginCard label:first-child{margin-top:0}
+.loginCard input{margin-top:7px;width:100%;min-height:50px;padding:12px 14px;font-size:16px;color:var(--ink);
+  background:rgba(11,20,18,.55);border:1px solid var(--line);border-radius:6px;transition:border-color .2s,box-shadow .2s}
+.loginCard input::placeholder{color:#9c8a70}
+.loginCard input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,180,106,.25)}
+.loginCard input[aria-invalid=true]{border-color:#ff9c8a}
+.error{min-height:1.4em;margin:12px 0 0;font-size:14px;color:#ffb6a8}
+.primary{justify-content:center;width:100%;margin-top:14px;border:0;cursor:pointer}
+.role{display:inline-block;margin:0 0 12px;padding:3px 12px;border:1px solid var(--gold);border-radius:999px;font-size:13px;font-weight:600;color:var(--gold)}
+.primary:disabled{opacity:.7;cursor:wait}
+.plain{display:inline-block;margin-top:22px;padding:10px;font-size:14px;color:var(--soft);text-decoration:underline;text-underline-offset:4px}
+.plain:hover{color:var(--ink)}
+.plain:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:4px}
+/* 파티 프로그램 */
+.hero.wide{place-items:start center}
+.hero.wide .front{z-index:-1}
+.program{width:min(1080px,100%);position:relative;z-index:0}
+.partyNav{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-bottom:clamp(28px,5vw,48px)}
+.partyHome{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;
+  background:rgba(42,9,18,.7);color:var(--gold);font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .2s,border-color .2s}
+.partyHome svg{width:16px;height:16px}
+.partyHome:hover{border-color:var(--gold);background:rgba(74,18,34,.85)}
+.partyHome:focus-visible,.ticket:focus-visible,.close:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.partyHome.ghost{color:var(--soft)}
+.who{margin:0 0 0 auto;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 8px;border-radius:999px;font-size:15px;color:var(--soft);background:rgba(42,9,18,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.who b{color:var(--ink);font-weight:700}
+.who .role{margin:0}
+.progHead{text-align:center;margin-bottom:clamp(28px,5vw,48px)}
+.progHead .script{margin-top:10px}
+.progHead h1{text-shadow:0 2px 20px rgba(0,0,0,.5)}
+.tickets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.ticket{appearance:none;display:flex;flex-direction:column;width:100%;padding:0;text-align:left;color:var(--ink);cursor:pointer;
+  background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  box-shadow:0 24px 60px -24px rgba(0,0,0,.8),0 0 40px -14px rgba(243,162,90,.2);transition:transform .25s,border-color .25s,box-shadow .25s}
+.ticket:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 28px 60px -22px rgba(0,0,0,.85),0 0 46px -10px rgba(243,162,90,.35)}
+.stub{position:relative;display:block;height:150px;color:var(--gold);
+  background:radial-gradient(90% 120% at 30% 0%,rgba(255,220,160,.16),transparent 60%),var(--tone)}
+.stub::before{content:"";position:absolute;inset:9px;border:1px solid rgba(217,180,106,.45);border-radius:3px}
+.stub::after{content:"";position:absolute;top:9px;bottom:9px;right:21%;border-left:1px dashed rgba(217,180,106,.55)}
+.stubTxt{position:absolute;left:24px;bottom:22px;display:flex;flex-direction:column;gap:2px}
+.spark{font-size:15px;line-height:1}
+.en{font-family:"Herr Von Muellerhoff",cursive;font-size:44px;line-height:1;white-space:nowrap;text-shadow:0 0 18px rgba(243,162,90,.35)}
+.art{position:absolute;right:calc(21% + 18px);top:22px;width:58px;height:58px;opacity:.95}
+.no{position:absolute;right:0;width:21%;top:50%;transform:translateY(-50%) rotate(90deg);text-align:center;font-size:12px;font-weight:600;letter-spacing:.12em;opacity:.8}
+.tBody{display:block;padding:18px 22px 22px;border-top:1px solid var(--line)}
+.tTitle{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tTitle h3{margin:0;font-size:20px;font-weight:700}
+.tTitle svg{width:18px;height:18px;color:var(--gold);flex:none;transition:transform .25s}
+.ticket:hover .tTitle svg{transform:translateX(3px)}
+.tBody p{margin:6px 0 0;font-size:15px;line-height:1.55;color:var(--soft);word-break:keep-all}
+
+.panel{width:min(480px,calc(100vw - 32px));max-height:90dvh;padding:0;border:1px solid var(--line);border-radius:10px;
+  background:#2a0912;color:var(--ink);box-shadow:0 30px 100px rgba(0,0,0,.6),0 0 0 6px rgba(42,9,18,.6),0 0 0 7px var(--line)}
+.panel::backdrop{background:rgba(5,10,8,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.panelInner{position:relative;padding:48px clamp(22px,6vw,40px) 36px;text-align:center}
+.close{position:absolute;top:18px;right:18px;z-index:1;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;
+  background:rgba(217,180,106,.12);color:var(--gold);cursor:pointer}
+.close svg{width:18px;height:18px}
+.panelArt{width:56px;height:56px;color:var(--gold)}
+.panel .script{margin:4px 0 0;font-size:clamp(44px,11vw,60px)}
+.panel h2{margin:2px 0 0;font-size:26px;font-weight:800}
+.panelDesc{margin:18px 0 0;font-size:16px;line-height:1.8;word-break:keep-all;text-align:left;white-space:pre-line}
+.panelNote{margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+.panel .primary{margin-top:26px}
+
+@media(max-width:860px){.tickets{grid-template-columns:minmax(0,1fr);max-width:480px;margin:0 auto}}
+@media(max-width:600px){.who{order:3;width:fit-content;margin:4px auto 0}.partyNav{justify-content:space-between}
+}
+@media(prefers-reduced-motion:reduce){.ticket,.ticket .tTitle svg{transition:none}.ticket:hover{transform:none}}
+/* 준비 → 당일 2단 구성 */
+.phase{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:-14px auto clamp(26px,4vw,40px);font-size:15px;color:var(--ink);text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.dday{padding:4px 14px;border-radius:999px;background:var(--gold);color:var(--btnInk);font-size:14px;font-weight:800;letter-spacing:.04em;text-shadow:none;box-shadow:0 0 22px -4px rgba(243,162,90,.6)}
+.groups{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:start}
+.groups.single{grid-template-columns:minmax(0,1fr)}
+.groupTitle{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px;font-size:17px;font-weight:700;text-shadow:0 1px 12px rgba(0,0,0,.7)}
+.groupTitle small{font-size:13px;font-weight:600;color:var(--gold)}
+.tickets.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tickets.n1{grid-template-columns:minmax(0,1fr)}
+.chip{display:inline-block;margin-top:10px;padding:2px 10px;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:600;color:var(--gold)}
+.chip.done{background:var(--gold);color:var(--btnInk);border-color:var(--gold)}
+.checks{margin:18px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:rgba(11,20,18,.35);text-align:left;display:grid;gap:4px}
+.checks b{font-size:13px;color:var(--gold);margin-bottom:2px}
+.checks label{display:flex;align-items:center;gap:10px;min-height:40px;font-size:15px;cursor:pointer}
+.checks input{width:20px;height:20px;accent-color:#d9b46a;flex:none}
+.pairs{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:6px;text-align:left}
+.pairs li{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;padding:9px 14px;border:1px solid var(--line);border-radius:8px;background:rgba(11,20,18,.35);font-size:15px}
+.pairs li span:nth-child(2){color:var(--gold);font-size:13px}
+.pairs li span:last-child{text-align:right;font-weight:700}
+.adminBox{margin-top:clamp(28px,5vw,44px);padding:24px clamp(18px,4vw,32px);border:1px dashed var(--gold);border-radius:10px;background:rgba(42,9,18,.88);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.adminHead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.adminHead h2{margin:0;font-size:19px;display:flex;align-items:center;gap:10px}
+.adminHead .role{margin:0}
+.adminHelp{margin:12px 0 0;font-size:14px;line-height:1.7;color:var(--soft);word-break:keep-all}
+.adminBox label{display:block;margin-top:16px;font-size:14px;font-weight:600;color:var(--gold)}
+.adminBox textarea{display:block;width:100%;margin-top:7px;padding:12px 14px;font:inherit;font-size:16px;line-height:1.6;color:var(--ink);background:rgba(11,20,18,.55);border:1px solid var(--line);border-radius:6px;resize:vertical}
+.adminBox textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,180,106,.25)}
+.adminBtns{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.adminBtns .primary{width:auto;margin:0;padding:0 28px}
+.drawMsg{min-height:1.4em;margin:10px 0 0;font-size:14px;color:var(--soft)}
+@media(max-width:860px){.groups{grid-template-columns:minmax(0,1fr);max-width:480px;margin:0 auto}.tickets.n2{grid-template-columns:minmax(0,1fr)}}
+[hidden]{display:none!important}
+.glow{animation:gl 5s ease-in-out infinite}
+@keyframes gl{0%,100%{opacity:var(--o)}50%{opacity:calc(var(--o) * .45)}}
+@media(prefers-reduced-motion:reduce){.glow{animation:none}.entry{transition:none}}
+@media(max-width:600px){.heroFrame i{width:28px;height:28px}}
+/* 휴대폰: 컴퓨터 화면처럼 카드 주변으로 배경이 넉넉히 보이도록 첫 화면 카드를 작게 */
+@media(max-width:600px){
+  .hero:has(#viewInvite:not([hidden])),.hero:has(#viewLogin:not([hidden])){padding:28px 26px}
+  .hero.wide{padding:22px 22px 32px}
+  #viewInvite{padding:38px 22px 34px;box-shadow:0 24px 70px -20px rgba(0,0,0,.75),0 0 50px -10px rgba(243,162,90,.25),0 0 0 6px rgba(42,9,18,.55),0 0 0 7px var(--line)}
+  #viewInvite .heroFrame i{width:22px;height:22px}
+  #viewInvite .heroFrame i:nth-child(1),#viewInvite .heroFrame i:nth-child(2){top:10px}
+  #viewInvite .heroFrame i:nth-child(3),#viewInvite .heroFrame i:nth-child(4){bottom:10px}
+  #viewInvite .heroFrame i:nth-child(1),#viewInvite .heroFrame i:nth-child(3){left:10px}
+  #viewInvite .heroFrame i:nth-child(2),#viewInvite .heroFrame i:nth-child(4){right:10px}
+  #viewInvite .overline{font-size:11px;gap:8px}
+  #viewInvite .overline span{flex-basis:26px}
+  #viewInvite .script{margin-top:8px;font-size:46px}
+  #viewInvite h1{font-size:22px;max-width:9.5em;margin-inline:auto}
+  #viewInvite .sub{margin-top:8px;font-size:14px}
+  #viewInvite .eventFacts{margin-top:22px;padding:14px 0;gap:8px;max-width:250px}
+  #viewInvite .eventFacts div{grid-template-columns:3.4em 1fr}
+  #viewInvite .eventFacts dd{font-size:15px}
+  #viewInvite .eventFacts .addr{font-size:13px}
+  #viewInvite .inviteDday{margin-top:16px;font-size:13px;gap:8px}
+  #viewInvite .inviteDday .dday{font-size:12px;padding:3px 11px}
+  #viewInvite .inviteDday+.entry{margin-top:14px}
+  #viewInvite .entry{margin-top:22px;min-height:46px;padding:0 24px;font-size:15px}
+  #viewInvite .entry svg{width:18px;height:18px}
+
+  /* 로그인: 첫 화면과 같은 비율 */
+  #viewLogin{padding:38px 22px 30px;box-shadow:0 24px 70px -20px rgba(0,0,0,.75),0 0 50px -10px rgba(243,162,90,.25),0 0 0 6px rgba(42,9,18,.55),0 0 0 7px var(--line)}
+  #viewLogin .heroFrame i{width:22px;height:22px}
+  #viewLogin .heroFrame i:nth-child(1),#viewLogin .heroFrame i:nth-child(2){top:10px}
+  #viewLogin .heroFrame i:nth-child(3),#viewLogin .heroFrame i:nth-child(4){bottom:10px}
+  #viewLogin .heroFrame i:nth-child(1),#viewLogin .heroFrame i:nth-child(3){left:10px}
+  #viewLogin .heroFrame i:nth-child(2),#viewLogin .heroFrame i:nth-child(4){right:10px}
+  #viewLogin .overline{font-size:11px;gap:8px}
+  #viewLogin .overline span{flex-basis:26px}
+  #viewLogin .script{margin-top:6px;font-size:46px}
+  #viewLogin h1{font-size:22px}
+  #viewLogin form{margin-top:20px}
+  #viewLogin label{margin-top:12px;font-size:13px}
+  #viewLogin input{min-height:44px;padding:10px 12px}
+  #viewLogin .error{margin-top:8px;font-size:13px}
+  #viewLogin .primary{margin-top:8px;min-height:46px;font-size:15px}
+  #viewLogin .primary svg{width:18px;height:18px}
+  #viewLogin .plain{margin-top:12px;font-size:13px}
+
+  /* 파티 프로그램: 컴퓨터 화면처럼 배경이 보이도록 촘촘하게 */
+  .partyNav{margin-bottom:18px;gap:8px;display:grid;grid-template-columns:auto 1fr auto;align-items:center}
+  .partyNav .partyHome:first-child{grid-column:1;grid-row:1}
+  #logout{grid-column:3;grid-row:1}
+  .who{grid-column:1/-1;grid-row:2;justify-self:center;margin:0}
+  .partyHome{min-height:40px;padding:0 14px;font-size:13px}
+  .who{min-height:36px;font-size:13px;padding:0 14px 0 6px}
+  .who .role{font-size:11px;padding:2px 9px}
+  .progHead{margin-bottom:18px}
+  .progHead .overline{font-size:11px;gap:8px}
+  .progHead .overline span{flex-basis:26px}
+  .progHead .script{margin-top:4px;font-size:46px}
+  .progHead h1{font-size:22px}
+  .tickets{gap:14px}
+  .stub{height:96px}
+  .stub::before{inset:7px}
+  .stub::after{top:7px;bottom:7px}
+  .stubTxt{left:18px;bottom:14px}
+  .spark{font-size:12px}
+  .en{font-size:32px}
+  .art{width:28px;height:28px;top:17px;right:calc(21% + 12px)}
+  .no{font-size:10px}
+  .tBody{padding:11px 16px 13px}
+  .tTitle h3{font-size:16px}
+  .tTitle svg{width:16px;height:16px}
+  .tBody p{margin-top:3px;font-size:13px;line-height:1.5}
+  .phase{margin:-8px auto 16px;font-size:13px;gap:8px}
+  .dday{font-size:12px;padding:3px 11px}
+  .groups{gap:18px}
+  .groupTitle{font-size:14px;margin-bottom:8px}
+  .groupTitle small{font-size:12px}
+  .chip{margin-top:6px;font-size:11px}
+  .adminBox{padding:18px 16px}
+  .noticeLead{margin:-6px auto 16px;font-size:13px}
+  .noticeFoot{margin-top:18px;border-radius:12px;font-size:12px;padding:10px 14px}
+  .pairs{gap:5px}
+  .pairs li{padding:7px 12px;font-size:14px}
+  .adminHead h2{font-size:16px}
+}
+</style>
+</head>
+<body>
+<main class="hero cover" id="invitation">
+  <svg class="scene" id="back" aria-hidden="true"></svg>
+  <div class="card" id="viewInvite">
+    <div class="heroFrame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="heroInner">
+      <div class="overline"><span></span>2026 YEAR-END INVITATION<span></span></div>
+      <div class="script" lang="en" aria-hidden="true">Year-end Party</div>
+      <h1>2026 글앤그림 송년의밤 연말파티</h1>
+      <p class="sub">우리의 한 페이지</p>
+      <dl class="eventFacts">
+        <div><dt>일시</dt><dd><time datetime="2026-12-29">2026.12.29 화요일</time></dd></div>
+        <div><dt>장소</dt><dd>한남 북엇국<small class="addr">서울 용산구 독서당로 65-7</small></dd></div>
+      </dl>
+      <p class="inviteDday" id="inviteDday" hidden><span class="dday" id="inviteDdayBadge"></span><span id="inviteDdayText"></span></p>
+      <a class="entry" href="#login" id="entryBtn">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" id="entryIcon"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
+        <span id="entryLabel">입장하기</span>
+      </a>
+    </div>
+  </div>
+
+  <section class="card loginCard" id="viewLogin" aria-labelledby="loginTitle" hidden>
+    <div class="heroFrame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="overline"><span></span>2026 YEAR-END PARTY<span></span></div>
+    <div class="script" lang="en" aria-hidden="true">Welcome</div>
+    <h1 id="loginTitle">송년회 입장</h1>
+    <form id="loginForm" novalidate>
+      <label for="fName">이름</label>
+      <input id="fName" autocomplete="name" maxlength="40" required placeholder="본인 이름" name="name">
+      <label for="fCode">입장 코드</label>
+      <input id="fCode" type="password" inputmode="numeric" maxlength="4" required placeholder="공통 코드 4자리" name="code">
+      <p class="error" id="loginError" role="alert"></p>
+      <button class="entry primary" type="submit">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
+        파티 프로그램 입장
+      </button>
+    </form>
+    <a class="plain" href="#invitation">초대장으로 돌아가기</a>
+  </section>
+  <section class="program" id="viewNotice" aria-labelledby="noticeTitle" hidden>
+    <nav class="partyNav" aria-label="송년회 페이지 이동">
+      <a class="partyHome" href="#invitation" aria-label="홈 · 송년회 초대장">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        홈
+      </a>
+    </nav>
+    <header class="progHead">
+      <div class="overline"><span></span>2026 YEAR-END NOTICE<span></span></div>
+      <div class="script" lang="en" aria-hidden="true">Notice</div>
+      <h1 id="noticeTitle">송년의밤 미리 알림</h1>
+    </header>
+    <div class="phase"><span class="dday" id="noticeDday"></span><span>12월 28일까지 미리 준비해 주세요</span></div>
+    <p class="noticeLead">12월 29일(화) 한남 북엇국에서 만나요. 아래 카드를 눌러 준비할 것을 확인하고, 다 준비하면 체크해 두세요.</p>
+    <div class="groups" id="noticeGroups"></div>
+    <p class="noticeFoot">당일에는 첫 화면의 <b>입장하기</b>로 파티 프로그램에 들어올 수 있어요. · <a href="#login">운영자 로그인</a></p>
+  </section>
+
+  <section class="program" id="viewProgram" aria-labelledby="progTitle" hidden>
+    <nav class="partyNav" aria-label="송년회 페이지 이동">
+      <a class="partyHome" href="#invitation" aria-label="홈 · 송년회 초대장">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        홈
+      </a>
+      <p class="who"><span class="role" id="whoRole" hidden>운영자</span><span><b id="whoName"></b>님, 환영해요</span></p>
+      <button class="partyHome ghost" type="button" id="logout">나가기</button>
+    </nav>
+    <header class="progHead">
+      <div class="overline"><span></span>2026 YEAR-END PARTY<span></span></div>
+      <div class="script" lang="en" aria-hidden="true">Party Program</div>
+      <h1 id="progTitle">파티 프로그램</h1>
+    </header>
+    <div class="phase" id="phase"><span class="dday" id="dday"></span><span id="phaseText"></span></div>
+    <div class="groups" id="groups"></div>
+
+    <section class="adminBox" id="adminBox" aria-labelledby="adminTitle" hidden>
+      <div class="adminHead">
+        <h2 id="adminTitle"><span class="role">운영자 전용</span> 선물 뽑기</h2>
+        <button class="partyHome" type="button" id="previewToggle">당일 화면 미리보기</button>
+      </div>
+      <p class="adminHelp">참여자 이름을 한 줄에 한 명씩 적고 뽑기를 누르세요. 자기 자신은 뽑히지 않아요. 결과는 <b>이 기기에만</b> 저장되고 일반 참여자에게는 보이지 않아요. 각자에게 받을 분을 따로 알려주시고, 29일에는 선물 교환 카드에서 전체 명단을 공개할 수 있어요.</p>
+      <label for="drawNames">참여자 명단</label>
+      <textarea id="drawNames" rows="6" placeholder="예)&#10;정연정&#10;박신이&#10;이민아"></textarea>
+      <div class="adminBtns">
+        <button class="entry primary" type="button" id="drawBtn">뽑기</button>
+        <button class="partyHome" type="button" id="drawCopy" hidden>결과 복사</button>
+        <button class="partyHome ghost" type="button" id="drawClear" hidden>결과 지우기</button>
+      </div>
+      <p class="drawMsg" id="drawMsg" role="status"></p>
+      <ol class="pairs" id="drawResult" hidden></ol>
+    </section>
+  </section>
+  <svg class="scene front" id="front" aria-hidden="true"></svg>
+</main>
+<dialog class="panel" id="panel" aria-labelledby="panelTitle">
+  <div class="panelInner">
+    <div class="heroFrame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <button class="close" type="button" id="panelClose" aria-label="닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+    <svg class="panelArt" id="panelArt" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+    <div class="script" lang="en" aria-hidden="true" id="panelEn"></div>
+    <h2 id="panelTitle"></h2>
+    <p class="panelDesc" id="panelDesc"></p>
+    <div class="checks" id="panelChecks" hidden></div>
+    <ol class="pairs" id="panelPairs" hidden></ol>
+    <p class="panelNote" id="panelNote"></p>
+    <button class="entry primary" type="button" id="panelOk">확인</button>
+  </div>
+</dialog>
+<script>
+{
+  const back = document.getElementById('back');
+  const front = document.getElementById('front');
+  const warm = ['#f3a25a', '#e0574a', '#fde3ad', '#f6c27a', '#ff8a5c'];
+  let seed = 11;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+  // 전나무 가지: 줄기를 따라 양옆으로 바늘잎을 촘촘히 그린다
+  const branch = (x, y, ang, len, w) => {
+    let out = '';
+    const ex = x + Math.cos(ang) * len, ey = y + Math.sin(ang) * len;
+    out += `<path d="M${x} ${y}L${ex} ${ey}" stroke="#3a2a1c" stroke-width="${w * 0.35}" stroke-linecap="round"/>`;
+    const steps = Math.round(len / 3.2);
+    for (let k = 2; k < steps; k++) {
+      const t = k / steps, px = x + Math.cos(ang) * len * t, py = y + Math.sin(ang) * len * t;
+      const nl = w * (6 + 7 * Math.sin(Math.PI * Math.min(1, t * 1.15))) * (0.8 + rnd() * 0.4);
+      for (const side of [-1, 1]) {
+        const a = ang + side * (0.75 + rnd() * 0.25);
+        const c = rnd() < 0.55 ? '#1d3a2c' : (rnd() < 0.5 ? '#2b5640' : '#3f7356');
+        out += `<path d="M${px} ${py}l${Math.cos(a) * nl} ${Math.sin(a) * nl}" stroke="${c}" stroke-width="${w * 1.1}" stroke-linecap="round"/>`;
+      }
+    }
+    return out;
+  };
+  const bough = (x, y, ang, len, w) => {
+    let out = branch(x, y, ang, len, w);
+    for (let k = 1; k <= 4; k++) {
+      const t = k / 5.2, sx = x + Math.cos(ang) * len * t, sy = y + Math.sin(ang) * len * t;
+      for (const side of [-1, 1]) out += branch(sx, sy, ang + side * (0.6 + rnd() * 0.2), len * (0.5 - t * 0.25), w * 0.8);
+    }
+    return out;
+  };
+  const bokeh = (x, y, r, c, o, blur) =>
+    `<circle class="glow" style="--o:${o};animation-delay:-${(rnd() * 5).toFixed(2)}s" cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity="${o}" filter="url(#${blur})"/>`;
+
+  const draw = () => {
+    const W = back.clientWidth, H = back.clientHeight, narrow = W <= 600;
+    // 휴대폰에서도 컴퓨터 화면처럼 가지·불빛이 크게 보이도록 기준 크기를 키운다
+    const S = narrow ? Math.min(W * 1.3, H * 0.6) : Math.min(W, H);
+    seed = 11;
+    const defs = `<defs>
+      <filter id="b1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${S * 0.012}"/></filter>
+      <filter id="b2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${S * 0.004}"/></filter>
+      <filter id="b0" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.2"/></filter>
+      <radialGradient id="halo"><stop offset="0" stop-color="#fff4d6"/><stop offset=".35" stop-color="#ffd08a" stop-opacity=".7"/><stop offset="1" stop-color="#ffb062" stop-opacity="0"/></radialGradient>
+    </defs>`;
+    // 뒤쪽: 크고 흐린 보케
+    let b = defs;
+    const nBig = narrow ? 24 : Math.round(Math.min(34, W * H / 26000));
+    for (let k = 0; k < nBig; k++) {
+      const r = S * (0.025 + rnd() * 0.05);
+      b += bokeh(rnd() * W, rnd() * H, r, warm[Math.floor(rnd() * warm.length)], (0.18 + rnd() * 0.35).toFixed(2), 'b1');
+    }
+    // 뒤쪽 전나무 (흐릿하게)
+    b += `<g filter="url(#b0)" opacity=".55">${bough(-S * 0.05, H * 0.9, -0.35, S * 0.55, S / 260)}</g>`;
+    back.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    back.innerHTML = b;
+
+    // 앞쪽: 오른쪽 위에서 들어오는 전나무 가지 + 전구
+    let f = defs;
+    const reach = narrow ? 0.78 : 1; // 휴대폰에서는 가지가 카드 글자까지 내려오지 않게
+    f += bough(W + S * 0.04, -S * 0.05, 2.45, S * 0.62 * reach, S / 220);
+    f += bough(W + S * 0.06, S * 0.25, 2.85, S * 0.48 * reach, S / 250);
+    f += bough(-S * 0.04, H + S * 0.03, -0.75, S * 0.42, S / 260);
+    // 가지에 걸린 작은 전구 (선명한 빛)
+    const lights = Math.round(Math.min(26, S / 26));
+    for (let k = 0; k < lights; k++) {
+      const t = rnd(), ox = W + S * 0.04 - Math.cos(0.69) * S * 0.62 * reach * t + (rnd() - 0.5) * S * 0.18;
+      const oy = -S * 0.05 + Math.sin(0.69) * S * 0.62 * reach * t + (rnd() - 0.5) * S * 0.18;
+      const r = S * (0.006 + rnd() * 0.008);
+      f += `<circle class="glow" style="--o:.9;animation-delay:-${(rnd() * 5).toFixed(2)}s" cx="${ox}" cy="${oy}" r="${r * 3}" fill="url(#halo)" opacity=".9"/>`;
+      f += `<circle cx="${ox}" cy="${oy}" r="${r * 0.7}" fill="#fff6e0"/>`;
+    }
+    // 앞쪽 몇 개의 큰 빨간 보케
+    for (let k = 0; k < 5; k++) {
+      // 휴대폰에서는 카드 글자 위를 피해 위·아래 여백에만 둔다
+      const fy = narrow ? (k % 2 ? H * (0.03 + rnd() * 0.12) : H * (0.86 + rnd() * 0.1)) : H * rnd() * 0.6;
+      f += bokeh(W * (0.72 + rnd() * 0.28), fy, S * (0.03 + rnd() * 0.035), rnd() < 0.6 ? '#e0574a' : '#f3a25a', (0.3 + rnd() * 0.25).toFixed(2), 'b2');
+    }
+    front.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    front.innerHTML = f;
+  };
+  const ro = new ResizeObserver(draw);
+  ro.observe(back);
+}
+</script>
+<script>
+{
+  const invite = document.getElementById('viewInvite');
+  const login = document.getElementById('viewLogin');
+  const form = document.getElementById('loginForm');
+  const nameIn = document.getElementById('fName');
+  const codeIn = document.getElementById('fCode');
+  const err = document.getElementById('loginError');
+  const program = document.getElementById('viewProgram');
+  const notice = document.getElementById('viewNotice');
+  const TICKET_ICON = '<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>';
+  const NOTICE_ICON = '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h8"/><path d="M8 17h5"/>';
+  const hero = document.getElementById('invitation');
+
+  // 로그인 상태: 이 탭에서만 유지 (sessionStorage가 막힌 환경이면 메모리에만)
+  let session = null;
+  try { session = JSON.parse(sessionStorage.getItem('snp2026-who') || 'null'); } catch (x) {}
+  const saveSession = v => {
+    session = v;
+    try { v ? sessionStorage.setItem('snp2026-who', JSON.stringify(v)) : sessionStorage.removeItem('snp2026-who'); } catch (x) {}
+  };
+
+  const route = () => {
+    let view = location.hash.slice(1);
+    if (view === 'program' && !session) { location.replace('#login'); return; }
+    if (!['login', 'program', 'notice'].includes(view)) view = 'invitation';
+    invite.hidden = view !== 'invitation';
+    login.hidden = view !== 'login';
+    program.hidden = view !== 'program';
+    notice.hidden = view !== 'notice';
+    hero.classList.toggle('wide', view === 'program' || view === 'notice');
+    if (view === 'notice') renderNotice();
+    if (view === 'program') {
+      document.getElementById('whoName').textContent = session.name;
+      document.getElementById('whoRole').hidden = session.role !== 'admin';
+      renderProgram();
+      if (session.role === 'admin') showDraw();
+    }
+    if (view === 'invitation') {
+      const left = daysLeft();
+      document.getElementById('inviteDday').hidden = left < 0;
+      document.getElementById('inviteDdayBadge').textContent = left > 0 ? 'D-' + left : 'D-DAY';
+      document.getElementById('inviteDdayText').textContent = left > 0 ? '12월 28일까지 미리 준비해 주세요' : '오늘은 송년의밤! 모두 입장해 주세요';
+      // 29일 전에는 '확인하기'로 공지를, 당일부터는 '입장하기'로 로그인을 연다
+      const entry = document.getElementById('entryBtn');
+      entry.href = left > 0 ? '#notice' : '#login';
+      document.getElementById('entryLabel').textContent = left > 0 ? '확인하기' : '입장하기';
+      document.getElementById('entryIcon').innerHTML = left > 0 ? NOTICE_ICON : TICKET_ICON;
+    }
+    window.scrollTo(0, 0);
+    if (view === 'login') nameIn.focus({ preventScroll: true });
+  };
+  window.addEventListener('hashchange', route);
+
+  document.getElementById('logout').addEventListener('click', () => {
+    saveSession(null);
+    preview = null;
+    form.reset();
+    location.hash = '#invitation';
+  });
+
+  // ── 파티 프로그램: 12월 28일까지는 '준비', 12월 29일부터는 '당일' 화면
+  const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const PARTY_DAY = new Date(2026, 11, 29);
+  const today = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
+  const daysLeft = () => Math.round((PARTY_DAY - today()) / 86400000);
+  let preview = null; // 운영자 미리보기: 'party' | null
+  const mode = () => preview || (daysLeft() <= 0 ? 'party' : 'prep');
+
+  // 당일 공개용 명단. 29일 전에는 비워 둡니다. 예) [['주는 분', '받는 분'], ...]
+  const REVEAL = [];
+
+  const CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
+  const T = {
+    dress: { en: 'Dress Code', ko: '드레스코드', tone: '#5a1426',
+      art: '<path d="M32 8c2.5 0 4 1.6 4 3.5S34.5 15 32 16v4"/><path d="M32 20 14 30h36z"/><path d="M23 30l-7 26h32l-7-26"/><path d="M20 41h24"/><path fill="currentColor" stroke="none" d="M32 45l1.3 2.7 3 .4-2.2 2 .6 3-2.7-1.5-2.7 1.5.6-3-2.2-2 3-.4z"/>',
+      prep: { card: '내 착장에 글앤그림 작품 하나를 숨겨주세요.',
+        desc: '글앤그림 작품을 떠올리게 하는 색깔이나 소품을 하나만 더해 주세요. 옷장에 있는 옷, 양말, 액세서리로도 충분합니다. 당일에는 서로 어떤 작품인지 맞혀보고, ‘듣고 보니 제일 그럴듯한 착장’도 뽑아볼게요!',
+        note: '준비 마감 · 12월 28일(월)까지',
+        checks: ['떠올릴 글앤그림 작품 정하기', '작품을 닮은 색깔이나 소품 고르기', '29일에 입고 올 착장 준비 끝'] },
+      party: { card: '서로의 착장 속 작품을 맞히고, 베스트 착장을 뽑아요.',
+        desc: '오늘 착장에 숨긴 글앤그림 작품을 서로 맞혀보세요. 설명을 듣고 나면 ‘듣고 보니 제일 그럴듯한 착장’을 함께 뽑아요!', note: '' } },
+    gift: { en: 'Gift Exchange', ko: '선물 교환', tone: '#1d3a2c',
+      art: '<path d="M13 29h38v27H13z"/><path d="M10 21h44v8H10z"/><path d="M32 21v35"/><path d="M32 21c-5-9-15-8-12-2 2 3 8 2 12 2z"/><path d="M32 21c5-9 15-8 12-2-2 3-8 2-12 2z"/>',
+      prep: { card: '뽑기로 만난 동료에게 작은 선물',
+        desc: '사전에 뽑기로 선물 받을 분을 정할 예정입니다. 뽑은 분에게 어울릴 만한 선물을 2만~3만 원대로 준비해 주세요. 포장에는 받는 분 이름만 적어주시고, 누가 준비했는지는 당일 공개할 때까지 비밀이에요.',
+        note: '받을 분은 운영진이 따로 알려드려요 · 준비 마감 12월 28일(월)까지',
+        checks: ['운영진에게 받을 분 전달받기', '2만~3만 원대 선물 준비하기', '포장에 받는 분 이름만 적기'] },
+      party: { card: '준비한 선물을 전하고, 누가 준비했는지 공개해요.',
+        desc: '포장에 적힌 이름대로 선물을 전해 주세요. 마지막으로 누가 누구의 선물을 준비했는지 공개합니다!', note: '' } },
+    quiz: { en: 'Golden Bell', ko: '퀴즈 - 도전! 글앤그림 골든벨', tone: '#4a3416',
+      art: '<path d="M32 9v5"/><path d="M19 45c1-6 1-10 1-14 0-9 5-16 12-16s12 7 12 16c0 4 0 8 1 14z"/><path d="M14 45h36"/><path d="M28 50a4 4 0 0 0 8 0"/><path d="M25 24c1.5-3 3.5-4.5 6-5"/><path d="M52 14l2-3M55 21h3M12 14l-2-3M9 21H6"/>',
+      prep: { card: '신조어, 초성, 확대 사진까지 세 가지 퀴즈를 만나 보세요.', chip: '당일 공개',
+        desc: '식사 중에 가볍게 즐겨주세요!\n단, 북엇국이 식기 전에 정답을 외치는 분이 승자예요.', note: '신조어 맞추기 · 초성 퀴즈 · 확대 사진 맞추기' },
+      party: { card: '식사하며 가볍게! 신조어, 초성, 확대 사진 퀴즈',
+        desc: '식사 중에 가볍게 즐겨주세요!\n단, 북엇국이 식기 전에 정답을 외치는 분이 승자예요.', note: '신조어 맞추기 · 초성 퀴즈 · 확대 사진 맞추기' } }
+  };
+  const LAYOUT = {
+    prep: [{ title: '미리 준비해 주세요', sub: '12.28(월)까지', keys: ['dress', 'gift'] },
+           { title: '당일에 함께해요', sub: '12.29(화)', keys: ['quiz'] }],
+    party: [{ title: '오늘은 이렇게 진행해요', sub: '12.29(화)', keys: ['quiz', 'dress', 'gift'] }]
+  };
+
+  // 준비 체크리스트: 이 기기에 이름별로 저장
+  const loadChecks = () => { try { return JSON.parse(localStorage.getItem('snp2026-checks') || '{}'); } catch (x) { return {}; } };
+  const saveChecks = all => { try { localStorage.setItem('snp2026-checks', JSON.stringify(all)); } catch (x) {} };
+  const who = () => (session && session.name) || '_guest';
+  const myChecks = k => ((loadChecks()[who()] || {})[k]) || [];
+
+  const ticketHtml = (k, no, m) => {
+    const t = T[k], d = t[m];
+    let chip = '';
+    if (m === 'prep' && d.checks) {
+      const n = myChecks(k).filter(Boolean).length, all = d.checks.length;
+      chip = `<span class="chip${n === all ? ' done' : ''}">준비 ${n}/${all}</span>`;
+    } else if (d.chip) chip = `<span class="chip">${d.chip}</span>`;
+    return `<button class="ticket" type="button" data-panel="${k}" style="--tone:${t.tone}" aria-label="${t.ko} 안내 열기">
+      <span class="stub"><span class="stubTxt"><span class="spark" aria-hidden="true">✧</span><span class="en" lang="en">${t.en}</span></span>
+        <svg class="art" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${t.art}</svg>
+        <span class="no" aria-hidden="true">No.0${no}</span></span>
+      <span class="tBody"><span class="tTitle"><h3>${t.ko}</h3>${CHEV}</span><p>${d.card}</p>${chip}</span>
+    </button>`;
+  };
+
+  const drawGroups = (el, m) => {
+    el.classList.toggle('single', m === 'party');
+    el.dataset.mode = m;
+    let no = 0;
+    el.innerHTML = LAYOUT[m].map(g => `<section class="group"><h2 class="groupTitle">${g.title} <small>${g.sub}</small></h2>
+      <div class="tickets n${g.keys.length === 2 ? 2 : g.keys.length === 1 ? 1 : 3}">${g.keys.map(k => ticketHtml(k, ++no, m)).join('')}</div></section>`).join('');
+  };
+  const renderNotice = () => {
+    const left = daysLeft();
+    document.getElementById('noticeDday').textContent = left > 0 ? 'D-' + left : 'D-DAY';
+    drawGroups(document.getElementById('noticeGroups'), 'prep');
+  };
+
+  const renderProgram = () => {
+    const m = mode(), left = daysLeft();
+    document.getElementById('dday').textContent = left > 0 ? 'D-' + left : 'D-DAY';
+    document.getElementById('phaseText').textContent = m === 'prep'
+      ? '12월 28일까지 미리 준비해 주세요'
+      : (preview ? '당일 화면 미리보기 중이에요 (운영자에게만 보여요)' : '오늘은 송년의밤! 이렇게 진행돼요');
+    drawGroups(document.getElementById('groups'), m);
+    const isAdmin = session && session.role === 'admin';
+    document.getElementById('adminBox').hidden = !isAdmin;
+    document.getElementById('previewToggle').textContent = preview ? '준비 화면으로 돌아가기' : '당일 화면 미리보기';
+    document.getElementById('previewToggle').hidden = daysLeft() <= 0;
+  };
+
+  const panel = document.getElementById('panel');
+  const pChecks = document.getElementById('panelChecks');
+  const pPairs = document.getElementById('panelPairs');
+  let openKey = null;
+  const closePanel = () => panel.close();
+  panel.addEventListener('close', () => { if (openKey) { if (!program.hidden) renderProgram(); if (!notice.hidden) renderNotice(); } openKey = null; });
+
+  const pairsHtml = list => list.map(([a, b]) => `<li><span>${esc(a)}</span><span>→</span><span>${esc(b)}</span></li>`).join('');
+
+  const onTicket = e => {
+    const btn = e.target.closest('.ticket');
+    if (!btn) return;
+    const k = btn.dataset.panel, t = T[k], m = e.currentTarget.dataset.mode || mode(), d = t[m];
+    openKey = k;
+    document.getElementById('panelArt').innerHTML = t.art;
+    document.getElementById('panelEn').textContent = t.en;
+    document.getElementById('panelTitle').textContent = t.ko;
+    document.getElementById('panelDesc').textContent = d.desc;
+    // 준비 체크리스트
+    if (m === 'prep' && d.checks) {
+      const mine = myChecks(k);
+      pChecks.innerHTML = '<b>나의 준비 체크</b>' + d.checks.map((c, i) =>
+        `<label><input type="checkbox" data-i="${i}"${mine[i] ? ' checked' : ''}>${esc(c)}</label>`).join('');
+      pChecks.hidden = false;
+    } else pChecks.hidden = true;
+    // 당일 선물 공개 명단
+    let note = d.note;
+    pPairs.hidden = true;
+    if (m === 'party' && k === 'gift') {
+      const local = (session && session.role === 'admin' && loadDraw()) || null;
+      const list = REVEAL.length ? REVEAL : (local ? local.pairs : []);
+      if (list.length) {
+        pPairs.innerHTML = pairsHtml(list);
+        pPairs.hidden = false;
+        note = REVEAL.length ? '주는 분 → 받는 분' : '운영자 기기에 저장된 뽑기 결과예요. 화면을 보여주며 공개해 주세요.';
+      } else note = '누가 준비했는지는 운영진이 현장에서 공개해요.';
+    }
+    document.getElementById('panelNote').textContent = note;
+    document.getElementById('panelNote').hidden = !note;
+    panel.showModal();
+  };
+  document.getElementById('groups').addEventListener('click', onTicket);
+  document.getElementById('noticeGroups').addEventListener('click', onTicket);
+  pChecks.addEventListener('change', e => {
+    const box = e.target.closest('input[type=checkbox]');
+    if (!box || !openKey) return;
+    const all = loadChecks();
+    const mine = all[who()] || (all[who()] = {});
+    const arr = mine[openKey] || (mine[openKey] = []);
+    arr[+box.dataset.i] = box.checked;
+    saveChecks(all);
+  });
+  document.getElementById('panelClose').addEventListener('click', closePanel);
+  document.getElementById('panelOk').addEventListener('click', closePanel);
+  panel.addEventListener('click', e => { if (e.target === panel) closePanel(); });
+
+  // ── 운영자 전용: 선물 뽑기 (결과는 이 기기에만 저장)
+  const loadDraw = () => { try { return JSON.parse(localStorage.getItem('snp2026-draw') || 'null'); } catch (x) { return null; } };
+  const saveDraw = v => { try { v ? localStorage.setItem('snp2026-draw', JSON.stringify(v)) : localStorage.removeItem('snp2026-draw'); return true; } catch (x) { return false; } };
+  const drawNames = document.getElementById('drawNames');
+  const drawBtn = document.getElementById('drawBtn');
+  const drawMsg = document.getElementById('drawMsg');
+  const drawResult = document.getElementById('drawResult');
+  const drawCopy = document.getElementById('drawCopy');
+  const drawClear = document.getElementById('drawClear');
+  let armed = false;
+  const showDraw = () => {
+    const d = loadDraw();
+    if (d) {
+      drawNames.value = d.names.join('\n');
+      drawResult.innerHTML = pairsHtml(d.pairs);
+      drawMsg.textContent = `${d.at}에 뽑은 결과예요. 주는 분 → 받는 분`;
+    } else {
+      drawResult.innerHTML = '';
+      drawMsg.textContent = '';
+    }
+    drawResult.hidden = !d;
+    drawCopy.hidden = drawClear.hidden = !d;
+    drawBtn.textContent = d ? '다시 뽑기' : '뽑기';
+    armed = false;
+  };
+  drawBtn.addEventListener('click', () => {
+    const names = [...new Set(drawNames.value.split(/\n|,/).map(v => v.trim()).filter(Boolean))];
+    if (names.length < 3) { drawMsg.textContent = '이름을 3명 이상 적어 주세요. (중복된 이름은 한 번만 셉니다)'; return; }
+    if (loadDraw() && !armed) { armed = true; drawBtn.textContent = '한 번 더 누르면 새로 뽑아요'; return; }
+    // 모두가 한 줄로 이어지게 섞기(Sattolo): 자기 자신은 절대 뽑히지 않음
+    const order = names.slice();
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * i);
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    const pairs = order.map((n, i) => [n, order[(i + 1) % order.length]]).sort((a, b) => names.indexOf(a[0]) - names.indexOf(b[0]));
+    const n = new Date();
+    const at = `${n.getMonth() + 1}월 ${n.getDate()}일 ${String(n.getHours()).padStart(2, '0')}:${String(n.getMinutes()).padStart(2, '0')}`;
+    if (!saveDraw({ names, pairs, at })) drawMsg.textContent = '이 브라우저에서는 결과를 저장할 수 없어요. 결과를 꼭 복사해 두세요.';
+    showDraw();
+    if (!loadDraw()) { drawResult.innerHTML = pairsHtml(pairs); drawResult.hidden = false; }
+  });
+  drawCopy.addEventListener('click', async () => {
+    const d = loadDraw();
+    if (!d) return;
+    const text = '[송년의밤 선물 뽑기 결과 · 운영자 전용]\n' + d.pairs.map(([a, b]) => `${a} → ${b}`).join('\n');
+    try { await navigator.clipboard.writeText(text); drawMsg.textContent = '결과를 복사했어요. 다른 운영자에게만 공유해 주세요.'; }
+    catch (x) { drawMsg.textContent = '복사가 막혀 있어요. 결과를 직접 선택해서 복사해 주세요.'; }
+  });
+  let clearArmed = false;
+  drawClear.addEventListener('click', () => {
+    if (!clearArmed) { clearArmed = true; drawClear.textContent = '한 번 더 누르면 지워져요'; return; }
+    clearArmed = false;
+    drawClear.textContent = '결과 지우기';
+    saveDraw(null);
+    showDraw();
+  });
+  document.getElementById('previewToggle').addEventListener('click', () => {
+    preview = preview ? null : 'party';
+    renderProgram();
+  });
+
+  codeIn.addEventListener('input', () => { codeIn.value = codeIn.value.replace(/\D/g, '').slice(0, 4); });
+
+  // 운영자 명단: 이름과 코드는 원문 대신 해시로만 보관. 명단에 없는 이름은 누구든 일반 참여자로 공통 코드 입장
+  const SALT = 'snp2026-yearend:';
+  const ROSTER = {
+    "25e94298b76ce60dcda33bac8598d720b4d175c4aebb634ffa0008a828f55f0c": "admin",
+    "1c51d59d076ab28e1dcc59cffcd7b2765d0603dbc2467df0d35f3f512f2b11ea": "admin",
+    "951135e4032a3ca41dd79238a6e0b37eede8aa4dbe5a6c239c0729e9cec0a05c": "admin"
+  };
+  const CODES = {"participant": "adee29370cdee3b13407a886c670017b358bc38ca6dabdcd427df192cccf49d4", "admin": "adee29370cdee3b13407a886c670017b358bc38ca6dabdcd427df192cccf49d4"}; // participant = 일반 참여자 공통 코드, admin = 운영자 코드 (지금은 둘 다 같은 코드)
+  const sha = async v => {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(SALT + v));
+    return Array.from(new Uint8Array(buf), x => x.toString(16).padStart(2, '0')).join('');
+  };
+  const btn = form.querySelector('button');
+  const fail = (input, msg) => {
+    err.textContent = msg;
+    input.setAttribute('aria-invalid', 'true');
+    input.focus();
+  };
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const name = nameIn.value.replace(/\s+/g, '');
+    const code = codeIn.value.trim();
+    nameIn.removeAttribute('aria-invalid');
+    codeIn.removeAttribute('aria-invalid');
+    if (!name) return fail(nameIn, '이름을 입력해 주세요.');
+    if (!/^\d{4}$/.test(code)) return fail(codeIn, '입장 코드 4자리 숫자를 입력해 주세요.');
+    btn.disabled = true;
+    try {
+      const role = ROSTER[await sha(name)] || 'member';
+      const expected = role === 'admin' ? CODES.admin : CODES.participant;
+      if (await sha('code:' + code) !== expected) return fail(codeIn, '입장 코드가 맞지 않아요.');
+      err.textContent = '';
+      saveSession({ name, role });
+      codeIn.value = '';
+      location.hash = '#program';
+    } catch (x) {
+      err.textContent = '이 브라우저에서는 입장 확인을 할 수 없어요. 다른 브라우저로 열어 주세요.';
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  route();
+}
+</script>
+</body>
+</html>
