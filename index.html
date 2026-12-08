@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2026 글앤그림 송년의밤 연말파티</title>
-<meta name="claude:search" content="연말 송년회 초대장 한 장짜리 페이지. 행사 제목, 일시, 장소와 입장하기 버튼이 와인색 카드 안에 담겨 있고, 입장하기를 누르면 이름과 4자리 입장 코드를 넣는 같은 디자인의 입장 카드가 열리고, 입장하면 드레스코드·선물 교환·골든벨 퀴즈 세 장의 티켓 카드로 된 파티 프로그램이 나온다. 뒤로는 어두운 숲빛 밤에 전나무 가지와 따뜻한 보케 조명이 번진다. 본문은 하나의 글꼴로 통일되어 있고, Year-end Party 장식 문구만 뾰족한 펜 필기체다. 크리스마스 파티 초대장, 이벤트 안내 카드.">
+<meta name="claude:search" content="연말 송년회 초대장 한 장짜리 페이지. 행사 제목, 일시, 장소와 입장하기 버튼이 와인색 카드 안에 담겨 있고, 입장하기를 누르면 이름과 4자리 입장 코드를 넣는 같은 디자인의 입장 카드가 열리고, 입장하면 파티 프로그램이 나오는데, 행사 전에는 D-day와 함께 드레스코드·선물 교환 준비 안내와 체크리스트를, 행사 당일에는 진행 순서를 티켓 카드로 보여준다. 운영자는 선물 뽑기 도구를 쓸 수 있다. 뒤로는 어두운 숲빛 밤에 전나무 가지와 따뜻한 보케 조명이 번진다. 본문은 하나의 글꼴로 통일되어 있고, Year-end Party 장식 문구만 뾰족한 펜 필기체다. 크리스마스 파티 초대장, 이벤트 안내 카드.">
 <meta name="description" content="우리의 한 페이지 · 글앤그림 송년회 초대장과 이벤트 안내">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -163,6 +163,37 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
 @media(max-width:600px){.who{order:3;width:fit-content;margin:4px auto 0}.partyNav{justify-content:space-between}
 }
 @media(prefers-reduced-motion:reduce){.ticket,.ticket .tTitle svg{transition:none}.ticket:hover{transform:none}}
+/* 준비 → 당일 2단 구성 */
+.phase{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:-14px auto clamp(26px,4vw,40px);font-size:15px;color:var(--ink);text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.dday{padding:4px 14px;border-radius:999px;background:var(--gold);color:var(--btnInk);font-size:14px;font-weight:800;letter-spacing:.04em;text-shadow:none;box-shadow:0 0 22px -4px rgba(243,162,90,.6)}
+.groups{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:start}
+.groups.single{grid-template-columns:minmax(0,1fr)}
+.groupTitle{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px;font-size:17px;font-weight:700;text-shadow:0 1px 12px rgba(0,0,0,.7)}
+.groupTitle small{font-size:13px;font-weight:600;color:var(--gold)}
+.tickets.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tickets.n1{grid-template-columns:minmax(0,1fr)}
+.chip{display:inline-block;margin-top:10px;padding:2px 10px;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:600;color:var(--gold)}
+.chip.done{background:var(--gold);color:var(--btnInk);border-color:var(--gold)}
+.checks{margin:18px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:rgba(11,20,18,.35);text-align:left;display:grid;gap:4px}
+.checks b{font-size:13px;color:var(--gold);margin-bottom:2px}
+.checks label{display:flex;align-items:center;gap:10px;min-height:40px;font-size:15px;cursor:pointer}
+.checks input{width:20px;height:20px;accent-color:#d9b46a;flex:none}
+.pairs{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:6px;text-align:left}
+.pairs li{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;padding:9px 14px;border:1px solid var(--line);border-radius:8px;background:rgba(11,20,18,.35);font-size:15px}
+.pairs li span:nth-child(2){color:var(--gold);font-size:13px}
+.pairs li span:last-child{text-align:right;font-weight:700}
+.adminBox{margin-top:clamp(28px,5vw,44px);padding:24px clamp(18px,4vw,32px);border:1px dashed var(--gold);border-radius:10px;background:rgba(42,9,18,.88);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.adminHead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.adminHead h2{margin:0;font-size:19px;display:flex;align-items:center;gap:10px}
+.adminHead .role{margin:0}
+.adminHelp{margin:12px 0 0;font-size:14px;line-height:1.7;color:var(--soft);word-break:keep-all}
+.adminBox label{display:block;margin-top:16px;font-size:14px;font-weight:600;color:var(--gold)}
+.adminBox textarea{display:block;width:100%;margin-top:7px;padding:12px 14px;font:inherit;font-size:16px;line-height:1.6;color:var(--ink);background:rgba(11,20,18,.55);border:1px solid var(--line);border-radius:6px;resize:vertical}
+.adminBox textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,180,106,.25)}
+.adminBtns{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.adminBtns .primary{width:auto;margin:0;padding:0 28px}
+.drawMsg{min-height:1.4em;margin:10px 0 0;font-size:14px;color:var(--soft)}
+@media(max-width:860px){.groups{grid-template-columns:minmax(0,1fr);max-width:480px;margin:0 auto}.tickets.n2{grid-template-columns:minmax(0,1fr)}}
 [hidden]{display:none!important}
 .glow{animation:gl 5s ease-in-out infinite}
 @keyframes gl{0%,100%{opacity:var(--o)}50%{opacity:calc(var(--o) * .45)}}
@@ -235,6 +266,16 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
   .tTitle h3{font-size:16px}
   .tTitle svg{width:16px;height:16px}
   .tBody p{margin-top:3px;font-size:13px;line-height:1.5}
+  .phase{margin:-8px auto 16px;font-size:13px;gap:8px}
+  .dday{font-size:12px;padding:3px 11px}
+  .groups{gap:18px}
+  .groupTitle{font-size:14px;margin-bottom:8px}
+  .groupTitle small{font-size:12px}
+  .chip{margin-top:6px;font-size:11px}
+  .adminBox{padding:18px 16px}
+  .pairs{gap:5px}
+  .pairs li{padding:7px 12px;font-size:14px}
+  .adminHead h2{font-size:16px}
 }
 </style>
 </head>
@@ -291,32 +332,25 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
       <div class="script" lang="en" aria-hidden="true">Party Program</div>
       <h1 id="progTitle">파티 프로그램</h1>
     </header>
-    <div class="tickets">
-      <button class="ticket" type="button" data-panel="dress" style="--tone:#5a1426" aria-label="드레스코드 안내 열기">
-        <span class="stub">
-          <span class="stubTxt"><span class="spark" aria-hidden="true">✧</span><span class="en" lang="en">Dress Code</span></span>
-          <svg class="art" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 8c2.5 0 4 1.6 4 3.5S34.5 15 32 16v4"/><path d="M32 20 14 30h36z"/><path d="M23 30l-7 26h32l-7-26"/><path d="M20 41h24"/><path fill="currentColor" stroke="none" d="M32 45l1.3 2.7 3 .4-2.2 2 .6 3-2.7-1.5-2.7 1.5.6-3-2.2-2 3-.4z"/></svg>
-          <span class="no" aria-hidden="true">No.01</span>
-        </span>
-        <span class="tBody"><span class="tTitle"><h3>드레스코드</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span><p>내 착장에 글앤그림 작품 하나를 숨겨주세요.</p></span>
-      </button>
-      <button class="ticket" type="button" data-panel="gift" style="--tone:#1d3a2c" aria-label="선물 교환 안내 열기">
-        <span class="stub">
-          <span class="stubTxt"><span class="spark" aria-hidden="true">✧</span><span class="en" lang="en">Gift Exchange</span></span>
-          <svg class="art" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 29h38v27H13z"/><path d="M10 21h44v8H10z"/><path d="M32 21v35"/><path d="M32 21c-5-9-15-8-12-2 2 3 8 2 12 2z"/><path d="M32 21c5-9 15-8 12-2-2 3-8 2-12 2z"/></svg>
-          <span class="no" aria-hidden="true">No.02</span>
-        </span>
-        <span class="tBody"><span class="tTitle"><h3>선물 교환</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span><p>뽑기로 만난 동료에게 작은 선물</p></span>
-      </button>
-      <button class="ticket" type="button" data-panel="quiz" style="--tone:#4a3416" aria-label="퀴즈 - 도전! 글앤그림 골든벨 안내 열기">
-        <span class="stub">
-          <span class="stubTxt"><span class="spark" aria-hidden="true">✧</span><span class="en" lang="en">Golden Bell</span></span>
-          <svg class="art" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 9v5"/><path d="M19 45c1-6 1-10 1-14 0-9 5-16 12-16s12 7 12 16c0 4 0 8 1 14z"/><path d="M14 45h36"/><path d="M28 50a4 4 0 0 0 8 0"/><path d="M25 24c1.5-3 3.5-4.5 6-5"/><path d="M52 14l2-3M55 21h3M12 14l-2-3M9 21H6"/></svg>
-          <span class="no" aria-hidden="true">No.03</span>
-        </span>
-        <span class="tBody"><span class="tTitle"><h3>퀴즈 - 도전! 글앤그림 골든벨</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span><p>신조어, 초성, 확대 사진까지 세 가지 퀴즈를 만나 보세요.</p></span>
-      </button>
-    </div>
+    <div class="phase" id="phase"><span class="dday" id="dday"></span><span id="phaseText"></span></div>
+    <div class="groups" id="groups"></div>
+
+    <section class="adminBox" id="adminBox" aria-labelledby="adminTitle" hidden>
+      <div class="adminHead">
+        <h2 id="adminTitle"><span class="role">운영자 전용</span> 선물 뽑기</h2>
+        <button class="partyHome" type="button" id="previewToggle">당일 화면 미리보기</button>
+      </div>
+      <p class="adminHelp">참여자 이름을 한 줄에 한 명씩 적고 뽑기를 누르세요. 자기 자신은 뽑히지 않아요. 결과는 <b>이 기기에만</b> 저장되고 일반 참여자에게는 보이지 않아요. 각자에게 받을 분을 따로 알려주시고, 29일에는 선물 교환 카드에서 전체 명단을 공개할 수 있어요.</p>
+      <label for="drawNames">참여자 명단</label>
+      <textarea id="drawNames" rows="6" placeholder="예)&#10;정연정&#10;박신이&#10;이민아"></textarea>
+      <div class="adminBtns">
+        <button class="entry primary" type="button" id="drawBtn">뽑기</button>
+        <button class="partyHome" type="button" id="drawCopy" hidden>결과 복사</button>
+        <button class="partyHome ghost" type="button" id="drawClear" hidden>결과 지우기</button>
+      </div>
+      <p class="drawMsg" id="drawMsg" role="status"></p>
+      <ol class="pairs" id="drawResult" hidden></ol>
+    </section>
   </section>
   <svg class="scene front" id="front" aria-hidden="true"></svg>
 </main>
@@ -330,6 +364,8 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
     <div class="script" lang="en" aria-hidden="true" id="panelEn"></div>
     <h2 id="panelTitle"></h2>
     <p class="panelDesc" id="panelDesc"></p>
+    <div class="checks" id="panelChecks" hidden></div>
+    <ol class="pairs" id="panelPairs" hidden></ol>
     <p class="panelNote" id="panelNote"></p>
     <button class="entry primary" type="button" id="panelOk">확인</button>
   </div>
@@ -451,6 +487,8 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
     if (view === 'program') {
       document.getElementById('whoName').textContent = session.name;
       document.getElementById('whoRole').hidden = session.role !== 'admin';
+      renderProgram();
+      if (session.role === 'admin') showDraw();
     }
     window.scrollTo(0, 0);
     if (view === 'login') nameIn.focus({ preventScroll: true });
@@ -459,34 +497,205 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
 
   document.getElementById('logout').addEventListener('click', () => {
     saveSession(null);
+    preview = null;
     form.reset();
     location.hash = '#invitation';
   });
 
-  // 프로그램 안내 팝업
-  const PANELS = {
-    dress: { en: 'Dress Code', ko: '드레스코드', note: '',
-      desc: '글앤그림 작품을 떠올리게 하는 색깔이나 소품을 하나만 더해 주세요. 옷장에 있는 옷, 양말, 액세서리로도 충분합니다. 당일에는 서로 어떤 작품인지 맞혀보고, ‘듣고 보니 제일 그럴듯한 착장’도 뽑아볼게요!' },
-    gift: { en: 'Gift Exchange', ko: '선물 교환', note: '',
-      desc: '사전에 뽑기로 선물 받을 분을 정할 예정입니다. 뽑은 분에게 어울릴 만한 선물을 2만~3만 원대로 준비해 주세요. 포장에는 받는 분 이름만 적어주시고, 누가 준비했는지는 당일 공개할 때까지 비밀이에요.' },
-    quiz: { en: 'Golden Bell', ko: '퀴즈 - 도전! 글앤그림 골든벨', note: '신조어 맞추기 · 초성 퀴즈 · 확대 사진 맞추기',
-      desc: '식사 중에 가볍게 즐겨주세요!\n단, 북엇국이 식기 전에 정답을 외치는 분이 승자예요.' }
+  // ── 파티 프로그램: 12월 28일까지는 '준비', 12월 29일부터는 '당일' 화면
+  const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const PARTY_DAY = new Date(2026, 11, 29);
+  const today = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
+  const daysLeft = () => Math.round((PARTY_DAY - today()) / 86400000);
+  let preview = null; // 운영자 미리보기: 'party' | null
+  const mode = () => preview || (daysLeft() <= 0 ? 'party' : 'prep');
+
+  // 당일 공개용 명단. 29일 전에는 비워 둡니다. 예) [['주는 분', '받는 분'], ...]
+  const REVEAL = [];
+
+  const CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
+  const T = {
+    dress: { en: 'Dress Code', ko: '드레스코드', tone: '#5a1426',
+      art: '<path d="M32 8c2.5 0 4 1.6 4 3.5S34.5 15 32 16v4"/><path d="M32 20 14 30h36z"/><path d="M23 30l-7 26h32l-7-26"/><path d="M20 41h24"/><path fill="currentColor" stroke="none" d="M32 45l1.3 2.7 3 .4-2.2 2 .6 3-2.7-1.5-2.7 1.5.6-3-2.2-2 3-.4z"/>',
+      prep: { card: '내 착장에 글앤그림 작품 하나를 숨겨주세요.',
+        desc: '글앤그림 작품을 떠올리게 하는 색깔이나 소품을 하나만 더해 주세요. 옷장에 있는 옷, 양말, 액세서리로도 충분합니다. 당일에는 서로 어떤 작품인지 맞혀보고, ‘듣고 보니 제일 그럴듯한 착장’도 뽑아볼게요!',
+        note: '준비 마감 · 12월 28일(월)까지',
+        checks: ['떠올릴 글앤그림 작품 정하기', '작품을 닮은 색깔이나 소품 고르기', '29일에 입고 올 착장 준비 끝'] },
+      party: { card: '서로의 착장 속 작품을 맞히고, 베스트 착장을 뽑아요.',
+        desc: '오늘 착장에 숨긴 글앤그림 작품을 서로 맞혀보세요. 설명을 듣고 나면 ‘듣고 보니 제일 그럴듯한 착장’을 함께 뽑아요!', note: '' } },
+    gift: { en: 'Gift Exchange', ko: '선물 교환', tone: '#1d3a2c',
+      art: '<path d="M13 29h38v27H13z"/><path d="M10 21h44v8H10z"/><path d="M32 21v35"/><path d="M32 21c-5-9-15-8-12-2 2 3 8 2 12 2z"/><path d="M32 21c5-9 15-8 12-2-2 3-8 2-12 2z"/>',
+      prep: { card: '뽑기로 만난 동료에게 작은 선물',
+        desc: '사전에 뽑기로 선물 받을 분을 정할 예정입니다. 뽑은 분에게 어울릴 만한 선물을 2만~3만 원대로 준비해 주세요. 포장에는 받는 분 이름만 적어주시고, 누가 준비했는지는 당일 공개할 때까지 비밀이에요.',
+        note: '받을 분은 운영진이 따로 알려드려요 · 준비 마감 12월 28일(월)까지',
+        checks: ['운영진에게 받을 분 전달받기', '2만~3만 원대 선물 준비하기', '포장에 받는 분 이름만 적기'] },
+      party: { card: '준비한 선물을 전하고, 누가 준비했는지 공개해요.',
+        desc: '포장에 적힌 이름대로 선물을 전해 주세요. 마지막으로 누가 누구의 선물을 준비했는지 공개합니다!', note: '' } },
+    quiz: { en: 'Golden Bell', ko: '퀴즈 - 도전! 글앤그림 골든벨', tone: '#4a3416',
+      art: '<path d="M32 9v5"/><path d="M19 45c1-6 1-10 1-14 0-9 5-16 12-16s12 7 12 16c0 4 0 8 1 14z"/><path d="M14 45h36"/><path d="M28 50a4 4 0 0 0 8 0"/><path d="M25 24c1.5-3 3.5-4.5 6-5"/><path d="M52 14l2-3M55 21h3M12 14l-2-3M9 21H6"/>',
+      prep: { card: '신조어, 초성, 확대 사진까지 세 가지 퀴즈를 만나 보세요.', chip: '당일 공개',
+        desc: '식사 중에 가볍게 즐겨주세요!\n단, 북엇국이 식기 전에 정답을 외치는 분이 승자예요.', note: '신조어 맞추기 · 초성 퀴즈 · 확대 사진 맞추기' },
+      party: { card: '식사하며 가볍게! 신조어, 초성, 확대 사진 퀴즈',
+        desc: '식사 중에 가볍게 즐겨주세요!\n단, 북엇국이 식기 전에 정답을 외치는 분이 승자예요.', note: '신조어 맞추기 · 초성 퀴즈 · 확대 사진 맞추기' } }
   };
+  const LAYOUT = {
+    prep: [{ title: '미리 준비해 주세요', sub: '12.28(월)까지', keys: ['dress', 'gift'] },
+           { title: '당일에 함께해요', sub: '12.29(화)', keys: ['quiz'] }],
+    party: [{ title: '오늘은 이렇게 진행해요', sub: '12.29(화)', keys: ['quiz', 'dress', 'gift'] }]
+  };
+
+  // 준비 체크리스트: 이 기기에 이름별로 저장
+  const loadChecks = () => { try { return JSON.parse(localStorage.getItem('snp2026-checks') || '{}'); } catch (x) { return {}; } };
+  const saveChecks = all => { try { localStorage.setItem('snp2026-checks', JSON.stringify(all)); } catch (x) {} };
+  const myChecks = k => ((loadChecks()[session && session.name] || {})[k]) || [];
+
+  const ticketHtml = (k, no, m) => {
+    const t = T[k], d = t[m];
+    let chip = '';
+    if (m === 'prep' && d.checks) {
+      const n = myChecks(k).filter(Boolean).length, all = d.checks.length;
+      chip = `<span class="chip${n === all ? ' done' : ''}">준비 ${n}/${all}</span>`;
+    } else if (d.chip) chip = `<span class="chip">${d.chip}</span>`;
+    return `<button class="ticket" type="button" data-panel="${k}" style="--tone:${t.tone}" aria-label="${t.ko} 안내 열기">
+      <span class="stub"><span class="stubTxt"><span class="spark" aria-hidden="true">✧</span><span class="en" lang="en">${t.en}</span></span>
+        <svg class="art" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${t.art}</svg>
+        <span class="no" aria-hidden="true">No.0${no}</span></span>
+      <span class="tBody"><span class="tTitle"><h3>${t.ko}</h3>${CHEV}</span><p>${d.card}</p>${chip}</span>
+    </button>`;
+  };
+
+  const renderProgram = () => {
+    const m = mode(), left = daysLeft();
+    document.getElementById('dday').textContent = left > 0 ? 'D-' + left : 'D-DAY';
+    document.getElementById('phaseText').textContent = m === 'prep'
+      ? '12월 28일까지 미리 준비해 주세요'
+      : (preview ? '당일 화면 미리보기 중이에요 (운영자에게만 보여요)' : '오늘은 송년의밤! 이렇게 진행돼요');
+    const groups = document.getElementById('groups');
+    groups.classList.toggle('single', m === 'party');
+    let no = 0;
+    groups.innerHTML = LAYOUT[m].map(g => `<section class="group"><h2 class="groupTitle">${g.title} <small>${g.sub}</small></h2>
+      <div class="tickets n${g.keys.length === 2 ? 2 : g.keys.length === 1 ? 1 : 3}">${g.keys.map(k => ticketHtml(k, ++no, m)).join('')}</div></section>`).join('');
+    const isAdmin = session && session.role === 'admin';
+    document.getElementById('adminBox').hidden = !isAdmin;
+    document.getElementById('previewToggle').textContent = preview ? '준비 화면으로 돌아가기' : '당일 화면 미리보기';
+    document.getElementById('previewToggle').hidden = daysLeft() <= 0;
+  };
+
   const panel = document.getElementById('panel');
+  const pChecks = document.getElementById('panelChecks');
+  const pPairs = document.getElementById('panelPairs');
+  let openKey = null;
   const closePanel = () => panel.close();
-  document.querySelectorAll('.ticket').forEach(btn => btn.addEventListener('click', () => {
-    const k = btn.dataset.panel, d = PANELS[k];
-    document.getElementById('panelArt').innerHTML = btn.querySelector('.art').innerHTML;
-    document.getElementById('panelEn').textContent = d.en;
-    document.getElementById('panelTitle').textContent = d.ko;
+  panel.addEventListener('close', () => { if (openKey) renderProgram(); openKey = null; });
+
+  const pairsHtml = list => list.map(([a, b]) => `<li><span>${esc(a)}</span><span>→</span><span>${esc(b)}</span></li>`).join('');
+
+  document.getElementById('groups').addEventListener('click', e => {
+    const btn = e.target.closest('.ticket');
+    if (!btn) return;
+    const k = btn.dataset.panel, t = T[k], m = mode(), d = t[m];
+    openKey = k;
+    document.getElementById('panelArt').innerHTML = t.art;
+    document.getElementById('panelEn').textContent = t.en;
+    document.getElementById('panelTitle').textContent = t.ko;
     document.getElementById('panelDesc').textContent = d.desc;
-    document.getElementById('panelNote').textContent = d.note;
-    document.getElementById('panelNote').hidden = !d.note;
+    // 준비 체크리스트
+    if (m === 'prep' && d.checks) {
+      const mine = myChecks(k);
+      pChecks.innerHTML = '<b>나의 준비 체크</b>' + d.checks.map((c, i) =>
+        `<label><input type="checkbox" data-i="${i}"${mine[i] ? ' checked' : ''}>${esc(c)}</label>`).join('');
+      pChecks.hidden = false;
+    } else pChecks.hidden = true;
+    // 당일 선물 공개 명단
+    let note = d.note;
+    pPairs.hidden = true;
+    if (m === 'party' && k === 'gift') {
+      const local = (session.role === 'admin' && loadDraw()) || null;
+      const list = REVEAL.length ? REVEAL : (local ? local.pairs : []);
+      if (list.length) {
+        pPairs.innerHTML = pairsHtml(list);
+        pPairs.hidden = false;
+        note = REVEAL.length ? '주는 분 → 받는 분' : '운영자 기기에 저장된 뽑기 결과예요. 화면을 보여주며 공개해 주세요.';
+      } else note = '누가 준비했는지는 운영진이 현장에서 공개해요.';
+    }
+    document.getElementById('panelNote').textContent = note;
+    document.getElementById('panelNote').hidden = !note;
     panel.showModal();
-  }));
+  });
+  pChecks.addEventListener('change', e => {
+    const box = e.target.closest('input[type=checkbox]');
+    if (!box || !openKey || !session) return;
+    const all = loadChecks();
+    const mine = all[session.name] || (all[session.name] = {});
+    const arr = mine[openKey] || (mine[openKey] = []);
+    arr[+box.dataset.i] = box.checked;
+    saveChecks(all);
+  });
   document.getElementById('panelClose').addEventListener('click', closePanel);
   document.getElementById('panelOk').addEventListener('click', closePanel);
   panel.addEventListener('click', e => { if (e.target === panel) closePanel(); });
+
+  // ── 운영자 전용: 선물 뽑기 (결과는 이 기기에만 저장)
+  const loadDraw = () => { try { return JSON.parse(localStorage.getItem('snp2026-draw') || 'null'); } catch (x) { return null; } };
+  const saveDraw = v => { try { v ? localStorage.setItem('snp2026-draw', JSON.stringify(v)) : localStorage.removeItem('snp2026-draw'); return true; } catch (x) { return false; } };
+  const drawNames = document.getElementById('drawNames');
+  const drawBtn = document.getElementById('drawBtn');
+  const drawMsg = document.getElementById('drawMsg');
+  const drawResult = document.getElementById('drawResult');
+  const drawCopy = document.getElementById('drawCopy');
+  const drawClear = document.getElementById('drawClear');
+  let armed = false;
+  const showDraw = () => {
+    const d = loadDraw();
+    if (d) {
+      drawNames.value = d.names.join('\n');
+      drawResult.innerHTML = pairsHtml(d.pairs);
+      drawMsg.textContent = `${d.at}에 뽑은 결과예요. 주는 분 → 받는 분`;
+    } else {
+      drawResult.innerHTML = '';
+      drawMsg.textContent = '';
+    }
+    drawResult.hidden = !d;
+    drawCopy.hidden = drawClear.hidden = !d;
+    drawBtn.textContent = d ? '다시 뽑기' : '뽑기';
+    armed = false;
+  };
+  drawBtn.addEventListener('click', () => {
+    const names = [...new Set(drawNames.value.split(/\n|,/).map(v => v.trim()).filter(Boolean))];
+    if (names.length < 3) { drawMsg.textContent = '이름을 3명 이상 적어 주세요. (중복된 이름은 한 번만 셉니다)'; return; }
+    if (loadDraw() && !armed) { armed = true; drawBtn.textContent = '한 번 더 누르면 새로 뽑아요'; return; }
+    // 모두가 한 줄로 이어지게 섞기(Sattolo): 자기 자신은 절대 뽑히지 않음
+    const order = names.slice();
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * i);
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    const pairs = order.map((n, i) => [n, order[(i + 1) % order.length]]).sort((a, b) => names.indexOf(a[0]) - names.indexOf(b[0]));
+    const n = new Date();
+    const at = `${n.getMonth() + 1}월 ${n.getDate()}일 ${String(n.getHours()).padStart(2, '0')}:${String(n.getMinutes()).padStart(2, '0')}`;
+    if (!saveDraw({ names, pairs, at })) drawMsg.textContent = '이 브라우저에서는 결과를 저장할 수 없어요. 결과를 꼭 복사해 두세요.';
+    showDraw();
+    if (!loadDraw()) { drawResult.innerHTML = pairsHtml(pairs); drawResult.hidden = false; }
+  });
+  drawCopy.addEventListener('click', async () => {
+    const d = loadDraw();
+    if (!d) return;
+    const text = '[송년의밤 선물 뽑기 결과 · 운영자 전용]\n' + d.pairs.map(([a, b]) => `${a} → ${b}`).join('\n');
+    try { await navigator.clipboard.writeText(text); drawMsg.textContent = '결과를 복사했어요. 다른 운영자에게만 공유해 주세요.'; }
+    catch (x) { drawMsg.textContent = '복사가 막혀 있어요. 결과를 직접 선택해서 복사해 주세요.'; }
+  });
+  let clearArmed = false;
+  drawClear.addEventListener('click', () => {
+    if (!clearArmed) { clearArmed = true; drawClear.textContent = '한 번 더 누르면 지워져요'; return; }
+    clearArmed = false;
+    drawClear.textContent = '결과 지우기';
+    saveDraw(null);
+    showDraw();
+  });
+  document.getElementById('previewToggle').addEventListener('click', () => {
+    preview = preview ? null : 'party';
+    renderProgram();
+  });
 
   codeIn.addEventListener('input', () => { codeIn.value = codeIn.value.replace(/\D/g, '').slice(0, 4); });
 
