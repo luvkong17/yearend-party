@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2026 글앤그림 송년의밤 연말파티</title>
-<meta name="claude:search" content="연말 송년회 초대장 한 장짜리 페이지. 행사 제목, 일시, 장소와 입장하기 버튼이 와인색 카드 안에 담겨 있고, 행사 전에는 확인하기 버튼이 준비 안내 공지 화면을 열고, 당일에는 입장하기를 누르면 이름과 4자리 입장 코드를 넣는 같은 디자인의 입장 카드가 열리고, 입장하면 파티 프로그램이 나오는데, 행사 전에는 D-day와 함께 드레스코드 준비 안내를, 행사 당일에는 진행 순서를 티켓 카드로 보여준다. 운영자는 선물 뽑기 도구를 쓸 수 있다. 뒤로는 어두운 숲빛 밤에 전나무 가지와 따뜻한 보케 조명이 번진다. 본문은 하나의 글꼴로 통일되어 있고, Year-end Party 장식 문구만 뾰족한 펜 필기체다. 크리스마스 파티 초대장, 이벤트 안내 카드.">
+<meta name="claude:search" content="연말 송년회 초대장 한 장짜리 페이지. 행사 제목, 일시, 장소와 입장하기 버튼이 와인색 카드 안에 담겨 있고, 행사 전에는 열어보기 버튼이 준비 안내 공지 화면을 열고, 당일에는 입장하기를 누르면 이름과 4자리 입장 코드를 넣는 같은 디자인의 입장 카드가 열리고, 입장하면 파티 프로그램이 나오는데, 행사 전에는 D-day와 함께 드레스코드 준비 안내를, 행사 당일에는 진행 순서를 티켓 카드로 보여준다. 운영자는 선물 뽑기 도구를 쓸 수 있다. 뒤로는 어두운 숲빛 밤에 전나무 가지와 따뜻한 보케 조명이 번진다. 본문은 하나의 글꼴로 통일되어 있고, Year-end Party 장식 문구만 뾰족한 펜 필기체다. 크리스마스 파티 초대장, 이벤트 안내 카드.">
 <meta name="description" content="우리의 한 페이지 · 글앤그림 송년회 초대장과 이벤트 안내">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -97,6 +97,12 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
 .entry svg{width:20px;height:20px}
 .inviteDday{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:24px 0 0;font-size:15px;color:var(--ink)}
 .inviteDday+.entry{margin-top:20px}
+/* 배지 아래로 두 줄 문구 */
+.inviteDday{flex-direction:column;gap:10px;text-align:center;word-break:keep-all;line-height:1.6}
+.inviteDday .l1,.inviteDday .l2{display:block}
+.inviteDday .l2{color:var(--soft);font-size:.93em;margin-top:2px}
+.inviteDday .emo{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;margin-left:3px}
+.inviteDday .brM{display:none}
 .noticeLead{max-width:640px;margin:-10px auto clamp(24px,4vw,36px);text-align:center;font-size:15px;line-height:1.7;color:var(--ink);word-break:keep-all;text-shadow:0 1px 12px rgba(0,0,0,.7)}
 .noticeFoot{margin:clamp(24px,4vw,36px) auto 0;padding:12px 18px;width:fit-content;max-width:100%;border-radius:999px;background:rgba(42,9,18,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-align:center;font-size:14px;color:var(--soft);word-break:keep-all}
 .noticeFoot b{color:var(--ink)}
@@ -241,6 +247,7 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
   #viewInvite .inviteDday{margin-top:16px;font-size:13px;gap:8px}
   #viewInvite .inviteDday .dday{font-size:12px;padding:3px 11px}
   #viewInvite .inviteDday+.entry{margin-top:14px}
+  #viewInvite .inviteDday .brM{display:block}
   #viewInvite .entry{margin-top:22px;min-height:46px;padding:0 24px;font-size:15px}
   #viewInvite .entry svg{width:18px;height:18px}
 
@@ -594,11 +601,13 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
       const left = daysLeft();
       document.getElementById('inviteDday').hidden = left < 0;
       document.getElementById('inviteDdayBadge').textContent = left > 0 ? 'D-' + left : 'D-DAY';
-      document.getElementById('inviteDdayText').textContent = left > 0 ? '12월 28일까지 미리 준비해 주세요' : '오늘은 송년의밤! 모두 입장해 주세요';
+      document.getElementById('inviteDdayText').innerHTML = left > 0
+        ? '<span class="l1">2026년의 마지막 씬,<i class="brM"></i> 준비물도 함께 출연합니다.<span class="emo">✨</span></span><span class="l2">초대장을 확인해 주세요</span>'
+        : '<span class="l1">오늘은 송년의밤! 모두 입장해 주세요</span>';
       // 29일 전에는 '확인하기'로 공지를, 당일부터는 '입장하기'로 로그인을 연다
       const entry = document.getElementById('entryBtn');
       entry.href = left > 0 ? '#notice' : '#login';
-      document.getElementById('entryLabel').textContent = left > 0 ? '확인하기' : '입장하기';
+      document.getElementById('entryLabel').textContent = left > 0 ? '열어보기' : '입장하기';
       document.getElementById('entryIcon').innerHTML = left > 0 ? NOTICE_ICON : TICKET_ICON;
     }
     window.scrollTo(0, 0);
