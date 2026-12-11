@@ -193,8 +193,9 @@ const WD = ['일','월','화','수','목','금','토'];
 
 const defaultState = () => ({
   methods: [
-    {id:'kb',   name:'국민카드',   short:'국민',  color:'#f5b82e'},
-    {id:'hd',   name:'현대카드',   short:'현대',  color:'#9b7be0'},
+    {id:'toss',  name:'토스뱅크',   short:'토스',   color:'#3182f6'},
+    {id:'kbank', name:'케이뱅크',   short:'케이',   color:'#7b5cf0'},
+    {id:'kakao', name:'카카오뱅크', short:'카카오', color:'#fee500'},
     {id:'cash', name:'현금·동백전', short:'현금',  color:'#3dbb6e'},
     {id:'npay', name:'N페이·기타',  short:'N페이', color:'#22b35e'},
   ],
@@ -206,6 +207,17 @@ const defaultState = () => ({
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)) || defaultState(); } catch { S = defaultState(); }
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+
+// 국민·현대카드 → 토스·케이·카카오뱅크 교체 (기록이 없는 옛 수단만 정리)
+(function migrateBanks(){
+  const used = new Set(S.tx.map(t => t.methodId));
+  const before = S.methods.length;
+  S.methods = S.methods.filter(x => !((x.id === 'kb' || x.id === 'hd') && !used.has(x.id)));
+  const banks = defaultState().methods.slice(0, 3);
+  let changed = S.methods.length !== before;
+  banks.forEach((b, i) => { if (!S.methods.some(x => x.id === b.id)) { S.methods.splice(i, 0, b); changed = true; } });
+  if (changed) save();
+})();
 
 // ---------- helpers ----------
 const pad = n => String(n).padStart(2,'0');
@@ -675,8 +687,9 @@ function sampleState(){
   const nd = daysIn(prev), off = new Set([2,9,16,19,23,27].filter(d => d <= nd));
   const days = []; for (let d = 1; d <= nd; d++) if (!off.has(d)) days.push(d);
   const plan = [
-    ['kb', 602000, 29, [['쿠팡','shop'],['배달','food'],['마트 장보기','food'],['할부','inst'],['편의점','cafe'],['올리브영','shop'],['점심','food']]],
-    ['hd', 258000, 14, [['KT통신비','tel'],['병원','health'],['약국','health'],['버스','trans'],['택시','trans'],['넷플릭스','tel']]],
+    ['toss',  382000, 18, [['쿠팡','shop'],['배달','food'],['마트 장보기','food'],['편의점','cafe'],['올리브영','shop'],['점심','food']]],
+    ['kbank', 220000, 11, [['할부','inst'],['보험','inst'],['KT통신비','tel'],['넷플릭스','tel'],['다이소','shop']]],
+    ['kakao', 258000, 14, [['병원','health'],['약국','health'],['버스','trans'],['택시','trans'],['카페','cafe']]],
     ['cash',173108, 9, [['동백전 시장','food'],['콩쑥개떡','cafe'],['버스 충전','trans'],['붕어빵','cafe']]],
   ];
   let di = 0;
@@ -693,18 +706,16 @@ function sampleState(){
   }
   st.closed[prev] = Date.now() - 86400000 * 5;
   st.tx.forEach(t => t.createdAt = Math.min(t.createdAt, st.closed[prev] - 1000));
-  st.paid[`${prev}|kb`] = {label:`${cm}/14`, amount:590978};
-  st.paid[`${prev}|hd`] = {label:`${cm}/15`, amount:257570};
 
   // 이번 달: 오늘까지 도장판 채우기
   const td = +today().slice(8);
   const curPlan = [
-    [3,'kb',38900,'shop','마트 장보기'],[3,'cash',13500,'cafe','콩쑥개떡'],
-    [4,'kb',21400,'food','배달'],
-    [5,'hd',55000,'tel','KT통신비'],
+    [3,'toss',38900,'shop','마트 장보기'],[3,'cash',13500,'cafe','콩쑥개떡'],
+    [4,'kakao',21400,'food','배달'],
+    [5,'kbank',55000,'tel','KT통신비'],
     [6,'cash',4500,'trans','버스·동백전'],[6,'npay',100,'etc','리디 포인트'],
     [7,'cash',3180,'cafe','동백전 간식'],[7,'npay',100,'etc','리디 포인트'],
-    [8,'kb',24800,'shop','쿠팡'],
+    [8,'toss',24800,'shop','쿠팡'],
     [9,'npay',100,'etc','리디 포인트'],
     [10,'cash',6000,'food','동백전 점심'],[10,'npay',100,'etc','포인트 소액결제'],
   ];
