@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fde9f0">
+<title>가계부</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --ink:#3b2a30; --ink-2:#7a6168; --line:#e8d3da;
+  --pink:#f47ba0; --pink-deep:#e05585; --pink-soft:#ffe1ea; --pink-pale:#fff3f7;
+  --bg:#fde9f0; --white:#fff;
+  --radius:28px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  color:var(--ink);background:var(--bg);
+  background-image:radial-gradient(#f7cfdc 1.4px,transparent 1.6px);
+  background-size:22px 22px;min-height:100vh;
+}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+input,select{font:inherit;color:inherit}
+.wrap{max-width:520px;margin:0 auto;padding:16px 16px calc(40px + env(safe-area-inset-bottom))}
+.card{background:var(--white);border:3px solid var(--ink);border-radius:var(--radius);box-shadow:0 5px 0 var(--ink)}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+
+/* header */
+.head{display:flex;align-items:center;gap:12px;padding:14px;margin-bottom:18px}
+.avatar{flex:none;width:56px;height:56px;border-radius:50%;border:3px solid var(--ink);background:var(--pink-soft);
+  display:grid;place-items:center;font-weight:900;font-size:24px;color:var(--pink-deep)}
+.avatar{position:relative}
+.avatar .gear{position:absolute;right:-4px;bottom:-4px;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--ink);display:grid;place-items:center;font-size:13px;color:var(--ink)}
+.avatar small{display:block;font-size:10px;font-weight:700;color:var(--ink-2);margin-top:-4px;text-align:center}
+.head-mid{flex:1;min-width:0}
+.head-top{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none}
+.head-top::-webkit-scrollbar{display:none}
+.ym{font-weight:800;color:var(--ink-2);font-size:15px;margin-right:2px;white-space:nowrap}
+.mchip{flex:none;border:2px solid var(--ink);border-radius:999px;padding:1px 9px;font-size:13px;font-weight:800;color:var(--ink-2);background:#fff}
+.mchip.on{border-color:var(--pink-deep);color:var(--pink-deep);background:var(--pink-soft)}
+.title{font-size:26px;font-weight:900;letter-spacing:-.03em;margin-top:2px}
+.add-btn{flex:none;background:var(--pink);color:#fff;font-weight:900;font-size:16px;border:3px solid var(--ink);
+  border-radius:999px;padding:11px 15px;box-shadow:0 4px 0 var(--ink);white-space:nowrap}
+.add-btn:active,.press:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+
+/* summary */
+.summary{display:flex;gap:12px;padding:14px;margin-bottom:22px;align-items:center}
+.donut{flex:none;width:88px;height:88px;border:3px solid var(--ink);border-radius:22px;background:var(--pink-pale);
+  display:grid;place-items:center;position:relative}
+.donut svg{width:72px;height:72px;transform:rotate(-90deg)}
+.donut .c{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:15px}
+.sum-main{flex:1;min-width:0}
+.sum-row{display:flex;justify-content:space-between;gap:8px;align-items:flex-end}
+.lbl{font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:4px;white-space:nowrap}
+.big{font-size:clamp(16px,4.6vw,20px);font-weight:900;white-space:nowrap}
+.heart{display:inline-flex;align-items:center;gap:3px;background:var(--pink-soft);border:2px solid var(--pink);color:var(--pink-deep);
+  border-radius:999px;padding:0 9px;font-weight:900;font-size:15px;white-space:nowrap}
+.sum-foot{display:flex;gap:8px;align-items:center;border-top:2px dashed var(--line);margin-top:10px;padding-top:8px;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.sum-foot .bd{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sum-foot button{flex:none;font-weight:800;color:var(--pink-deep)}
+
+/* tabs */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px 14px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;display:flex;align-items:center;gap:7px;background:#fff;border:3px solid var(--ink);border-radius:999px;
+  padding:9px 16px;font-weight:800;font-size:15px;box-shadow:0 4px 0 var(--ink)}
+.tab.on{background:var(--pink);color:#fff}
+.dot{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink);flex:none;display:inline-block}
+
+/* banner */
+.banner{display:flex;gap:12px;align-items:center;background:var(--pink-soft);border:3px solid var(--ink);border-radius:22px;
+  padding:12px 14px;margin-bottom:18px;font-weight:800;font-size:15px;line-height:1.45}
+.banner .ic{flex:none;width:40px;height:40px;border-radius:12px;border:2px solid var(--ink);background:#fff;display:grid;place-items:center;font-size:20px}
+
+/* method grid */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+.mcard{overflow:hidden;text-align:left;display:flex;flex-direction:column;padding:0}
+.mtop{height:96px;border-bottom:3px solid var(--ink);position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:10px 12px}
+.mtop .pct{font-size:30px;font-weight:900;color:var(--ink);position:relative;z-index:1}
+.mtop .pct small{font-size:14px;font-weight:800}
+.mtop .wm{position:absolute;right:-6px;top:-10px;font-size:58px;font-weight:900;opacity:.16;letter-spacing:-.05em;white-space:nowrap}
+.mtop .stripe{position:absolute;inset:0;background-image:repeating-linear-gradient(-45deg,rgba(255,255,255,.35) 0 8px,transparent 8px 18px)}
+.mbody{padding:12px 13px 13px}
+.mname{display:flex;align-items:center;gap:6px;font-weight:800;font-size:14.5px}
+.mname span.n{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cnt{flex:none;border:2px solid var(--ink);border-radius:999px;padding:0 8px;font-size:12px;font-weight:800;color:var(--ink-2)}
+.mamt{font-size:21px;font-weight:900;margin:6px 0 8px;white-space:nowrap}
+.bar{height:11px;border:2px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#f47ba0,#e05585);border-radius:999px}
+.mdesc{margin-top:8px;font-size:12.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mpaid{border-top:2px solid var(--line);padding:8px 13px;font-size:12.5px;font-weight:800;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mpaid.ok{color:var(--pink-deep)}
+
+/* sections */
+.sec{padding:18px 16px;margin-bottom:22px}
+.sec-h{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.sec-h h2{margin:0;font-size:19px;font-weight:900;flex:1;letter-spacing:-.02em}
+.pill{border:2px solid var(--pink-deep);color:var(--pink-deep);background:var(--pink-pale);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:800;white-space:nowrap}
+
+.cat{display:grid;grid-template-columns:28px 78px 1fr auto;gap:8px;align-items:center;padding:7px 0}
+.cat .e{font-size:18px;text-align:center}
+.cat .nm{font-weight:800;font-size:14px;white-space:nowrap}
+.cat .v{font-weight:800;font-size:14px;text-align:right;white-space:nowrap}
+.cat .v small{display:block;font-size:11px;color:var(--ink-2);font-weight:700}
+.cat .bar{height:10px}
+.cat.zero{opacity:.45}
+
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);row-gap:6px;text-align:center}
+.cal .wd{font-size:13px;font-weight:800;color:var(--ink-2);padding-bottom:6px}
+.day{display:flex;flex-direction:column;align-items:center;gap:4px;padding:2px 0}
+.day .d{font-weight:800;font-size:14px;min-width:30px;padding:1px 6px;border-radius:999px}
+.day.today .d{background:var(--pink);color:#fff}
+.stamp{width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-size:11px;font-weight:900;line-height:1}
+.stamp.l0{background:#fff;color:var(--pink);font-size:18px}
+.stamp.l1{background:#ffd6e3;color:var(--ink)}
+.stamp.l2{background:#f892b3;color:#fff}
+.stamp.l3{background:#4a3439;color:#fff}
+.stamp.none{border:0;width:40px;height:40px;color:#d9bfc7;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 14px;justify-content:center;margin-top:16px;font-size:12.5px;font-weight:800;color:var(--ink-2)}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend .stamp{width:22px;height:22px;font-size:10px}
+
+/* list */
+.dgroup{margin-bottom:14px}
+.dgroup h3{display:flex;justify-content:space-between;margin:0 0 6px;font-size:13px;font-weight:800;color:var(--ink-2)}
+.tx{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 0;border-bottom:1.5px dashed var(--line)}
+.tx:last-child{border-bottom:0}
+.tx .e{flex:none;width:38px;height:38px;border:2px solid var(--ink);border-radius:12px;display:grid;place-items:center;font-size:18px;background:var(--pink-pale)}
+.tx .t{flex:1;min-width:0}
+.tx .t b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx .t small{font-size:12px;color:var(--ink-2);font-weight:700}
+.tx .a{font-weight:900;font-size:15px;white-space:nowrap}
+.tx .a.ref{color:#2b9a5a}
+.empty{text-align:center;padding:26px 8px;color:var(--ink-2);font-weight:700;font-size:14px;line-height:1.6}
+
+/* sheet */
+.ov{position:fixed;inset:0;background:rgba(59,42,48,.45);display:flex;align-items:flex-end;justify-content:center;z-index:50;animation:fade .15s}
+.sheet{width:100%;max-width:520px;max-height:92vh;overflow-y:auto;background:#fff;border:3px solid var(--ink);border-bottom:0;
+  border-radius:28px 28px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));animation:up .2s ease-out}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
+.sheet h2{margin:0 0 14px;font-size:20px;font-weight:900;display:flex;align-items:center;gap:8px}
+.sheet h2 .x{margin-left:auto;font-size:22px;color:var(--ink-2)}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+@keyframes fade{from{opacity:0}}
+.field{margin-bottom:14px}
+.field>label{display:block;font-size:13px;font-weight:800;color:var(--ink-2);margin-bottom:6px}
+.inp{width:100%;border:2.5px solid var(--ink);border-radius:16px;padding:11px 14px;font-size:16px;font-weight:700;background:#fff;outline:none}
+.inp:focus{border-color:var(--pink-deep);box-shadow:0 0 0 3px var(--pink-soft)}
+.amt-wrap{position:relative}
+.amt-wrap .inp{font-size:26px;font-weight:900;padding-right:44px;text-align:right}
+.amt-wrap span{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-weight:900;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{display:flex;align-items:center;gap:6px;border:2px solid var(--ink);border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px;background:#fff}
+.chip.on{background:var(--pink);color:#fff;border-color:var(--ink)}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:2.5px solid var(--ink);border-radius:999px;overflow:hidden;margin-bottom:14px}
+.seg button{padding:9px;font-weight:800}
+.seg button.on{background:var(--ink);color:#fff}
+.btn{display:block;width:100%;border:3px solid var(--ink);border-radius:999px;padding:13px;font-weight:900;font-size:16px;background:#fff;box-shadow:0 4px 0 var(--ink);margin-top:10px;text-align:center}
+.btn.primary{background:var(--pink);color:#fff}
+.btn.danger{color:#d0335f}
+.btn.small{padding:9px;font-size:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kv{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1.5px dashed var(--line);font-weight:800}
+.kv:last-child{border-bottom:0}
+.kv small{color:var(--ink-2);font-weight:700}
+.note{font-size:12.5px;color:var(--ink-2);font-weight:600;line-height:1.55;margin-top:6px}
+.paidbox{border:2.5px solid var(--ink);border-radius:18px;padding:12px;margin:10px 0 4px;background:var(--pink-pale)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:800;padding:10px 18px;border-radius:999px;z-index:80;font-size:14px;animation:fade .2s}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<input type="file" id="importFile" accept="application/json" hidden>
+
+<script>
+(() => {
+const KEY = 'gagyebu.v1';
+const CATS = [
+  {id:'food',   name:'식비',     e:'🍚'},
+  {id:'cafe',   name:'카페·간식', e:'☕'},
+  {id:'shop',   name:'생활·쇼핑', e:'🛍️'},
+  {id:'trans',  name:'교통',     e:'🚌'},
+  {id:'tel',    name:'통신·구독', e:'📱'},
+  {id:'health', name:'의료·건강', e:'💊'},
+  {id:'inst',   name:'할부·보험', e:'🧾'},
+  {id:'etc',    name:'문화·기타', e:'🎈'},
+];
+const PALETTE = ['#f5b82e','#9b7be0','#3dbb6e','#22b35e','#4aa8f0','#f47ba0','#ff8a4c','#8a9aa9'];
+const WD = ['일','월','화','수','목','금','토'];
+
+const defaultState = () => ({
+  methods: [
+    {id:'kb',   name:'국민카드',   short:'국민',  color:'#f5b82e'},
+    {id:'hd',   name:'현대카드',   short:'현대',  color:'#9b7be0'},
+    {id:'cash', name:'현금·동백전', short:'현금',  color:'#3dbb6e'},
+    {id:'npay', name:'N페이·기타',  short:'N페이', color:'#22b35e'},
+  ],
+  tx: [],       // {id,date:'YYYY-MM-DD',amount,methodId,cat,memo,type:'expense'|'refund',createdAt}
+  closed: {},   // 'YYYY-MM' -> timestamp
+  paid: {},     // 'YYYY-MM|methodId' -> {label:'12/14', amount}
+});
+
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)) || defaultState(); } catch { S = defaultState(); }
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+
+// ---------- helpers ----------
+const pad = n => String(n).padStart(2,'0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today = () => ymd(new Date());
+const curMonth = () => today().slice(0,7);
+const won = n => Math.round(n).toLocaleString('ko-KR');
+const man = n => (n/10000).toFixed(1).replace(/\.0$/,'') + '만';
+const shortAmt = n => n >= 10000 ? (n/10000).toFixed(n >= 100000 ? 0 : 1).replace(/\.0$/,'') + '만'
+                     : n >= 1000 ? (n/1000).toFixed(1).replace(/\.0$/,'') + '천' : String(n);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const mNum = m => +m.slice(5,7);
+const daysIn = m => new Date(+m.slice(0,4), mNum(m), 0).getDate();
+const method = id => S.methods.find(x => x.id === id) || {name:'(삭제됨)', short:'?', color:'#ccc'};
+const cat = id => CATS.find(c => c.id === id) || CATS[7];
+const signed = t => t.type === 'refund' ? -t.amount : t.amount;
+const sum = list => list.reduce((a,t) => a + signed(t), 0);
+const monthTx = m => S.tx.filter(t => t.date.startsWith(m));
+const tint = (hex, a) => { const n = parseInt(hex.slice(1),16); return `rgba(${n>>16},${(n>>8)&255},${n&255},${a})`; };
+
+function dayTotals(m){
+  const map = {};
+  for (const t of monthTx(m)) map[t.date] = (map[t.date] || 0) + signed(t);
+  return map;
+}
+function lastCountedDay(m){
+  const cm = curMonth();
+  if (m < cm) return daysIn(m);
+  if (m > cm) return 0;
+  return +today().slice(8);
+}
+function noSpendDays(m){
+  const totals = dayTotals(m), last = lastCountedDay(m);
+  let n = 0;
+  for (let d = 1; d <= last; d++) if ((totals[`${m}-${pad(d)}`] || 0) <= 0) n++;
+  return n;
+}
+function extraCount(m){
+  const c = S.closed[m];
+  if (!c) return 0;
+  return monthTx(m).filter(t => (t.createdAt || 0) > c).length;
+}
+function months(){
+  const set = new Set(S.tx.map(t => t.date.slice(0,7)));
+  set.add(curMonth());
+  return [...set].sort();
+}
+
+// ---------- UI state ----------
+const ui = { month: curMonth(), tab: 'all' };
+if (!months().includes(ui.month)) ui.month = curMonth();
+
+const $app = document.getElementById('app');
+
+function render(){
+  const m = ui.month, list = monthTx(m), total = sum(list);
+  const byMethod = S.methods.map(x => {
+    const l = list.filter(t => t.methodId === x.id);
+    return {...x, list:l, total:sum(l)};
+  });
+  const ms = months().slice(-6);
+  const [y, mm] = [m.slice(0,4), m.slice(5,7)];
+  const ns = noSpendDays(m);
+  const extra = extraCount(m);
+
+  // donut
+  const C = 2*Math.PI*34; let off = 0;
+  const pos = byMethod.filter(x => x.total > 0);
+  const posSum = pos.reduce((a,x)=>a+x.total,0);
+  const segs = posSum ? pos.map(x => {
+    const len = x.total/posSum*C; const s = `<circle r="34" cx="42" cy="42" fill="none" stroke="${x.color}" stroke-width="14" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}"/>`;
+    off += len; return s; }).join('') : '';
+
+  const breakdown = pos.length ? pos.map(x => `${esc(x.short)} ${man(x.total)}`).join(' · ') : '아직 기록이 없어요';
+
+  $app.innerHTML = `
+  <header class="card head">
+    <button class="avatar" aria-label="설정"><div>${mNum(m)}<small>월</small></div><span class="gear">⚙</span></button>
+    <div class="head-mid">
+      <div class="head-top">
+        <span class="ym num">${y}.${mm}</span>
+        ${ms.map(x => `<button class="mchip ${x===m?'on':''}" data-month="${x}">${mNum(x)}월</button>`).join('')}
+      </div>
+      <div class="title">가계부</div>
+    </div>
+    <button class="add-btn press" data-act="add">+ 기록</button>
+  </header>
+
+  <section class="card summary">
+    <div class="donut">
+      <svg viewBox="0 0 84 84"><circle r="34" cx="42" cy="42" fill="none" stroke="#f3dde4" stroke-width="14"/>${segs}</svg>
+      <div class="c">${mNum(m)}월</div>
+    </div>
+    <div class="sum-main">
+      <div class="sum-row">
+        <div><div class="lbl">${mNum(m)}월 순지출</div><div class="big num">${won(total)}원</div></div>
+        <div><div class="lbl">무지출 데이</div><span class="heart">♥ ${ns}일</span></div>
+        <div><div class="lbl">추가 기록</div><div class="big num">${extra}건</div></div>
+      </div>
+      <div class="sum-foot"><span class="bd">${breakdown}</span><button data-act="settle">결산 ›</button></div>
+    </div>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab ${ui.tab==='all'?'on':''}" data-tab="all">한눈에</button>
+    ${S.methods.map(x => `<button class="tab ${ui.tab===x.id?'on':''}" data-tab="${x.id}"><i class="dot" style="background:${x.color}"></i>${esc(x.short)}</button>`).join('')}
+  </nav>
+
+  ${ui.tab === 'all' ? viewAll(m, list, total, byMethod, ns) : viewMethod(m, byMethod.find(x => x.id === ui.tab) || byMethod[0], total)}
+  `;
+}
+
+function bannerAll(m, total, ns){
+  const closed = S.closed[m], cm = curMonth();
+  if (closed) return `${mNum(m)}월 총 실지출 ${won(total)}원 마감! 8대 카테고리별 내역 확인해요`;
+  if (m === cm) {
+    if (!monthTx(m).length) return `${mNum(m)}월 가계부 시작! ‘+ 기록’으로 첫 지출을 남겨보세요`;
+    return `${mNum(m)}월 지금까지 ${won(total)}원 · 무지출 ${ns}일 달성 중! 오늘도 도장 받아봐요`;
+  }
+  if (m < cm) return `${mNum(m)}월 총 ${won(total)}원 · 결산에서 마감하면 이후 기록은 ‘추가 기록’으로 따로 세요`;
+  return `${mNum(m)}월 미리 기록 중이에요`;
+}
+
+function methodDesc(x){
+  if (!x.list.length) return '기록 없음';
+  const agg = {};
+  for (const t of x.list) { const k = (t.memo || cat(t.cat).name).trim(); agg[k] = (agg[k]||0) + signed(t); }
+  return Object.entries(agg).sort((a,b)=>b[1]-a[1]).slice(0,3).map(e=>e[0]).join('·');
+}
+
+function viewAll(m, list, total, byMethod, ns){
+  const maxM = Math.max(1, ...byMethod.map(x => x.total));
+  const pos = byMethod.reduce((a,x)=>a+Math.max(0,x.total),0) || 1;
+  const cards = byMethod.map(x => {
+    const pct = Math.round(Math.max(0,x.total)/pos*100);
+    const paid = S.paid[`${m}|${x.id}`];
+    return `
+    <button class="card mcard press" data-tab="${x.id}">
+      <div class="mtop" style="background:${tint(x.color,.55)}">
+        <div class="stripe"></div>
+        <div class="wm">${esc(x.short)}</div>
+        <div class="pct num">${pct}<small>%</small></div>
+      </div>
+      <div class="mbody">
+        <div class="mname"><i class="dot" style="background:${x.color}"></i><span class="n">${esc(x.name)}</span><span class="cnt">${x.list.length}건</span></div>
+        <div class="mamt num">${won(x.total)}원</div>
+        <div class="bar"><i style="width:${Math.max(0,x.total)/maxM*100}%"></i></div>
+        <div class="mdesc">${esc(methodDesc(x))}</div>
+      </div>
+      ${paid ? `<div class="mpaid ok">${esc(paid.label)}분 ${won(paid.amount)}원 완납</div>` : ''}
+    </button>`;
+  }).join('');
+
+  // categories
+  const cats = CATS.map(c => { const l = list.filter(t => t.cat === c.id); return {...c, total:sum(l), n:l.length}; });
+  const maxC = Math.max(1, ...cats.map(c=>c.total));
+  const catHtml = cats.map(c => `
+    <div class="cat ${c.n?'':'zero'}">
+      <div class="e">${c.e}</div><div class="nm">${c.name}</div>
+      <div class="bar"><i style="width:${Math.max(0,c.total)/maxC*100}%"></i></div>
+      <div class="v num">${won(c.total)}원<small>${c.n}건 · ${total>0?Math.round(Math.max(0,c.total)/total*100):0}%</small></div>
+    </div>`).join('');
+
+  return `
+  <div class="banner"><div class="ic">📒</div><div>${bannerAll(m, total, ns)}</div></div>
+  <div class="grid">${cards}</div>
+  <section class="card sec">
+    <div class="sec-h"><h2>🗂️ 8대 카테고리</h2><span class="pill">${list.length}건</span></div>
+    ${catHtml}
+  </section>
+  ${calendar(m)}
+  `;
+}
+
+function level(v){ return v <= 0 ? 0 : v <= 10000 ? 1 : v <= 30000 ? 2 : 3; }
+function stampHtml(v){
+  const l = level(v);
+  return `<div class="stamp l${l}">${l===0?'♥':shortAmt(v)}</div>`;
+}
+
+function calendar(m){
+  const first = new Date(+m.slice(0,4), mNum(m)-1, 1).getDay();
+  const n = daysIn(m), totals = dayTotals(m), last = lastCountedDay(m), t = today();
+  let cells = WD.map(w => `<div class="wd">${w}</div>`).join('');
+  for (let i = 0; i < first; i++) cells += '<div></div>';
+  for (let d = 1; d <= n; d++) {
+    const key = `${m}-${pad(d)}`;
+    const v = totals[key] || 0;
+    cells += `<button class="day ${key===t?'today':''}" data-day="${key}">
+      <span class="d">${d}</span>
+      ${d <= last ? stampHtml(v) : `<div class="stamp none">·</div>`}
+    </button>`;
+  }
+  return `
+  <section class="card sec">
+    <div class="sec-h"><h2>📅 ${mNum(m)}월 무지출 도장판</h2><span class="pill">날짜 콕 눌러보기</span></div>
+    <div class="cal">${cells}</div>
+    <div class="legend">
+      <span><div class="stamp l0">♥</div>0원</span>
+      <span><div class="stamp l1"></div>1만원 이하</span>
+      <span><div class="stamp l2"></div>3만원 이하</span>
+      <span><div class="stamp l3"></div>3만원 이상</span>
+    </div>
+  </section>`;
+}
+
+function txRow(t){
+  const c = cat(t.cat), mt = method(t.methodId);
+  return `<button class="tx" data-edit="${t.id}">
+    <div class="e">${c.e}</div>
+    <div class="t"><b>${esc(t.memo || c.name)}</b><small>${c.name} · <i class="dot" style="background:${mt.color};width:8px;height:8px"></i> ${esc(mt.short)}${t.type==='refund'?' · 환불':''}</small></div>
+    <div class="a num ${t.type==='refund'?'ref':''}">${t.type==='refund'?'-':''}${won(t.amount)}원</div>
+  </button>`;
+}
+
+function txList(list){
+  if (!list.length) return `<div class="empty">아직 기록이 없어요<br>‘+ 기록’을 눌러 추가해 보세요</div>`;
+  const groups = {};
+  for (const t of [...list].sort((a,b)=> b.date.localeCompare(a.date) || (b.createdAt||0)-(a.createdAt||0))) (groups[t.date] ||= []).push(t);
+  return Object.entries(groups).map(([d, l]) => {
+    const dt = new Date(d+'T00:00');
+    return `<div class="dgroup"><h3><span>${dt.getMonth()+1}월 ${dt.getDate()}일 (${WD[dt.getDay()]})</span><span class="num">${won(sum(l))}원</span></h3>${l.map(txRow).join('')}</div>`;
+  }).join('');
+}
+
+function viewMethod(m, x, total){
+  const paid = S.paid[`${m}|${x.id}`];
+  const pct = total > 0 ? Math.round(Math.max(0,x.total)/total*100) : 0;
+  return `
+  <div class="banner"><div class="ic" style="background:${tint(x.color,.45)}">💳</div>
+    <div>${esc(x.name)} ${mNum(m)}월 ${x.list.length}건 · ${won(x.total)}원 (전체의 ${pct}%)${paid ? `<br><span style="color:var(--pink-deep)">${esc(paid.label)}분 ${won(paid.amount)}원 완납</span>` : ''}</div>
+  </div>
+  <section class="card sec">
+    <div class="sec-h"><h2><i class="dot" style="background:${x.color};width:14px;height:14px"></i> ${esc(x.name)} 내역</h2>
+      <button class="pill" data-act="paid" data-mid="${x.id}">${paid ? '완납 수정' : '완납 기록'}</button></div>
+    ${txList(x.list)}
+    <button class="btn primary small press" data-act="add" data-mid="${x.id}">+ ${esc(x.short)}로 기록</button>
+  </section>`;
+}
+
+// ---------- sheets ----------
+let $ov = null;
+function openSheet(title, body, mount){
+  closeSheet();
+  $ov = document.createElement('div');
+  $ov.className = 'ov';
+  $ov.innerHTML = `<div class="sheet"><div class="grab"></div><h2>${title}<button class="x" data-close>✕</button></h2>${body}</div>`;
+  $ov.addEventListener('click', e => { if (e.target === $ov || e.target.closest('[data-close]')) closeSheet(); });
+  document.body.appendChild($ov);
+  document.body.style.overflow = 'hidden';
+  mount && mount($ov.querySelector('.sheet'));
+}
+function closeSheet(){ if ($ov) { $ov.remove(); $ov = null; document.body.style.overflow = ''; } }
+function toast(msg){
+  const el = document.createElement('div'); el.className = 'toast'; el.textContent = msg;
+  document.body.appendChild(el); setTimeout(() => el.remove(), 1600);
+}
+const parseAmt = s => +String(s).replace(/[^\d]/g,'') || 0;
+function bindAmt(inp){
+  inp.addEventListener('input', () => { const v = parseAmt(inp.value); inp.value = v ? won(v) : ''; });
+}
+
+function defaultDate(m){
+  const cm = curMonth();
+  if (m === cm) return today();
+  if (m < cm) return `${m}-${pad(daysIn(m))}`;
+  return `${m}-01`;
+}
+
+function openEditor(opts = {}){
+  const t = opts.id ? S.tx.find(x => x.id === opts.id) : null;
+  const f = t ? {...t} : {
+    type:'expense', amount:0, date: opts.date || defaultDate(ui.month),
+    methodId: opts.methodId || (ui.tab !== 'all' ? ui.tab : S.methods[0]?.id), cat:'food', memo:''
+  };
+  const body = `
+    <div class="seg"><button data-type="expense">지출</button><button data-type="refund">환불·취소</button></div>
+    <div class="field amt-wrap"><input class="inp num" id="f-amt" inputmode="numeric" placeholder="0" value="${f.amount?won(f.amount):''}"><span>원</span></div>
+    <div class="field"><label>날짜</label><input class="inp" type="date" id="f-date" value="${f.date}"></div>
+    <div class="field"><label>결제 수단</label><div class="chips" id="f-methods">
+      ${S.methods.map(x => `<button class="chip" data-mid="${x.id}"><i class="dot" style="background:${x.color}"></i>${esc(x.name)}</button>`).join('')}
+    </div></div>
+    <div class="field"><label>카테고리</label><div class="chips" id="f-cats">
+      ${CATS.map(c => `<button class="chip" data-cat="${c.id}">${c.e} ${c.name}</button>`).join('')}
+    </div></div>
+    <div class="field"><label>메모</label><input class="inp" id="f-memo" maxlength="30" placeholder="예: 쿠팡, 배달, KT통신비" value="${esc(f.memo)}"></div>
+    <button class="btn primary press" id="f-save">${t ? '수정하기' : '저장하기'}</button>
+    ${t ? '<button class="btn danger press" id="f-del">삭제</button>' : ''}`;
+  openSheet(t ? '기록 수정' : '새 기록', body, sh => {
+    const amt = sh.querySelector('#f-amt'); bindAmt(amt);
+    const sync = () => {
+      sh.querySelectorAll('[data-type]').forEach(b => b.classList.toggle('on', b.dataset.type === f.type));
+      sh.querySelectorAll('[data-mid]').forEach(b => b.classList.toggle('on', b.dataset.mid === f.methodId));
+      sh.querySelectorAll('[data-cat]').forEach(b => b.classList.toggle('on', b.dataset.cat === f.cat));
+    };
+    sh.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.type) f.type = b.dataset.type;
+      if (b.dataset.mid) f.methodId = b.dataset.mid;
+      if (b.dataset.cat) f.cat = b.dataset.cat;
+      sync();
+    });
+    sync();
+    if (!t) setTimeout(() => amt.focus(), 250);
+    sh.querySelector('#f-save').onclick = () => {
+      f.amount = parseAmt(amt.value);
+      f.date = sh.querySelector('#f-date').value;
+      f.memo = sh.querySelector('#f-memo').value.trim();
+      if (!f.amount) { toast('금액을 입력해 주세요'); amt.focus(); return; }
+      if (!/^\d{4}-\d\d-\d\d$/.test(f.date)) { toast('날짜를 확인해 주세요'); return; }
+      if (t) Object.assign(t, f);
+      else S.tx.push({...f, id:uid(), createdAt:Date.now()});
+      save(); ui.month = f.date.slice(0,7); closeSheet(); render();
+      toast(t ? '수정했어요' : '기록했어요');
+    };
+    const del = sh.querySelector('#f-del');
+    if (del) del.onclick = () => {
+      if (!confirm('이 기록을 삭제할까요?')) return;
+      S.tx = S.tx.filter(x => x.id !== t.id); save(); closeSheet(); render(); toast('삭제했어요');
+    };
+  });
+}
+
+function openDay(key){
+  const list = S.tx.filter(t => t.date === key);
+  const dt = new Date(key+'T00:00'), v = sum(list), l = level(v);
+  const label = ['무지출 데이 ♥','1만원 이하','3만원 이하','3만원 이상'][l];
+  openSheet(`${dt.getMonth()+1}월 ${dt.getDate()}일 (${WD[dt.getDay()]})`, `
+    <div class="kv"><span>${label}</span><span class="num">${won(v)}원</span></div>
+    <div style="margin-top:6px">${list.length ? list.map(txRow).join('') : '<div class="empty">이 날은 지출이 없어요 ♥</div>'}</div>
+    <button class="btn primary press" data-act="add-day">+ 이 날 기록</button>`, sh => {
+      sh.addEventListener('click', e => {
+        const ed = e.target.closest('[data-edit]'); if (ed) openEditor({id: ed.dataset.edit});
+        if (e.target.closest('[data-act="add-day"]')) openEditor({date:key});
+      });
+  });
+}
+
+function nextMonthLabel(m){ const n = mNum(m) % 12 + 1; return n; }
+
+function openPaid(mid){
+  const m = ui.month, x = method(mid), k = `${m}|${mid}`, p = S.paid[k];
+  const tot = sum(monthTx(m).filter(t => t.methodId === mid));
+  openSheet(`${esc(x.name)} 완납 기록`, `
+    <div class="note">${mNum(m)}월 사용분(${won(tot)}원)을 언제, 얼마 결제했는지 적어두면 카드에 ‘○/○분 ○원 완납’으로 표시돼요.</div>
+    <div class="paidbox"><div class="row2">
+      <div class="field"><label>결제일</label><input class="inp" id="p-label" placeholder="${nextMonthLabel(m)}/14" value="${esc(p?.label || '')}"></div>
+      <div class="field"><label>결제 금액</label><input class="inp num" id="p-amt" inputmode="numeric" value="${won(p?.amount ?? Math.max(0,tot))}"></div>
+    </div></div>
+    <button class="btn primary press" id="p-save">완납 저장</button>
+    ${p ? '<button class="btn danger press" id="p-del">완납 기록 지우기</button>' : ''}`, sh => {
+      bindAmt(sh.querySelector('#p-amt'));
+      sh.querySelector('#p-save').onclick = () => {
+        const label = sh.querySelector('#p-label').value.trim() || `${nextMonthLabel(m)}/14`;
+        S.paid[k] = {label, amount: parseAmt(sh.querySelector('#p-amt').value)};
+        save(); closeSheet(); render(); toast('완납 기록했어요');
+      };
+      const d = sh.querySelector('#p-del');
+      if (d) d.onclick = () => { delete S.paid[k]; save(); closeSheet(); render(); };
+  });
+}
+
+function openSettle(){
+  const m = ui.month, list = monthTx(m), total = sum(list);
+  const exp = list.filter(t=>t.type!=='refund').reduce((a,t)=>a+t.amount,0);
+  const ref = exp - total;
+  const rows = S.methods.map(x => {
+    const l = list.filter(t => t.methodId === x.id), p = S.paid[`${m}|${x.id}`];
+    return `<div class="kv"><span><i class="dot" style="background:${x.color}"></i> ${esc(x.name)} <small>${l.length}건</small>
+      ${p ? `<br><small style="color:var(--pink-deep)">${esc(p.label)}분 ${won(p.amount)}원 완납</small>` : ''}</span>
+      <span style="text-align:right"><span class="num">${won(sum(l))}원</span><br><button class="pill" style="margin-top:4px;font-size:11.5px;padding:2px 9px" data-paid="${x.id}">${p?'완납 수정':'완납 기록'}</button></span></div>`;
+  }).join('');
+  const closed = S.closed[m];
+  openSheet(`${mNum(m)}월 결산`, `
+    <div class="kv"><span>총 지출</span><span class="num">${won(exp)}원</span></div>
+    <div class="kv"><span>환불·취소</span><span class="num">-${won(ref)}원</span></div>
+    <div class="kv" style="font-size:18px"><span>순지출</span><span class="num">${won(total)}원</span></div>
+    <div class="kv"><span>무지출 데이</span><span>♥ ${noSpendDays(m)}일</span></div>
+    <h2 style="margin-top:18px;font-size:16px">수단별</h2>
+    ${rows}
+    <button class="btn ${closed?'':'primary'} press" id="s-close">${closed ? '마감 취소하기' : `${mNum(m)}월 마감하기`}</button>
+    <div class="note">마감한 뒤에 이 달에 추가한 기록은 ‘추가 기록’으로 따로 세요.</div>`, sh => {
+      sh.addEventListener('click', e => { const b = e.target.closest('[data-paid]'); if (b) openPaid(b.dataset.paid); });
+      sh.querySelector('#s-close').onclick = () => {
+        if (closed) delete S.closed[m]; else S.closed[m] = Date.now();
+        save(); closeSheet(); render(); toast(closed ? '마감을 취소했어요' : `${mNum(m)}월 마감!`);
+      };
+  });
+}
+
+function openSettings(){
+  openSheet('설정', `
+    <div class="field"><label>결제 수단</label>
+      ${S.methods.map(x => `<div class="row2" style="grid-template-columns:1fr 90px 40px;margin-bottom:8px">
+        <input class="inp" data-mname="${x.id}" value="${esc(x.name)}" maxlength="12">
+        <input class="inp" data-mshort="${x.id}" value="${esc(x.short)}" maxlength="5">
+        <button class="chip" data-mdel="${x.id}" style="justify-content:center;padding:0">✕</button></div>`).join('')}
+      <button class="btn small press" id="st-addm">+ 결제 수단 추가</button>
+      <button class="btn small primary press" id="st-savem">이름 저장</button>
+    </div>
+    <div class="field" style="margin-top:22px"><label>데이터</label>
+      <button class="btn small press" id="st-export">백업 파일 내보내기</button>
+      <button class="btn small press" id="st-import">백업 파일 불러오기</button>
+      <button class="btn small press" id="st-sample">예시 데이터 넣어보기</button>
+      <button class="btn small danger press" id="st-reset">전체 초기화</button>
+      <div class="note">기록은 이 기기의 브라우저에만 저장돼요. 기기를 바꾸기 전에 백업 파일을 내보내 주세요.</div>
+    </div>`, sh => {
+      sh.querySelector('#st-savem').onclick = () => {
+        S.methods.forEach(x => {
+          const n = sh.querySelector(`[data-mname="${x.id}"]`).value.trim();
+          const s = sh.querySelector(`[data-mshort="${x.id}"]`).value.trim();
+          if (n) x.name = n; x.short = s || (n || x.name).slice(0,3);
+        });
+        save(); closeSheet(); render(); toast('저장했어요');
+      };
+      sh.querySelector('#st-addm').onclick = () => {
+        const name = prompt('결제 수단 이름 (예: 신한카드)'); if (!name) return;
+        S.methods.push({id:uid(), name:name.trim(), short:name.trim().replace(/카드$/,'').slice(0,4), color:PALETTE[S.methods.length % PALETTE.length]});
+        save(); render(); openSettings();
+      };
+      sh.querySelectorAll('[data-mdel]').forEach(b => b.onclick = () => {
+        const id = b.dataset.mdel;
+        if (S.tx.some(t => t.methodId === id)) { toast('기록이 있는 수단은 지울 수 없어요'); return; }
+        if (!confirm('이 결제 수단을 지울까요?')) return;
+        S.methods = S.methods.filter(x => x.id !== id); if (ui.tab === id) ui.tab = 'all';
+        save(); render(); openSettings();
+      });
+      sh.querySelector('#st-export').onclick = () => {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(S,null,2)], {type:'application/json'}));
+        a.download = `가계부-${today()}.json`; a.click();
+      };
+      sh.querySelector('#st-import').onclick = () => document.getElementById('importFile').click();
+      sh.querySelector('#st-sample').onclick = () => {
+        if (S.tx.length && !confirm('지금 기록을 지우고 예시 데이터로 바꿀까요?')) return;
+        S = sampleState(); save(); ui.month = curMonth(); ui.tab = 'all'; closeSheet(); render(); toast('예시 데이터를 넣었어요');
+      };
+      sh.querySelector('#st-reset').onclick = () => {
+        if (!confirm('모든 기록을 지울까요? 되돌릴 수 없어요.')) return;
+        S = defaultState(); save(); ui.tab = 'all'; ui.month = curMonth(); closeSheet(); render();
+      };
+  });
+}
+
+document.getElementById('importFile').addEventListener('change', async e => {
+  const file = e.target.files[0]; if (!file) return;
+  try {
+    const d = JSON.parse(await file.text());
+    if (!Array.isArray(d.tx) || !Array.isArray(d.methods)) throw 0;
+    S = {...defaultState(), ...d}; save(); ui.tab = 'all'; closeSheet(); render(); toast('불러왔어요');
+  } catch { toast('백업 파일을 읽지 못했어요'); }
+  e.target.value = '';
+});
+
+// ---------- sample data ----------
+function sampleState(){
+  const st = defaultState();
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const y = new Date().getFullYear(), cm = new Date().getMonth()+1;
+  const prev = cm === 1 ? `${y-1}-12` : `${y}-${pad(cm-1)}`;
+  const cur = `${y}-${pad(cm)}`;
+  const add = (date, methodId, amount, cat, memo, type='expense', createdAt=new Date(date+'T12:00').getTime()) =>
+    st.tx.push({id:uid()+st.tx.length, date, methodId, amount, cat, memo, type, createdAt});
+
+  // 지난달: 무지출 6일 + 수단별 합계
+  const nd = daysIn(prev), off = new Set([2,9,16,19,23,27].filter(d => d <= nd));
+  const days = []; for (let d = 1; d <= nd; d++) if (!off.has(d)) days.push(d);
+  const plan = [
+    ['kb', 602000, 29, [['쿠팡','shop'],['배달','food'],['마트 장보기','food'],['할부','inst'],['편의점','cafe'],['올리브영','shop'],['점심','food']]],
+    ['hd', 258000, 14, [['KT통신비','tel'],['병원','health'],['약국','health'],['버스','trans'],['택시','trans'],['넷플릭스','tel']]],
+    ['cash',173108, 9, [['동백전 시장','food'],['콩쑥개떡','cafe'],['버스 충전','trans'],['붕어빵','cafe']]],
+  ];
+  let di = 0;
+  for (const [mid, total, n, memos] of plan) {
+    const w = Array.from({length:n}, () => 0.3 + rnd());
+    const ws = w.reduce((a,b)=>a+b,0); let acc = 0;
+    w.forEach((x, i) => {
+      const amt = i === n-1 ? total - acc : Math.round(total * x / ws / 100) * 100;
+      acc += amt;
+      const [memo, c] = memos[Math.floor(rnd()*memos.length)];
+      const d = days[(di++ * 7) % days.length];
+      add(`${prev}-${pad(d)}`, mid, amt, c, memo);
+    });
+  }
+  st.closed[prev] = Date.now() - 86400000 * 5;
+  st.tx.forEach(t => t.createdAt = Math.min(t.createdAt, st.closed[prev] - 1000));
+  st.paid[`${prev}|kb`] = {label:`${cm}/14`, amount:590978};
+  st.paid[`${prev}|hd`] = {label:`${cm}/15`, amount:257570};
+
+  // 이번 달: 오늘까지 도장판 채우기
+  const td = +today().slice(8);
+  const curPlan = [
+    [3,'kb',38900,'shop','마트 장보기'],[3,'cash',13500,'cafe','콩쑥개떡'],
+    [4,'kb',21400,'food','배달'],
+    [5,'hd',55000,'tel','KT통신비'],
+    [6,'cash',4500,'trans','버스·동백전'],[6,'npay',100,'etc','리디 포인트'],
+    [7,'cash',3180,'cafe','동백전 간식'],[7,'npay',100,'etc','리디 포인트'],
+    [8,'kb',24800,'shop','쿠팡'],
+    [9,'npay',100,'etc','리디 포인트'],
+    [10,'cash',6000,'food','동백전 점심'],[10,'npay',100,'etc','포인트 소액결제'],
+  ];
+  for (const [d, mid, amt, c, memo] of curPlan) if (d <= td) add(`${cur}-${pad(d)}`, mid, amt, c, memo);
+  return st;
+}
+
+// ---------- events ----------
+$app.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.month) { ui.month = b.dataset.month; render(); return; }
+  if (b.dataset.tab) { ui.tab = b.dataset.tab; render(); if (b.classList.contains('mcard')) window.scrollTo({top:0,behavior:'smooth'}); return; }
+  if (b.dataset.day) { openDay(b.dataset.day); return; }
+  if (b.dataset.edit) { openEditor({id:b.dataset.edit}); return; }
+  if (b.classList.contains('avatar')) { openSettings(); return; }
+  const act = b.dataset.act;
+  if (act === 'add') openEditor({methodId: b.dataset.mid});
+  else if (act === 'settle') openSettle();
+  else if (act === 'paid') openPaid(b.dataset.mid);
+});
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+
+render();
+})();
+</script>
+</body>
+</html>
