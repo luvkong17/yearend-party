@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fde9f0">
 <title>가계부</title>
+<meta name="claude:search" content="월별 가계부 앱. 결제 수단(토스뱅크, 케이뱅크, 카카오뱅크, 현금, N페이)별 지출과 8대 카테고리 합계를 보고, 지출·환불을 기록하며, 무지출 도장판 달력에 날마다 도장을 찍어요. 분홍색 둥근 카드 모양의 귀여운 모바일 화면이에요. 가계부, 지출 기록, 무지출 챌린지.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
@@ -23,7 +24,12 @@ body{
 }
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
 input,select{font:inherit;color:inherit}
-.wrap{max-width:520px;margin:0 auto;padding:16px 16px calc(40px + env(safe-area-inset-bottom))}
+.wrap{max-width:520px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
+.sync{text-align:center;font-size:12.5px;font-weight:700;color:var(--ink-2);margin-top:-6px}
+.dlg{position:fixed;inset:0;background:rgba(59,42,48,.5);display:grid;place-items:center;z-index:70;padding:24px;animation:fade .15s}
+.dlg .box{width:100%;max-width:340px;background:#fff;border:3px solid var(--ink);border-radius:24px;box-shadow:0 5px 0 var(--ink);padding:20px 18px 16px}
+.dlg p{margin:0 0 8px;font-weight:800;font-size:16px;line-height:1.5;text-align:center}
+.dlg .row2 .btn{margin-top:8px}
 .card{background:var(--white);border:3px solid var(--ink);border-radius:var(--radius);box-shadow:0 5px 0 var(--ink)}
 .num{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 
@@ -172,7 +178,7 @@ input,select{font:inherit;color:inherit}
 </style>
 </head>
 <body>
-<div class="wrap" id="app"></div>
+<div class="wrap"><div id="app"></div><div class="sync" id="sync"></div></div>
 <input type="file" id="importFile" accept="application/json" hidden>
 
 <script>
@@ -206,7 +212,103 @@ const defaultState = () => ({
 
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)) || defaultState(); } catch { S = defaultState(); }
-const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+
+// ---------- 계정 저장(클라우드) : 가능하면 db, 아니면 이 기기에만 ----------
+let COL = null, ready = false, pending = [];
+const $sync = () => document.getElementById('sync');
+const setSync = t => { const el = $sync(); if (el) el.textContent = t; };
+const metaBody = () => ({methods:S.methods, closed:S.closed, paid:S.paid});
+function onWriteErr(e){
+  setSync(e && e.code === 'quota_exceeded' ? '저장 공간이 가득 찼어요 · 이 기기에만 저장 중' : '클라우드 저장에 실패했어요 · 이 기기에는 저장됨');
+}
+// 같은 문서에는 한 번에 하나씩 쓰기
+let chain = Promise.resolve();
+function queue(fn){ chain = chain.then(fn).catch(onWriteErr); return chain; }
+function syncTx(t){ save(); if (!COL) return; if (!ready) { pending.push({t:'tx', id:t.id}); return; } const b = {...t}; queue(() => COL.doc('t_'+t.id).set(b)); }
+function syncDel(id){ save(); if (!COL) return; if (!ready) { pending.push({t:'del', id}); return; } queue(() => COL.doc('t_'+id).delete()); }
+function syncMeta(){ save(); if (!COL) return; if (!ready) { pending.push({t:'meta'}); return; } const b = JSON.parse(JSON.stringify(metaBody())); queue(() => COL.doc('meta').set(b)); }
+let remoteIds = new Set();
+function syncAll(){
+  save(); if (!COL) return;
+  if (!ready) { pending.push({t:'all'}); return; }
+  const keep = new Set(S.tx.map(t => 't_'+t.id));
+  const gone = [...remoteIds].filter(id => id !== 'meta' && !keep.has(id));
+  const txs = S.tx.map(t => ({...t})), meta = JSON.parse(JSON.stringify(metaBody()));
+  setSync('클라우드에 저장하는 중…');
+  queue(async () => {
+    for (const id of gone) await COL.doc(id).delete();
+    await COL.doc('meta').set(meta);
+    for (const t of txs) await COL.doc('t_'+t.id).set(t);
+    setSync('☁ 내 계정에 저장됨 · 어느 기기에서나 같은 기록');
+  });
+}
+function applySnap(snap){
+  const st = defaultState(); let meta = null; const tx = [];
+  remoteIds = new Set(snap.docs.map(d => d.id));
+  for (const d of snap.docs) {
+    const v = d.data(); if (!v) continue;
+    if (d.id === 'meta') meta = v;
+    else if (d.id.startsWith('t_') && typeof v.amount === 'number' && typeof v.date === 'string') tx.push({...v});
+  }
+  if (meta) {
+    if (Array.isArray(meta.methods) && meta.methods.length) st.methods = meta.methods.map(x => ({...x}));
+    st.closed = {...(meta.closed || {})}; st.paid = JSON.parse(JSON.stringify(meta.paid || {}));
+  }
+  st.tx = tx; S = st; save();
+  if (ui.tab !== 'all' && !S.methods.some(x => x.id === ui.tab)) ui.tab = 'all';
+  render();
+}
+async function initRemote(){
+  if (!window.claude || typeof window.claude.use !== 'function') { setSync('이 기기의 브라우저에 저장 중'); return; }
+  try {
+    const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
+    const id = db && user ? await user.id() : null;
+    if (!id) { setSync('이 기기의 브라우저에 저장 중'); return; }
+    COL = db.collection('data/users/' + id);
+    setSync('내 계정 기록을 불러오는 중…');
+    const timer = setTimeout(() => { if (!ready) setSync('클라우드 연결이 늦어지고 있어요 · 기록은 이 기기에 보관 중'); }, 10000);
+    COL.onSnapshot(snap => {
+      if (snap.metadata.fromCache) { if (!ready && !snap.empty && !pending.length) applySnap(snap); else if (ready) applySnap(snap); return; }
+      if (!ready) {
+        clearTimeout(timer);
+        const local = JSON.parse(JSON.stringify(S));
+        const ops = pending; pending = [];
+        remoteIds = new Set(snap.docs.map(d => d.id));
+        ready = true;
+        if (snap.empty || ops.some(o => o.t === 'all')) {
+          // 처음 연결: 이 기기에 있던 내 기록을 계정으로 옮겨요
+          S = local;
+          if (S.tx.length || ops.length) syncAll(); else setSync('☁ 내 계정에 저장됨 · 어느 기기에서나 같은 기록');
+          render();
+          return;
+        }
+        applySnap(snap);
+        // 연결 전에 한 수정 다시 반영
+        for (const o of ops) {
+          if (o.t === 'tx') { const t = local.tx.find(x => x.id === o.id); if (t) { S.tx = S.tx.filter(x => x.id !== t.id); S.tx.push(t); syncTx(t); } }
+          else if (o.t === 'del') { S.tx = S.tx.filter(x => x.id !== o.id); syncDel(o.id); }
+          else if (o.t === 'meta') { S.methods = local.methods; S.closed = local.closed; S.paid = local.paid; syncMeta(); }
+        }
+        if (ops.length) render();
+        setSync('☁ 내 계정에 저장됨 · 어느 기기에서나 같은 기록');
+        return;
+      }
+      applySnap(snap);
+    }, () => { clearTimeout(timer); setSync('클라우드에 연결하지 못했어요 · 이 기기에 저장 중'); });
+  } catch { setSync('이 기기의 브라우저에 저장 중'); }
+}
+
+// ---------- 확인 창 (브라우저 confirm 대신) ----------
+function ask(msg, okLabel = '확인', danger = false){
+  return new Promise(res => {
+    const d = document.createElement('div'); d.className = 'dlg';
+    d.innerHTML = `<div class="box"><p></p><div class="row2"><button class="btn small press" data-v="0">취소</button><button class="btn small press ${danger?'danger':'primary'}" data-v="1"></button></div></div>`;
+    d.querySelector('p').textContent = msg; d.querySelector('[data-v="1"]').textContent = okLabel;
+    d.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b || e.target === d) { d.remove(); res(!!(b && b.dataset.v === '1')); } });
+    document.body.appendChild(d); d.querySelector('[data-v="1"]').focus();
+  });
+}
 
 // 국민·현대카드 → 토스·케이·카카오뱅크 교체 (기록이 없는 옛 수단만 정리)
 (function migrateBanks(){
@@ -529,15 +631,16 @@ function openEditor(opts = {}){
       f.memo = sh.querySelector('#f-memo').value.trim();
       if (!f.amount) { toast('금액을 입력해 주세요'); amt.focus(); return; }
       if (!/^\d{4}-\d\d-\d\d$/.test(f.date)) { toast('날짜를 확인해 주세요'); return; }
-      if (t) Object.assign(t, f);
-      else S.tx.push({...f, id:uid(), createdAt:Date.now()});
-      save(); ui.month = f.date.slice(0,7); closeSheet(); render();
+      let saved;
+      if (t) { Object.assign(t, f); saved = t; }
+      else { saved = {...f, id:uid(), createdAt:Date.now()}; S.tx.push(saved); }
+      syncTx(saved); ui.month = f.date.slice(0,7); closeSheet(); render();
       toast(t ? '수정했어요' : '기록했어요');
     };
     const del = sh.querySelector('#f-del');
-    if (del) del.onclick = () => {
-      if (!confirm('이 기록을 삭제할까요?')) return;
-      S.tx = S.tx.filter(x => x.id !== t.id); save(); closeSheet(); render(); toast('삭제했어요');
+    if (del) del.onclick = async () => {
+      if (!await ask('이 기록을 삭제할까요?', '삭제', true)) return;
+      S.tx = S.tx.filter(x => x.id !== t.id); syncDel(t.id); closeSheet(); render(); toast('삭제했어요');
     };
   });
 }
@@ -574,10 +677,10 @@ function openPaid(mid){
       sh.querySelector('#p-save').onclick = () => {
         const label = sh.querySelector('#p-label').value.trim() || `${nextMonthLabel(m)}/14`;
         S.paid[k] = {label, amount: parseAmt(sh.querySelector('#p-amt').value)};
-        save(); closeSheet(); render(); toast('완납 기록했어요');
+        syncMeta(); closeSheet(); render(); toast('완납 기록했어요');
       };
       const d = sh.querySelector('#p-del');
-      if (d) d.onclick = () => { delete S.paid[k]; save(); closeSheet(); render(); };
+      if (d) d.onclick = () => { delete S.paid[k]; syncMeta(); closeSheet(); render(); };
   });
 }
 
@@ -604,7 +707,7 @@ function openSettle(){
       sh.addEventListener('click', e => { const b = e.target.closest('[data-paid]'); if (b) openPaid(b.dataset.paid); });
       sh.querySelector('#s-close').onclick = () => {
         if (closed) delete S.closed[m]; else S.closed[m] = Date.now();
-        save(); closeSheet(); render(); toast(closed ? '마감을 취소했어요' : `${mNum(m)}월 마감!`);
+        syncMeta(); closeSheet(); render(); toast(closed ? '마감을 취소했어요' : `${mNum(m)}월 마감!`);
       };
   });
 }
@@ -616,7 +719,7 @@ function openSettings(){
         <input class="inp" data-mname="${x.id}" value="${esc(x.name)}" maxlength="12">
         <input class="inp" data-mshort="${x.id}" value="${esc(x.short)}" maxlength="5">
         <button class="chip" data-mdel="${x.id}" style="justify-content:center;padding:0">✕</button></div>`).join('')}
-      <button class="btn small press" id="st-addm">+ 결제 수단 추가</button>
+      <div class="row2" style="grid-template-columns:1fr auto;margin-top:6px"><input class="inp" id="st-newm" maxlength="12" placeholder="새 결제 수단 (예: 신한카드)"><button class="chip" id="st-addm" style="padding:0 14px">+ 추가</button></div>
       <button class="btn small primary press" id="st-savem">이름 저장</button>
     </div>
     <div class="field" style="margin-top:22px"><label>데이터</label>
@@ -624,7 +727,7 @@ function openSettings(){
       <button class="btn small press" id="st-import">백업 파일 불러오기</button>
       <button class="btn small press" id="st-sample">예시 데이터 넣어보기</button>
       <button class="btn small danger press" id="st-reset">전체 초기화</button>
-      <div class="note">기록은 이 기기의 브라우저에만 저장돼요. 기기를 바꾸기 전에 백업 파일을 내보내 주세요.</div>
+      <div class="note">로그인한 Claude 페이지에서는 기록이 내 계정에 저장돼서 다른 기기에서도 그대로 보여요. 나만 볼 수 있는 공간이라 페이지를 공유해도 다른 사람에게는 보이지 않아요. 그 밖의 곳에서는 이 기기 브라우저에만 저장되니 가끔 백업 파일을 내보내 주세요.</div>
     </div>`, sh => {
       sh.querySelector('#st-savem').onclick = () => {
         S.methods.forEach(x => {
@@ -632,33 +735,36 @@ function openSettings(){
           const s = sh.querySelector(`[data-mshort="${x.id}"]`).value.trim();
           if (n) x.name = n; x.short = s || (n || x.name).slice(0,3);
         });
-        save(); closeSheet(); render(); toast('저장했어요');
+        syncMeta(); closeSheet(); render(); toast('저장했어요');
       };
       sh.querySelector('#st-addm').onclick = () => {
-        const name = prompt('결제 수단 이름 (예: 신한카드)'); if (!name) return;
+        const name = sh.querySelector('#st-newm').value.trim(); if (!name) { toast('이름을 적어 주세요'); return; }
         S.methods.push({id:uid(), name:name.trim(), short:name.trim().replace(/카드$/,'').slice(0,4), color:PALETTE[S.methods.length % PALETTE.length]});
-        save(); render(); openSettings();
+        syncMeta(); render(); openSettings();
       };
-      sh.querySelectorAll('[data-mdel]').forEach(b => b.onclick = () => {
+      sh.querySelectorAll('[data-mdel]').forEach(b => b.onclick = async () => {
         const id = b.dataset.mdel;
         if (S.tx.some(t => t.methodId === id)) { toast('기록이 있는 수단은 지울 수 없어요'); return; }
-        if (!confirm('이 결제 수단을 지울까요?')) return;
+        if (!await ask('이 결제 수단을 지울까요?', '지우기', true)) return;
         S.methods = S.methods.filter(x => x.id !== id); if (ui.tab === id) ui.tab = 'all';
-        save(); render(); openSettings();
+        syncMeta(); render(); openSettings();
       });
-      sh.querySelector('#st-export').onclick = () => {
+      sh.querySelector('#st-export').onclick = async () => {
+        const data = JSON.stringify(S, null, 2), filename = `가계부-${today()}.json`;
+        const dl = window.claude && typeof claude.use === 'function' ? await claude.use('downloads').catch(() => null) : null;
+        if (dl) { try { await dl.save({filename, data}); toast('백업 파일을 저장했어요'); } catch { toast('저장을 취소했어요'); } return; }
         const a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob([JSON.stringify(S,null,2)], {type:'application/json'}));
-        a.download = `가계부-${today()}.json`; a.click();
+        a.href = URL.createObjectURL(new Blob([data], {type:'application/json'}));
+        a.download = filename; a.click();
       };
       sh.querySelector('#st-import').onclick = () => document.getElementById('importFile').click();
-      sh.querySelector('#st-sample').onclick = () => {
-        if (S.tx.length && !confirm('지금 기록을 지우고 예시 데이터로 바꿀까요?')) return;
-        S = sampleState(); save(); ui.month = curMonth(); ui.tab = 'all'; closeSheet(); render(); toast('예시 데이터를 넣었어요');
+      sh.querySelector('#st-sample').onclick = async () => {
+        if (S.tx.length && !await ask('지금 기록을 지우고 예시 데이터로 바꿀까요?', '바꾸기', true)) return;
+        S = sampleState(); syncAll(); ui.month = curMonth(); ui.tab = 'all'; closeSheet(); render(); toast('예시 데이터를 넣었어요');
       };
-      sh.querySelector('#st-reset').onclick = () => {
-        if (!confirm('모든 기록을 지울까요? 되돌릴 수 없어요.')) return;
-        S = defaultState(); save(); ui.tab = 'all'; ui.month = curMonth(); closeSheet(); render();
+      sh.querySelector('#st-reset').onclick = async () => {
+        if (!await ask('모든 기록을 지울까요? 되돌릴 수 없어요.', '전체 삭제', true)) return;
+        S = defaultState(); syncAll(); ui.tab = 'all'; ui.month = curMonth(); closeSheet(); render();
       };
   });
 }
@@ -668,7 +774,7 @@ document.getElementById('importFile').addEventListener('change', async e => {
   try {
     const d = JSON.parse(await file.text());
     if (!Array.isArray(d.tx) || !Array.isArray(d.methods)) throw 0;
-    S = {...defaultState(), ...d}; save(); ui.tab = 'all'; closeSheet(); render(); toast('불러왔어요');
+    S = {...defaultState(), ...d}; syncAll(); ui.tab = 'all'; closeSheet(); render(); toast('불러왔어요');
   } catch { toast('백업 파일을 읽지 못했어요'); }
   e.target.value = '';
 });
@@ -740,6 +846,7 @@ $app.addEventListener('click', e => {
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 
 render();
+initRemote();
 })();
 </script>
 </body>
