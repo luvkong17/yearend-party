@@ -187,6 +187,9 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
 }
 @media(prefers-reduced-motion:reduce){.ticket,.ticket .tTitle svg{transition:none}.ticket:hover{transform:none}}
 /* 준비 → 당일 2단 구성 */
+.phase .pText{display:flex;flex-direction:column;align-items:center;text-align:center;word-break:keep-all;line-height:1.6;flex-basis:100%}
+.phase .l1{font-weight:600}
+.phase .l2{color:var(--soft);font-size:.93em}
 .phase{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:-14px auto clamp(26px,4vw,40px);font-size:15px;color:var(--ink);text-shadow:0 1px 10px rgba(0,0,0,.6)}
 .dday{padding:4px 14px;border-radius:999px;background:var(--gold);color:var(--btnInk);font-size:14px;font-weight:800;letter-spacing:.04em;text-shadow:none;box-shadow:0 0 22px -4px rgba(243,162,90,.6)}
 .groups{display:grid;grid-template-columns:var(--cols,minmax(0,2fr) minmax(0,1fr));gap:24px;align-items:start}
@@ -364,8 +367,7 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
       <div class="script" lang="en" aria-hidden="true">Notice</div>
       <h1 id="noticeTitle">송년의밤 미리 알림</h1>
     </header>
-    <div class="phase"><span class="dday" id="noticeDday"></span><span>12월 28일까지 미리 준비해 주세요</span></div>
-    <p class="noticeLead">12월 29일(화) 한남 북엇국에서 만나요. 아래 카드를 눌러 준비할 것을 확인해 주세요.</p>
+    <div class="phase"><span class="dday" id="noticeDday"></span><span class="pText"><span class="l1">송년회, 이렇게 함께해요!</span><span class="l2">사전 준비사항과 당일 프로그램을 아래 카드에서 확인해 주세요.</span></span></div>
     <div class="groups" id="noticeGroups"></div>
     <p class="noticeFoot">당일에는 첫 화면의 <b>입장하기</b>로 파티 프로그램에 들어올 수 있어요. · <a href="#login">운영자 로그인</a></p>
   </section>
@@ -703,8 +705,8 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
   const renderProgram = () => {
     const m = mode(), left = daysLeft();
     document.getElementById('dday').textContent = left > 0 ? 'D-' + left : 'D-DAY';
-    document.getElementById('phaseText').textContent = m === 'prep'
-      ? '12월 28일까지 미리 준비해 주세요'
+    document.getElementById('phaseText').innerHTML = m === 'prep'
+      ? '<span class="pText"><span class="l1">송년회, 이렇게 함께해요!</span><span class="l2">사전 준비사항과 당일 프로그램을 아래 카드에서 확인해 주세요.</span></span>'
       : (preview ? '당일 화면 미리보기 중이에요 (운영자에게만 보여요)' : '오늘은 송년의밤! 이렇게 진행돼요');
     drawGroups(document.getElementById('groups'), m);
     const isAdmin = session && session.role === 'admin';
