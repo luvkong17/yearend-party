@@ -282,8 +282,9 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
 .dday{padding:4px 14px;border-radius:999px;background:var(--gold);color:var(--btnInk);font-size:14px;font-weight:800;letter-spacing:.04em;text-shadow:none;box-shadow:0 0 22px -4px rgba(243,162,90,.6)}
 .groups{display:grid;grid-template-columns:var(--cols,minmax(0,2fr) minmax(0,1fr));gap:24px;align-items:stretch}
 .groups .group{display:flex;flex-direction:column}
-.groups .group .tickets{flex:1}
-.groups .ticket{height:100%}
+.groups .group .tickets{flex:1;grid-auto-rows:1fr;width:100%}
+/* 휴대폰에서 위아래로 쌓여도 카드 크기를 똑같이: 묶음마다 같은 높이, 카드는 그 높이를 채운다 */
+.groups{grid-auto-rows:1fr}
 .groups.single{grid-template-columns:minmax(0,1fr)}
 .groupTitle{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px;font-size:17px;font-weight:700;text-shadow:0 1px 12px rgba(0,0,0,.7)}
 .groupTitle small{font-size:13px;font-weight:600;color:var(--gold)}
