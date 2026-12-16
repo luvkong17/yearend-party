@@ -276,6 +276,7 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
 }
 /* 준비 → 당일 2단 구성 */
 .phase .pText{display:flex;flex-direction:column;align-items:center;text-align:center;word-break:keep-all;line-height:1.6;flex-basis:100%}
+#phaseText{display:contents}
 .phase .l1{font-weight:600}
 .phase .l2{color:var(--soft);font-size:.93em}
 .phase{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:-14px auto clamp(26px,4vw,40px);font-size:15px;color:var(--ink);text-shadow:0 1px 10px rgba(0,0,0,.6)}
@@ -483,19 +484,13 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
 
     <section class="adminBox" id="adminBox" aria-labelledby="adminTitle" hidden>
       <div class="adminHead">
-        <h2 id="adminTitle"><span class="role">운영자 전용</span> 선물 뽑기</h2>
-        <button class="partyHome" type="button" id="previewToggle">당일 화면 미리보기</button>
+        <h2 id="adminTitle"><span class="role">운영자 전용</span> 진행 도구</h2>
+        <div class="adminBtns">
+          <button class="partyHome" type="button" id="previewToggle">당일 화면 미리보기</button>
+          <a class="partyHome" href="#quiz">골든벨 퀴즈 열기</a>
+        </div>
       </div>
-      <p class="adminHelp">참여자 이름을 한 줄에 한 명씩 적고 뽑기를 누르세요. 자기 자신은 뽑히지 않아요. 결과는 <b>이 기기에만</b> 저장되고 일반 참여자에게는 보이지 않아요. 각자에게 받을 분을 따로 알려주시고, 29일에는 선물 교환 카드에서 전체 명단을 공개할 수 있어요.</p>
-      <label for="drawNames">참여자 명단</label>
-      <textarea id="drawNames" rows="6" placeholder="예)&#10;정연정&#10;박신이&#10;이민아"></textarea>
-      <div class="adminBtns">
-        <button class="entry primary" type="button" id="drawBtn">뽑기</button>
-        <button class="partyHome" type="button" id="drawCopy" hidden>결과 복사</button>
-        <button class="partyHome ghost" type="button" id="drawClear" hidden>결과 지우기</button>
-      </div>
-      <p class="drawMsg" id="drawMsg" role="status"></p>
-      <ol class="pairs" id="drawResult" hidden></ol>
+      <p class="adminHelp">당일 화면을 미리 보거나, 골든벨 퀴즈를 열어 리허설할 수 있어요. 이 상자는 운영자에게만 보여요.</p>
     </section>
   </section>
   <section class="program quiz" id="viewQuiz" aria-labelledby="quizTitle" hidden>
@@ -712,7 +707,6 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
       document.getElementById('whoName').textContent = session.name;
       document.getElementById('whoRole').hidden = session.role !== 'admin';
       renderProgram();
-      if (session.role === 'admin') showDraw();
     }
     if (view === 'invitation') {
       const left = daysLeft();
@@ -747,8 +741,6 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
   let preview = null; // 운영자 미리보기: 'party' | null
   const mode = () => preview || (daysLeft() <= 0 ? 'party' : 'prep');
 
-  // 당일 공개용 명단. 29일 전에는 비워 둡니다. 예) [['주는 분', '받는 분'], ...]
-  const REVEAL = [];
 
   const CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
   const T = {
@@ -855,18 +847,7 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
         `<label><input type="checkbox" data-i="${i}"${mine[i] ? ' checked' : ''}>${esc(c)}</label>`).join('');
       pChecks.hidden = false;
     } else pChecks.hidden = true;
-    // 당일 선물 공개 명단
-    let note = d.note;
-    pPairs.hidden = true;
-    if (m === 'party' && k === 'gift') {
-      const local = (session && session.role === 'admin' && loadDraw()) || null;
-      const list = REVEAL.length ? REVEAL : (local ? local.pairs : []);
-      if (list.length) {
-        pPairs.innerHTML = pairsHtml(list);
-        pPairs.hidden = false;
-        note = REVEAL.length ? '주는 분 → 받는 분' : '운영자 기기에 저장된 뽑기 결과예요. 화면을 보여주며 공개해 주세요.';
-      } else note = '누가 준비했는지는 운영진이 현장에서 공개해요.';
-    }
+    const note = d.note;
     document.getElementById('panelNote').textContent = note;
     document.getElementById('panelNote').hidden = !note;
     const go = document.getElementById('panelGo');
@@ -890,63 +871,8 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
   document.getElementById('panelGo').addEventListener('click', closePanel);
   panel.addEventListener('click', e => { if (e.target === panel) closePanel(); });
 
-  // ── 운영자 전용: 선물 뽑기 (결과는 이 기기에만 저장)
-  const loadDraw = () => { try { return JSON.parse(localStorage.getItem('snp2026-draw') || 'null'); } catch (x) { return null; } };
-  const saveDraw = v => { try { v ? localStorage.setItem('snp2026-draw', JSON.stringify(v)) : localStorage.removeItem('snp2026-draw'); return true; } catch (x) { return false; } };
-  const drawNames = document.getElementById('drawNames');
-  const drawBtn = document.getElementById('drawBtn');
-  const drawMsg = document.getElementById('drawMsg');
-  const drawResult = document.getElementById('drawResult');
-  const drawCopy = document.getElementById('drawCopy');
-  const drawClear = document.getElementById('drawClear');
-  let armed = false;
-  const showDraw = () => {
-    const d = loadDraw();
-    if (d) {
-      drawNames.value = d.names.join('\n');
-      drawResult.innerHTML = pairsHtml(d.pairs);
-      drawMsg.textContent = `${d.at}에 뽑은 결과예요. 주는 분 → 받는 분`;
-    } else {
-      drawResult.innerHTML = '';
-      drawMsg.textContent = '';
-    }
-    drawResult.hidden = !d;
-    drawCopy.hidden = drawClear.hidden = !d;
-    drawBtn.textContent = d ? '다시 뽑기' : '뽑기';
-    armed = false;
-  };
-  drawBtn.addEventListener('click', () => {
-    const names = [...new Set(drawNames.value.split(/\n|,/).map(v => v.trim()).filter(Boolean))];
-    if (names.length < 3) { drawMsg.textContent = '이름을 3명 이상 적어 주세요. (중복된 이름은 한 번만 셉니다)'; return; }
-    if (loadDraw() && !armed) { armed = true; drawBtn.textContent = '한 번 더 누르면 새로 뽑아요'; return; }
-    // 모두가 한 줄로 이어지게 섞기(Sattolo): 자기 자신은 절대 뽑히지 않음
-    const order = names.slice();
-    for (let i = order.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * i);
-      [order[i], order[j]] = [order[j], order[i]];
-    }
-    const pairs = order.map((n, i) => [n, order[(i + 1) % order.length]]).sort((a, b) => names.indexOf(a[0]) - names.indexOf(b[0]));
-    const n = new Date();
-    const at = `${n.getMonth() + 1}월 ${n.getDate()}일 ${String(n.getHours()).padStart(2, '0')}:${String(n.getMinutes()).padStart(2, '0')}`;
-    if (!saveDraw({ names, pairs, at })) drawMsg.textContent = '이 브라우저에서는 결과를 저장할 수 없어요. 결과를 꼭 복사해 두세요.';
-    showDraw();
-    if (!loadDraw()) { drawResult.innerHTML = pairsHtml(pairs); drawResult.hidden = false; }
-  });
-  drawCopy.addEventListener('click', async () => {
-    const d = loadDraw();
-    if (!d) return;
-    const text = '[송년의밤 선물 뽑기 결과 · 운영자 전용]\n' + d.pairs.map(([a, b]) => `${a} → ${b}`).join('\n');
-    try { await navigator.clipboard.writeText(text); drawMsg.textContent = '결과를 복사했어요. 다른 운영자에게만 공유해 주세요.'; }
-    catch (x) { drawMsg.textContent = '복사가 막혀 있어요. 결과를 직접 선택해서 복사해 주세요.'; }
-  });
-  let clearArmed = false;
-  drawClear.addEventListener('click', () => {
-    if (!clearArmed) { clearArmed = true; drawClear.textContent = '한 번 더 누르면 지워져요'; return; }
-    clearArmed = false;
-    drawClear.textContent = '결과 지우기';
-    saveDraw(null);
-    showDraw();
-  });
+  // 예전 선물 뽑기 결과가 이 기기에 남아 있으면 지운다
+  try { localStorage.removeItem('snp2026-draw'); } catch (x) {}
   document.getElementById('previewToggle').addEventListener('click', () => {
     preview = preview ? null : 'party';
     renderProgram();
