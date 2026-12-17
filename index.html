@@ -280,11 +280,20 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
 .qzStep:disabled{opacity:.3;cursor:default}
 .qzStep:focus-visible,.qzSeg button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .qzZero{margin-top:22px}
+.qzLive{display:inline-flex;align-items:center;gap:7px;margin:14px 0 0;font-size:13px;font-weight:600;color:var(--soft)}
+.qzLive::before{content:"";width:8px;height:8px;border-radius:50%;background:#c9b07a}
+.qzLive.live{color:#9fd8a8}
+.qzLive.live::before{background:#5fd27a;box-shadow:0 0 10px #5fd27a;animation:livePulse 1.6s ease-in-out infinite}
+.qzLive.offline{color:#ffb6a8}
+.qzLive.offline::before{background:#ff8a7a}
+@keyframes livePulse{50%{opacity:.35}}
+.qzLiveErr{min-height:0;margin:12px 0 0;font-size:14px;color:#ffb6a8}
+.qzLiveErr:empty{display:none}
 .qzBoardNote{margin:18px 0 0;font-size:15px;line-height:1.75;color:var(--soft);word-break:keep-all}
 .qzRoster{list-style:none;margin:18px auto 0;padding:0;max-width:460px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .qzRoster li{padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px}
 @media(max-width:600px){.qzCount{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.qzBowl .steam,.qzBell.ring,.qzAnswer.pop,.qzCount li.bump{animation:none}}
+@media(prefers-reduced-motion:reduce){.qzBowl .steam,.qzBell.ring,.qzAnswer.pop,.qzCount li.bump,.qzLive.live::before{animation:none}}
 @media(max-width:600px){
   .qzRule{margin:-6px auto 16px;font-size:13px}
   .qzCard{padding:44px 22px 62px}
@@ -933,7 +942,8 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
       const expected = role === 'admin' ? CODES.admin : CODES.participant;
       if (await sha('code:' + code) !== expected) return fail(codeIn, '입장 코드가 맞지 않아요.');
       err.textContent = '';
-      saveSession({ name, role });
+      // 운영자는 실시간 점수 저장소(Firebase)에 쓸 때 쓰는 열쇠를 입장 코드에서 만들어 둔다
+      saveSession(role === 'admin' ? { name, role, fb: (await sha('fb:' + code)).slice(0, 24) } : { name, role });
       codeIn.value = '';
       location.hash = '#program';
     } catch (x) {
@@ -975,7 +985,6 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
   const quizView = document.getElementById('viewQuiz');
   const qzStage = document.getElementById('qzStage');
   const QZ_KEY = 'snp2026-quiz';
-  const LIVE = null; // 참여자 휴대폰에 실시간 점수를 띄우려면 실시간 저장소 연결이 필요 (아직 없음)
   // 골든벨 참가자 10명 (운영진 3명도 함께 참가)
   const STAFF = ['정연정', '박신이', '이민아'];
   const PLAYERS = ['황지우', '김도혁', '박희선', '정미언', '문서진', '박소랑', '남지연', ...STAFF];
@@ -986,6 +995,86 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
   if (!qz.score || typeof qz.score !== 'object') qz.score = {};
   const pts = n => Math.max(0, +qz.score[n] || 0);
   const qzSave = () => { try { localStorage.setItem(QZ_KEY, JSON.stringify(qz)); } catch (x) {} };
+
+  // ── 실시간 점수 (Firebase Realtime Database) ──────────────────
+  // 두 값을 채우면 운영자가 매긴 점수가 모든 참여자 휴대폰에 실시간으로 보입니다. 비어 있으면 기기마다 따로 저장.
+  const FB = { apiKey: '', databaseURL: '' };
+  const FB_EMAIL = 'golden@snp2026.party'; // Firebase 인증에 등록한 운영자 계정 (비밀번호는 운영자 입장 코드에서 만들어짐)
+  const LIVE = FB.apiKey && FB.databaseURL ? (() => {
+    const base = FB.databaseURL.replace(/\/+$/, '') + '/golden/scores';
+    let token = null, tokenAt = 0, es = null, state = 'connecting';
+    const subs = new Set();
+    const tell = () => subs.forEach(f => f());
+    const signIn = async () => {
+      const pw = session && session.fb;
+      if (!pw) throw new Error('relogin');
+      const r = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=' + encodeURIComponent(FB.apiKey), {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: FB_EMAIL, password: pw, returnSecureToken: true })
+      });
+      if (!r.ok) throw new Error('auth');
+      token = (await r.json()).idToken;
+      tokenAt = Date.now();
+    };
+    const put = async (path, val, retry = true) => {
+      if (!token || Date.now() - tokenAt > 50 * 60000) await signIn();
+      const r = await fetch(`${base}${path}.json?auth=${encodeURIComponent(token)}`, { method: 'PUT', body: JSON.stringify(val) });
+      if ((r.status === 401 || r.status === 403) && retry) { token = null; return put(path, val, false); }
+      if (!r.ok) throw new Error('write');
+    };
+    const apply = (path, data) => {
+      if (path === '/') qz.score = data && typeof data === 'object' ? { ...data } : {};
+      else {
+        const n = path.slice(1).split('/')[0];
+        if (data == null) delete qz.score[n]; else qz.score[n] = data;
+      }
+    };
+    const onMsg = (e, patch) => {
+      let m;
+      try { m = JSON.parse(e.data); } catch (x) { return; }
+      if (patch) Object.entries(m.data || {}).forEach(([k, v]) => apply((m.path === '/' ? '' : m.path) + '/' + k, v));
+      else apply(m.path, m.data);
+      state = 'live';
+      qzSave();
+      tell();
+    };
+    const connect = () => {
+      es = new EventSource(base + '.json');
+      es.addEventListener('put', e => onMsg(e, false));
+      es.addEventListener('patch', e => onMsg(e, true));
+      es.addEventListener('open', () => { if (state !== 'live') { state = 'connecting'; tell(); } });
+      es.onerror = () => { state = 'offline'; tell(); }; // 브라우저가 알아서 다시 연결
+    };
+    return {
+      get state() { return state; },
+      on(f) { subs.add(f); if (!es) connect(); },
+      set: (n, v) => put('/' + encodeURIComponent(n), v),
+      clear: () => put('', null)
+    };
+  })() : null;
+  const liveNote = () => !LIVE ? '' : `<p class="qzLive ${LIVE.state}" role="status">${
+    LIVE.state === 'live' ? '실시간 점수 연결됨' : LIVE.state === 'offline' ? '연결이 끊겼어요 · 다시 연결하는 중' : '실시간 점수 연결 중…'}</p>`;
+  const liveFail = err => {
+    const box = qzStage.querySelector('.qzLiveErr');
+    if (box) box.textContent = err && err.message === 'relogin'
+      ? '점수를 저장하려면 운영자로 다시 로그인해 주세요.'
+      : '점수를 저장하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.';
+  };
+  // 실시간 점수가 바뀌면 점수판만 새로 그린다 (카운팅 중에는 숫자만 바꿔 자리가 흔들리지 않게)
+  const onLive = () => {
+    if (quizView.hidden || qz.view !== 'board') return;
+    const counts = qzStage.querySelectorAll('.qzCount li');
+    if (counts.length) {
+      counts.forEach(li => {
+        const n = li.querySelector('[data-player]').dataset.player;
+        li.querySelector('.qzPts').textContent = pts(n);
+        li.querySelector('[data-step="-1"]').disabled = !pts(n);
+      });
+      const note = qzStage.querySelector('.qzLive');
+      if (note) note.outerHTML = liveNote();
+    } else renderQuiz();
+  };
+
   const isHost = () => !!(session && session.role === 'admin'); // 운영자 = 진행자: 정답 공개와 점수 기록
   const qid = (r, i) => r + '-' + i;
   const hasQ = q => !!(q && String(q.q || '').trim());
@@ -1109,13 +1198,15 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
       ${host ? `<div class="qzSeg" role="group" aria-label="점수판 보기 방식">
           <button type="button" data-mode="count" aria-pressed="${mode === 'count'}">카운팅</button>
           <button type="button" data-mode="rank" aria-pressed="${mode === 'rank'}">순위 보기</button></div>` : ''}
+      ${liveNote()}
       ${body}
-      ${host ? '<button class="partyHome ghost qzZero" type="button" data-act="zero">점수 초기화</button>' : ''}
+      ${host ? '<p class="qzLiveErr" role="alert"></p><button class="partyHome ghost qzZero" type="button" data-act="zero">점수 초기화</button>' : ''}
     </article>`;
   };
 
   const renderQuiz = () => {
     stopQuiz();
+    if (LIVE) LIVE.on(onLive); // 퀴즈 화면에 들어왔을 때만 연결 (한 번만)
     if (!QUIZ[qz.r]) { qz.r = 0; qz.i = 0; }
     quizView.classList.toggle('playing', qz.view !== 'lobby');
     qzStage.innerHTML = qz.view === 'q' ? questionHtml() : qz.view === 'board' ? boardHtml() : lobbyHtml();
@@ -1139,6 +1230,7 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
       if (!isHost()) return;
       if (el.dataset.sure !== '1') { el.dataset.sure = '1'; el.textContent = '한 번 더 누르면 모든 점수가 0점이 돼요'; return; }
       qz.score = {};
+      if (LIVE) LIVE.clear().catch(liveFail);
     } else if (k === 'prev') { if (qz.i === 0) return; qz.i--; }
     else if (k === 'next') { if (qz.i >= n - 1) return; qz.i++; }
     else if (k === 'finish') { qz.back = 'lobby'; qz.view = isHost() ? 'board' : 'lobby'; }
@@ -1175,8 +1267,10 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
     if (st) {
       if (!isHost()) return;
       const n = st.dataset.player;
-      qz.score[n] = Math.max(0, pts(n) + +st.dataset.step);
+      const v = Math.max(0, pts(n) + +st.dataset.step);
+      qz.score[n] = v;
       qzSave();
+      if (LIVE) LIVE.set(n, v).then(() => { const b = qzStage.querySelector('.qzLiveErr'); if (b) b.textContent = ''; }, liveFail);
       // 목록을 다시 그리지 않고 숫자만 바꿔서, 연속으로 눌러도 자리가 흔들리지 않게
       const li = st.closest('li');
       li.querySelector('.qzPts').textContent = pts(n);
