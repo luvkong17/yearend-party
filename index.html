@@ -439,7 +439,7 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
       <label for="fName">이름</label>
       <input id="fName" autocomplete="name" maxlength="40" required placeholder="본인 이름" name="name">
       <label for="fCode">입장 코드</label>
-      <input id="fCode" type="password" inputmode="numeric" maxlength="4" required placeholder="공통 코드 4자리" name="code">
+      <input id="fCode" type="password" maxlength="20" required placeholder="입장 코드" name="code" autocapitalize="off" autocorrect="off" spellcheck="false">
       <p class="error" id="loginError" role="alert"></p>
       <button class="entry primary" type="submit">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
@@ -878,16 +878,16 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
     renderProgram();
   });
 
-  codeIn.addEventListener('input', () => { codeIn.value = codeIn.value.replace(/\D/g, '').slice(0, 4); });
 
   // 운영자 명단: 이름과 코드는 원문 대신 해시로만 보관. 명단에 없는 이름은 누구든 일반 참여자로 공통 코드 입장
   const SALT = 'snp2026-yearend:';
   const ROSTER = {
     "25e94298b76ce60dcda33bac8598d720b4d175c4aebb634ffa0008a828f55f0c": "admin",
     "1c51d59d076ab28e1dcc59cffcd7b2765d0603dbc2467df0d35f3f512f2b11ea": "admin",
-    "951135e4032a3ca41dd79238a6e0b37eede8aa4dbe5a6c239c0729e9cec0a05c": "admin"
+    "951135e4032a3ca41dd79238a6e0b37eede8aa4dbe5a6c239c0729e9cec0a05c": "admin",
+    "babf81cf977bd6494eef76f6ca0dc717cd37ab77d405528fc6804e2c4fae6bae": "admin"
   };
-  const CODES = {"participant": "adee29370cdee3b13407a886c670017b358bc38ca6dabdcd427df192cccf49d4", "admin": "adee29370cdee3b13407a886c670017b358bc38ca6dabdcd427df192cccf49d4"}; // participant = 일반 참여자 공통 코드, admin = 운영자 코드 (지금은 둘 다 같은 코드)
+  const CODES = {"participant": "adee29370cdee3b13407a886c670017b358bc38ca6dabdcd427df192cccf49d4", "admin": "858450230bc3b1ec4d23142de29134606d4f9e2f32acbed7f5c544350dfebd6a"}; // participant = 일반 참여자 공통 코드, admin = 운영자 코드
   const sha = async v => {
     const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(SALT + v));
     return Array.from(new Uint8Array(buf), x => x.toString(16).padStart(2, '0')).join('');
@@ -906,10 +906,10 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
     nameIn.removeAttribute('aria-invalid');
     codeIn.removeAttribute('aria-invalid');
     if (!name) return fail(nameIn, '이름을 입력해 주세요.');
-    if (!/^\d{4}$/.test(code)) return fail(codeIn, '입장 코드 4자리 숫자를 입력해 주세요.');
+    if (!code) return fail(codeIn, '입장 코드를 입력해 주세요.');
     btn.disabled = true;
     try {
-      const role = ROSTER[await sha(name)] || 'member';
+      const role = ROSTER[await sha(name.toLowerCase())] || 'member';
       const expected = role === 'admin' ? CODES.admin : CODES.participant;
       if (await sha('code:' + code) !== expected) return fail(codeIn, '입장 코드가 맞지 않아요.');
       err.textContent = '';
