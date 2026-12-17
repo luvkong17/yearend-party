@@ -999,7 +999,7 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
 
   // ── 실시간 점수 (Firebase Realtime Database) ──────────────────
   // 두 값을 채우면 운영자가 매긴 점수가 모든 참여자 휴대폰에 실시간으로 보입니다. 비어 있으면 기기마다 따로 저장.
-  const FB = { apiKey: '', databaseURL: '' };
+  const FB = { apiKey: 'AIzaSyBI4KaJQC7E4Mz-Go-yyxzefypJNCRomi0', databaseURL: 'https://yearend-party-45d84-default-rtdb.asia-southeast1.firebasedatabase.app' };
   const FB_EMAIL = 'golden@snp2026.party'; // Firebase 인증에 등록한 운영자 계정 (비밀번호는 운영자 입장 코드에서 만들어짐)
   const LIVE = FB.apiKey && FB.databaseURL ? (() => {
     const base = FB.databaseURL.replace(/\/+$/, '') + '/golden/scores';
