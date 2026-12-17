@@ -96,12 +96,15 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
 .tlHead svg{width:22px;height:22px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linejoin:round}
 .timeline h2{margin:10px 0 22px;font-size:17px;font-weight:700;letter-spacing:.32em;text-indent:.32em;text-transform:uppercase;color:var(--gold);text-shadow:0 1px 12px rgba(0,0,0,.7)}
 .timeline ol{list-style:none;margin:0;padding:0;display:grid;gap:14px;text-align:left}
-.timeline li{display:grid;grid-template-columns:28px 1fr;gap:14px;align-items:center;padding:16px 20px;
+.timeline li{display:grid;grid-template-columns:28px 1fr;gap:14px;align-items:start;padding:16px 20px;
   border:1px solid var(--gold);border-radius:4px;background:rgba(42,9,18,.8);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .tlNo{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--btnInk);font-size:14px;font-weight:700}
 .tlTitle{margin:0;font-size:17px;font-weight:700;color:var(--ink);word-break:keep-all}
 .tlTitle time{color:var(--gold);margin-right:4px}
 .tlDesc{display:block;margin-top:4px;font-size:14.5px;color:var(--soft);word-break:keep-all}
+.tlSub{list-style:none;margin:14px 0 0;padding:12px 0 0;border-top:1px dashed var(--line);display:grid;gap:8px}
+.tlSub li{display:flex;align-items:center;gap:10px;padding:0;border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;font-size:15.5px;font-weight:600;color:var(--ink);word-break:keep-all}
+.tlSub li::before{content:"";flex:none;width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
 .tlAddr{display:block;margin-top:2px;font-size:12.5px;color:var(--soft);opacity:.8}
 .eventFacts{margin:34px auto 0;padding:22px 0;max-width:360px;display:grid;gap:12px;
   border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -514,10 +517,8 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
       <h2 id="tlTitle" lang="en">Program</h2>
       <ol>
         <li><span class="tlNo" aria-hidden="true">1</span><div><p class="tlTitle"><time datetime="2026-12-29T15:00">15:00</time> 2027 트렌드 발표</p><span class="tlDesc">내년 키워드 미리보기</span></div></li>
-        <li><span class="tlNo" aria-hidden="true">2</span><div><p class="tlTitle"><time datetime="2026-12-29T18:00">18:00</time> 식사</p><span class="tlDesc">장소: 한남 북엇국 별관</span><small class="tlAddr">서울 용산구 독서당로 65-7</small></div></li>
-        <li><span class="tlNo" aria-hidden="true">3</span><div><p class="tlTitle"><time datetime="2026-12-29T18:30">18:30</time> 드레스 코드</p></div></li>
-        <li><span class="tlNo" aria-hidden="true">4</span><div><p class="tlTitle"><time datetime="2026-12-29T19:00">19:00</time> 글앤그림 골든벨!</p></div></li>
-        <li><span class="tlNo" aria-hidden="true">5</span><div><p class="tlTitle"><time datetime="2026-12-29T20:00">20:00</time> 시상식 및 인사</p></div></li>
+        <li><span class="tlNo" aria-hidden="true">2</span><div><p class="tlTitle"><time datetime="2026-12-29T18:00">18:00</time> 식사</p><span class="tlDesc">장소: 한남 북엇국 별관</span><small class="tlAddr">서울 용산구 독서당로 65-7</small>
+          <ul class="tlSub"><li>드레스 코드</li><li>글앤그림 골든벨!</li><li>시상식 및 인사</li></ul></div></li>
       </ol>
     </section>
     <div class="groups" id="noticeGroups"></div>
