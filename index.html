@@ -95,6 +95,7 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
 .tlHead span{flex:0 1 110px;height:1px;background:var(--gold);opacity:.75}
 .tlHead svg{width:22px;height:22px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linejoin:round}
 .timeline h2{margin:10px 0 22px;font-size:17px;font-weight:700;letter-spacing:.32em;text-indent:.32em;text-transform:uppercase;color:var(--gold);text-shadow:0 1px 12px rgba(0,0,0,.7)}
+.tlTail{margin:clamp(22px,4vw,32px) auto 0}
 .timeline ol{list-style:none;margin:0;padding:0;display:grid;gap:14px;text-align:left}
 .timeline li{display:grid;grid-template-columns:28px 1fr;gap:14px;align-items:start;padding:16px 20px;
   border:1px solid var(--gold);border-radius:4px;background:rgba(42,9,18,.8);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -540,7 +541,20 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
       <h1 id="progTitle">파티 프로그램</h1>
     </header>
     <div class="phase" id="phase"><span class="dday" id="dday"></span><span id="phaseText"></span></div>
+    <section class="timeline" aria-labelledby="tlTitle2">
+      <div class="tlHead" aria-hidden="true"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span></span></div>
+      <h2 id="tlTitle2" lang="en">Program</h2>
+      <ol>
+        <li><span class="tlNo" aria-hidden="true">1</span><div><p class="tlTitle"><time datetime="2026-12-29T15:00">15:00</time> 트렌드 발표</p><span class="tlDesc">내년 키워드 미리보기</span></div></li>
+        <li><span class="tlNo" aria-hidden="true">2</span><div><p class="tlTitle"><time datetime="2026-12-29T18:00">18:00</time> 저녁 식사</p><span class="tlDesc">장소: 한남 북엇국 별관</span><small class="tlAddr">서울 용산구 독서당로 65-7</small></div></li>
+      </ol>
+    </section>
     <div class="groups" id="groups"></div>
+    <div class="timeline tlTail">
+      <ol start="3">
+        <li><span class="tlNo" aria-hidden="true">3</span><div><p class="tlTitle">시상식 및 인사</p></div></li>
+      </ol>
+    </div>
 
     <section class="adminBox" id="adminBox" aria-labelledby="adminTitle" hidden>
       <div class="adminHead">
@@ -830,7 +844,7 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
   const LAYOUT = {
     prep: [{ title: '미리 준비해 주세요', sub: '12.28(월)까지', keys: ['dress'] },
            { title: '당일에 함께해요', sub: '12.29(화)', keys: ['quiz'] }],
-    party: [{ title: '오늘은 이렇게 진행해요', sub: '12.29(화)', keys: ['quiz', 'dress'] }]
+    party: [{ title: '오늘은 이렇게 진행해요', sub: '12.29(화)', keys: ['dress', 'quiz'] }]
   };
 
   // 준비 체크리스트: 이 기기에 이름별로 저장
@@ -869,20 +883,12 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
     drawGroups(document.getElementById('noticeGroups'), 'prep');
   };
 
-  // 공지 페이지의 PROGRAM 타임라인을 파티 프로그램(당일) 화면에도 똑같이 보여준다
-  (() => {
-    const tl = document.querySelector('#viewNotice .timeline').cloneNode(true);
-    tl.setAttribute('aria-labelledby', 'tlTitle2');
-    tl.querySelector('h2').id = 'tlTitle2';
-    document.getElementById('groups').before(tl);
-  })();
-
   const renderProgram = () => {
     const m = mode(), left = daysLeft();
     document.getElementById('dday').textContent = left > 0 ? 'D-' + left : 'D-DAY';
     document.getElementById('phaseText').innerHTML = m === 'prep'
       ? '<span class="pText"><span class="l1">송년회, 이렇게 함께해요!</span><span class="l2">사전 준비사항과 당일 프로그램을 아래 카드에서 확인해 주세요.</span></span>'
-      : (preview ? '당일 화면 미리보기 중이에요 (운영자에게만 보여요)' : '오늘은 송년의밤! 이렇게 진행돼요');
+      : `<span class="pText"><span class="l1">오늘은 송년회! 이렇게 진행돼요</span>${preview ? '<span class="l2">당일 화면 미리보기 중이에요 (운영자에게만 보여요)</span>' : ''}</span>`;
     drawGroups(document.getElementById('groups'), m);
     const isAdmin = session && session.role === 'admin';
     document.getElementById('adminBox').hidden = !isAdmin;
