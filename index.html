@@ -869,6 +869,14 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
     drawGroups(document.getElementById('noticeGroups'), 'prep');
   };
 
+  // 공지 페이지의 PROGRAM 타임라인을 파티 프로그램(당일) 화면에도 똑같이 보여준다
+  (() => {
+    const tl = document.querySelector('#viewNotice .timeline').cloneNode(true);
+    tl.setAttribute('aria-labelledby', 'tlTitle2');
+    tl.querySelector('h2').id = 'tlTitle2';
+    document.getElementById('groups').before(tl);
+  })();
+
   const renderProgram = () => {
     const m = mode(), left = daysLeft();
     document.getElementById('dday').textContent = left > 0 ? 'D-' + left : 'D-DAY';
