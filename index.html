@@ -95,6 +95,10 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
 .tlHead span{flex:0 1 110px;height:1px;background:var(--gold);opacity:.75}
 .tlHead svg{width:22px;height:22px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linejoin:round}
 .timeline h2{margin:10px 0 22px;font-size:17px;font-weight:700;letter-spacing:.32em;text-indent:.32em;text-transform:uppercase;color:var(--gold);text-shadow:0 1px 12px rgba(0,0,0,.7)}
+.previewBadge{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;padding:9px 16px;border-radius:999px;
+  background:var(--gold);color:var(--btnInk);font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+body:has(.previewBadge) .hero{padding-bottom:84px}
+.previewBadge:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .tlTail{margin:clamp(22px,4vw,32px) auto 0}
 .timeline ol{list-style:none;margin:0;padding:0;display:grid;gap:14px;text-align:left}
 .timeline li{display:grid;grid-template-columns:28px 1fr;gap:14px;align-items:start;padding:16px 20px;
@@ -765,7 +769,9 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
 
   const route = () => {
     let view = location.hash.slice(1);
-    if ((view === 'program' || view === 'quiz') && !session) { location.replace('#login'); return; }
+    // 미리보기 주소(?preview)는 로그인 없이 파티 프로그램까지 볼 수 있다. 골든벨 퀴즈는 여전히 로그인이 필요
+    if (view === 'quiz' && !session) { location.replace('#login'); return; }
+    if (view === 'program' && !session && !PREVIEW_URL) { location.replace('#login'); return; }
     // 골든벨은 당일에 열린다 (운영자는 미리 열어 리허설 가능)
     if (view === 'quiz' && mode() !== 'party' && session.role !== 'admin') { location.replace('#program'); return; }
     if (!['login', 'program', 'notice', 'quiz'].includes(view)) view = 'invitation';
@@ -778,8 +784,12 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
     if (view === 'quiz') renderQuiz(); else stopQuiz();
     if (view === 'notice') renderNotice();
     if (view === 'program') {
-      document.getElementById('whoName').textContent = session.name;
-      document.getElementById('whoRole').hidden = session.role !== 'admin';
+      document.querySelector('#viewProgram .who').hidden = !session;
+      document.getElementById('logout').hidden = !session;
+      if (session) {
+        document.getElementById('whoName').textContent = session.name;
+        document.getElementById('whoRole').hidden = session.role !== 'admin';
+      }
       renderProgram();
     }
     if (view === 'invitation') {
@@ -791,7 +801,7 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
         : '<span class="l1">오늘은 송년의밤! 모두 입장해 주세요</span>';
       // 29일 전에는 '확인하기'로 공지를, 당일부터는 '입장하기'로 로그인을 연다
       const entry = document.getElementById('entryBtn');
-      entry.href = left > 0 ? '#notice' : '#login';
+      entry.href = left > 0 ? '#notice' : (PREVIEW_URL && !session ? '#program' : '#login');
       document.getElementById('entryLabel').textContent = left > 0 ? '열어보기' : '입장하기';
       document.getElementById('entryIcon').innerHTML = left > 0 ? NOTICE_ICON : TICKET_ICON;
     }
@@ -811,7 +821,11 @@ h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.2;
   const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const PARTY_DAY = new Date(2026, 11, 29);
   const today = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
-  const daysLeft = () => Math.round((PARTY_DAY - today()) / 86400000);
+  // 주소 끝에 ?preview 를 붙이면 날짜와 상관없이 당일(D-DAY) 화면을 보여준다
+  const PREVIEW_URL = new URLSearchParams(location.search).has('preview');
+  const daysLeft = () => PREVIEW_URL ? 0 : Math.round((PARTY_DAY - today()) / 86400000);
+  if (PREVIEW_URL) document.body.insertAdjacentHTML('beforeend',
+    '<a class="previewBadge" href="./" title="미리보기를 끝내고 실제 화면으로">당일 화면 미리보기 중 · 나가기</a>');
   let preview = null; // 운영자 미리보기: 'party' | null
   const mode = () => preview || (daysLeft() <= 0 ? 'party' : 'prep');
 
