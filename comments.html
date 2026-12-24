@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>나에게 남기는 한 줄</title>
-<meta name="claude:search" content="연말 송년회용 한 줄 댓글 페이지. 2026년 나에게, 2027년 나에게 두 화면을 오가며 짧은 댓글을 남긴다. 2026 댓글은 눈 내리는 밤 트리의 오너먼트로, 2027 댓글은 새해 해돋이 하늘의 열기구로 걸린다. 목록, 공감, 크게 보기가 있는 방명록, 롤링페이퍼.">
+<meta name="claude:search" content="연말 송년회용 한 줄 댓글 페이지. 2026년 나에게, 2027년 나에게 두 화면을 오가며 짧은 댓글을 남긴다. 2026 댓글은 눈 내리는 밤 트리의 오너먼트로, 2027 댓글은 새해 해돋이 하늘의 열기구로 걸린다. 목록, 공감, 크게 보기가 있고, 쓴 사람의 브라우저에만 저장되는 나만의 기록장.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Herr+Von+Muellerhoff&display=swap">
@@ -57,9 +57,8 @@ li small{font-size:13px;color:var(--soft)}
 .like[aria-pressed=true]{color:var(--gold)}
 .like[aria-pressed=true] svg{fill:currentColor}
 .del{border:0;background:none;text-decoration:underline;text-underline-offset:3px;font-size:13px;color:var(--soft);padding:6px 0;justify-self:start}
-.empty,.sample{color:var(--soft);font-size:14px;padding:22px 10px;display:block;text-align:center}
-.sample{padding:12px 10px}
-.sample button{border:0;background:none;text-decoration:underline;text-underline-offset:3px;color:var(--ink);padding:10px 4px;font-size:14px}
+.empty{color:var(--soft);font-size:14px;padding:22px 10px;display:block;text-align:center}
+.mine{margin:10px 0 0;font-size:13px;color:var(--soft)}
 
 /* 그림 속 댓글 */
 .obj{cursor:pointer;outline:none}
@@ -119,6 +118,7 @@ dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-hei
       <input id="name" maxlength="12" placeholder="이름 (비우면 익명)" aria-label="이름, 비우면 익명">
       <button class="btn" id="send"></button>
     </form>
+    <p class="mine">나만 볼 수 있어요. 지금 쓰는 이 브라우저에만 저장돼요.</p>
     <div class="bar"><span id="total"></span><button type="button" id="open">
       <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 2H2v5M11 16h5v-5M2 2l5 5M16 16l-5-5"/></svg>크게 보기</button></div>
     <ol id="list"></ol>
@@ -141,31 +141,16 @@ const COPY = {
   2027: {script: 'Hello 2027', ph: '새해의 나에게 한마디', send: '하늘로 띄우기'}
 };
 
-// ── 저장소: 지금은 이 브라우저에만 저장. 모두가 함께 보려면 load/save만 공용 저장소로 바꾸면 된다
+// ── 저장소: 쓴 사람만 보도록 이 브라우저에만 저장한다 (서버로 보내지 않음)
 const KEY = 'snp2026-oneline';
 const store = {
   load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (x) { return {}; } },
   save(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (x) {} }
 };
-const S = (id, year, text) => ({id, year, text, who: '예시', sample: true});
-const SAMPLES = [
-  S('s1', 2026, '마감마다 울었지만 결국 다 해냈다. 고생했어'),
-  S('s2', 2026, '처음 맡은 일도 끝까지 해낸 거 칭찬해'),
-  S('s3', 2026, '야식은 조금만 덜 먹지 그랬니'),
-  S('s4', 2026, '쉬는 법을 조금은 배운 한 해였어'),
-  S('s5', 2026, '좋은 사람들이랑 많이 웃었으니 됐다'),
-  S('s6', 2026, '걱정했던 일의 절반은 일어나지 않았지'),
-  S('n1', 2027, '퇴근 후 운동 주 2회, 이번엔 진짜다'),
-  S('n2', 2027, '일은 즐겁게, 마감은 여유 있게'),
-  S('n3', 2027, '가고 싶던 여행, 미루지 말고 꼭 가자'),
-  S('n4', 2027, '조금 느려도 괜찮으니 꾸준히만'),
-  S('n5', 2027, '건강검진 예약부터 하자'),
-  S('n6', 2027, '하고 싶은 말은 그날그날 하는 사람이 되자')
-];
-const data = Object.assign({items: [], likes: [], hideSamples: false, name: ''}, store.load());
+const data = Object.assign({items: [], likes: [], name: ''}, store.load());
 const save = () => store.save(data);
 let year = location.hash === '#2027' ? 2027 : 2026, sel = null, fresh = null, bigAt = 0, removed = null, timer = 0;
-const items = () => [...(data.hideSamples ? [] : SAMPLES), ...data.items].filter(c => c.year === year); // 오래된 순
+const items = () => data.items.filter(c => c.year === year); // 오래된 순
 const liked = c => data.likes.includes(c.id);
 
 // ── 그림 ──────────────────────────────────────────
@@ -277,10 +262,9 @@ function list() {
   const all = items().reverse();
   $('total').textContent = `댓글 ${all.length}개`;
   $('open').hidden = !all.length;
-  $('list').innerHTML = (all.map(c => `<li data-id="${esc(c.id)}"${c.id === sel ? ' class="sel"' : ''}><button class="go" type="button"><b>${esc(c.text)}</b><small>${esc(c.who + when(c))}</small></button>
-    <button class="like" type="button" aria-pressed="${liked(c)}" aria-label="공감">${heart}</button>${c.sample ? '' : '<button class="del" type="button">지우기</button>'}</li>`).join('')
-    || `<li class="empty">아직 댓글이 없어요. 첫 번째 한 줄을 남겨 보세요.</li>`)
-    + (data.hideSamples ? '' : '<li class="sample">‘예시’는 화면 확인용 댓글이에요. <button type="button" id="hide">예시 지우기</button></li>');
+  $('list').innerHTML = all.map(c => `<li data-id="${esc(c.id)}"${c.id === sel ? ' class="sel"' : ''}><button class="go" type="button"><b>${esc(c.text)}</b><small>${esc(c.who + when(c))}</small></button>
+    <button class="like" type="button" aria-pressed="${liked(c)}" aria-label="공감">${heart}</button><button class="del" type="button">지우기</button></li>`).join('')
+    || `<li class="empty">아직 댓글이 없어요. 첫 번째 한 줄을 남겨 보세요.</li>`;
 }
 function note() {
   $('stage').querySelector('.note')?.remove();
@@ -315,7 +299,6 @@ $('form').onsubmit = e => {
   if (innerWidth <= 820) { $('text').blur(); $('stage').scrollIntoView({block: 'start'}); }
 };
 $('list').onclick = e => {
-  if (e.target.closest('#hide')) { data.hideSamples = true; sel = null; save(); refresh(); return; }
   const id = e.target.closest('li')?.dataset.id; if (!id) return;
   const like = e.target.closest('.like');
   if (like) { data.likes = data.likes.includes(id) ? data.likes.filter(x => x !== id) : [...data.likes, id]; save(); like.setAttribute('aria-pressed', data.likes.includes(id)); }
