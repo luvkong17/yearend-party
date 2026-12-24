@@ -839,12 +839,19 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
       prep: { card: '식사하며 가볍게 즐기는 골든벨 퀴즈',
         desc: '식사 중에 가볍게 즐겨주세요!\n단, 북엇국이 식기 전에 정답을 외치는 분이 승자예요.', note: '어떤 퀴즈인지는 당일에 공개돼요!' },
       party: { card: '식사하며 가볍게! 초성 퀴즈와 명대사 퀴즈',
-        desc: '식사 중에 가볍게 즐겨주세요!\n단, 북엇국이 식기 전에 정답을 외치는 분이 승자예요.', note: '초성 퀴즈 10문제 · 명대사 퀴즈 10문제' } }
+        desc: '식사 중에 가볍게 즐겨주세요!\n단, 북엇국이 식기 전에 정답을 외치는 분이 승자예요.', note: '초성 퀴즈 10문제 · 명대사 퀴즈 10문제',
+        go: { href: '#quiz', label: '골든벨 시작하기' } } },
+    comment: { en: 'Dear 2026', ko: '2026년 나에게 남기는 한 줄', tone: '#6a4316',
+      art: '<path d="M32 7v8"/><rect x="27" y="15" width="10" height="6" rx="1.5"/><circle cx="32" cy="39" r="17"/><path d="M23 36h18M23 43h11"/><path d="M52 12l1.2 2.6 2.8.4-2 2 .5 2.8-2.5-1.3-2.5 1.3.5-2.8-2-2 2.8-.4z"/>',
+      party: { card: '올해의 나에게 한 줄 남기면, 트리에 오너먼트로 걸려요.',
+        desc: '올 한 해 수고한 나에게 한 줄 댓글을 남겨 주세요.\n남긴 한 줄은 트리에 오너먼트로 걸려요.', note: '',
+        go: { href: 'comment-2026.html', label: '한 줄 남기러 가기' } } }
   };
+  T.comment.prep = T.comment.party;
   const LAYOUT = {
     prep: [{ title: '미리 준비해 주세요', sub: '12.29(화)까지', keys: ['dress'] },
            { title: '당일에 함께해요', sub: '12.29(화)', keys: ['quiz'] }],
-    party: [{ title: '', sub: '', keys: ['dress', 'quiz'] }]
+    party: [{ title: '', sub: '', keys: ['dress', 'quiz', 'comment'] }]
   };
 
   // 준비 체크리스트: 이 기기에 이름별로 저장
@@ -933,7 +940,9 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
     document.getElementById('panelNote').textContent = note;
     document.getElementById('panelNote').hidden = !note;
     const go = document.getElementById('panelGo');
-    go.hidden = !(m === 'party' && k === 'quiz');
+    const link = m === 'party' && d.go;
+    go.hidden = !link;
+    if (link) { go.href = link.href; go.textContent = link.label; }
     document.getElementById('panelOk').textContent = go.hidden ? '확인' : '닫기';
     panel.showModal();
   };
