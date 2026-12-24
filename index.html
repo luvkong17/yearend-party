@@ -517,6 +517,15 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
       <h1 id="noticeTitle">송년의밤 미리 알림</h1>
     </header>
     <div class="phase"><span class="dday" id="noticeDday"></span><span class="pText"><span class="l1">송년회, 이렇게 함께해요!</span><span class="l2">사전 준비사항과 당일 프로그램을 아래 카드에서 확인해 주세요.</span></span></div>
+    <section class="timeline" aria-labelledby="tlTitle">
+      <div class="tlHead" aria-hidden="true"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span></span></div>
+      <h2 id="tlTitle" lang="en">Program</h2>
+      <ol>
+        <li><span class="tlNo" aria-hidden="true">1</span><div><p class="tlTitle"><time datetime="2026-12-29T15:00">15:00</time> 2027 트렌드 발표</p><span class="tlDesc">키워드로 먼저 만나는 2027년</span></div></li>
+        <li><span class="tlNo" aria-hidden="true">2</span><div><p class="tlTitle"><time datetime="2026-12-29T18:00">18:00</time> 저녁 식사</p><span class="tlDesc">장소: 한남 북엇국 별관</span><small class="tlAddr">서울 용산구 독서당로 65-7</small>
+          <ul class="tlSub"><li>드레스 코드</li><li>글앤그림 골든벨!</li><li>시상식 및 인사</li></ul></div></li>
+      </ol>
+    </section>
     <div class="groups" id="noticeGroups"></div>
     <p class="noticeFoot">당일에는 첫 화면의 <b>입장하기</b>로 파티 프로그램에 들어올 수 있어요. · <a href="#login">운영자 로그인</a></p>
   </section>
@@ -536,20 +545,7 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
       <h1 id="progTitle">파티 프로그램</h1>
     </header>
     <div class="phase" id="phase"><span class="dday" id="dday"></span><span id="phaseText"></span></div>
-    <section class="timeline" aria-labelledby="tlTitle2">
-      <div class="tlHead" aria-hidden="true"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span></span></div>
-      <h2 id="tlTitle2" lang="en">Program</h2>
-      <ol>
-        <li><span class="tlNo" aria-hidden="true">1</span><div><p class="tlTitle"><time datetime="2026-12-29T15:00">15:00</time> 트렌드 발표</p><span class="tlDesc">키워드로 먼저 만나는 2027년</span></div></li>
-        <li><span class="tlNo" aria-hidden="true">2</span><div><p class="tlTitle"><time datetime="2026-12-29T18:00">18:00</time> 저녁 식사</p><span class="tlDesc">장소: 한남 북엇국 별관</span><small class="tlAddr">서울 용산구 독서당로 65-7</small></div></li>
-      </ol>
-    </section>
     <div class="groups" id="groups"></div>
-    <div class="timeline tlTail">
-      <ol start="3">
-        <li><span class="tlNo" aria-hidden="true">3</span><div><p class="tlTitle">시상식 및 인사</p></div></li>
-      </ol>
-    </div>
 
     <section class="adminBox" id="adminBox" aria-labelledby="adminTitle" hidden>
       <div class="adminHead">
@@ -882,21 +878,17 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
     el.innerHTML = LAYOUT[lay].map(g => `<section class="group"${g.title ? '' : ' aria-label="오늘의 프로그램 카드"'}>${g.title ? `<h2 class="groupTitle">${g.title} <small>${g.sub}</small></h2>` : ''}
       <div class="tickets n${g.keys.length === 2 ? 2 : g.keys.length === 1 ? 1 : 3}">${g.keys.map(k => ticketHtml(k, ++no, m)).join('')}</div></section>`).join('');
   };
-  // 공지 페이지의 PROGRAM은 항상 당일 화면(파티 프로그램)의 것을 그대로 복사해 보여준다
+  // 파티 프로그램(당일) 화면의 PROGRAM은 항상 공지 페이지의 것을 그대로 복사해 보여준다
   (() => {
-    const src = document.getElementById('viewProgram');
-    const head = src.querySelector('.timeline:not(.tlTail)').cloneNode(true);
-    head.setAttribute('aria-labelledby', 'tlTitleN');
-    head.querySelector('h2').id = 'tlTitleN';
-    const groups = document.getElementById('noticeGroups');
-    groups.before(head);
-    groups.after(src.querySelector('.tlTail').cloneNode(true));
+    const tl = document.querySelector('#viewNotice .timeline').cloneNode(true);
+    tl.setAttribute('aria-labelledby', 'tlTitle2');
+    tl.querySelector('h2').id = 'tlTitle2';
+    document.getElementById('groups').before(tl);
   })();
   const renderNotice = () => {
     const left = daysLeft();
     document.getElementById('noticeDday').textContent = left > 0 ? 'D-' + left : 'D-DAY';
-    // 카드 배치는 당일 화면과 똑같이, 카드 안 설명은 날짜에 맞게 (당일 전: 준비 안내)
-    drawGroups(document.getElementById('noticeGroups'), mode(), 'party');
+    drawGroups(document.getElementById('noticeGroups'), 'prep');
   };
 
   const renderProgram = () => {
@@ -905,7 +897,8 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
     document.getElementById('phaseText').innerHTML = m === 'prep'
       ? '<span class="pText"><span class="l1">송년회, 이렇게 함께해요!</span><span class="l2">사전 준비사항과 당일 프로그램을 아래 카드에서 확인해 주세요.</span></span>'
       : `<span class="pText"><span class="l1">오늘은 송년회! 이렇게 진행돼요</span>${preview ? '<span class="l2">당일 화면 미리보기 중이에요 (운영자에게만 보여요)</span>' : ''}</span>`;
-    drawGroups(document.getElementById('groups'), m);
+    // 카드 배치는 공지 페이지와 똑같이, 카드 안 설명은 날짜에 맞게
+    drawGroups(document.getElementById('groups'), m, 'prep');
     const isAdmin = session && session.role === 'admin';
     document.getElementById('adminBox').hidden = !isAdmin;
     document.getElementById('previewToggle').textContent = preview ? '준비 화면으로 돌아가기' : '당일 화면 미리보기';
