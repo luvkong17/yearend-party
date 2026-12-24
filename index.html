@@ -898,7 +898,7 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
       ? '<span class="pText"><span class="l1">송년회, 이렇게 함께해요!</span><span class="l2">사전 준비사항과 당일 프로그램을 아래 카드에서 확인해 주세요.</span></span>'
       : `<span class="pText"><span class="l1">오늘은 송년회! 이렇게 진행돼요</span>${preview ? '<span class="l2">당일 화면 미리보기 중이에요 (운영자에게만 보여요)</span>' : ''}</span>`;
     // 카드 배치는 공지 페이지와 똑같이, 카드 안 설명은 날짜에 맞게
-    drawGroups(document.getElementById('groups'), m, 'prep');
+    drawGroups(document.getElementById('groups'), m, m === 'party' ? 'party' : 'prep'); // 당일에는 카드 위 제목 없이
     const isAdmin = session && session.role === 'admin';
     document.getElementById('adminBox').hidden = !isAdmin;
     document.getElementById('previewToggle').textContent = preview ? '준비 화면으로 돌아가기' : '당일 화면 미리보기';
