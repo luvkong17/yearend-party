@@ -132,7 +132,7 @@ const YEAR = 2026;
 // ── 댓글 저장소 ─────────────────────────────────────
 // 댓글 전용 Firebase Realtime Database 주소를 넣으면 모두의 댓글이 한곳에 모인다.
 // 비어 있으면 쓴 사람의 브라우저에만 저장된다.
-const DB = '';
+const DB = 'https://yearend-party-45d84-default-rtdb.asia-southeast1.firebasedatabase.app';
 const SHARED = DB && DB.replace(/\/+$/, '') + '/oneline';
 const KEY = 'snp2026-oneline'; // 이 브라우저에 남기는 것: 이름, 공감, (공용 저장소가 없을 때) 댓글
 const store = {
