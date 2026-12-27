@@ -207,7 +207,6 @@ body.ddayInvite #entryBtn:hover{background:rgba(224,185,104,.12);transform:none}
 @media(max-width:600px){body.ddayInvite #viewInvite .overline{letter-spacing:.06em;font-size:12px;gap:10px}body.ddayInvite #viewInvite .overline span{flex-basis:26px}body.ddayInvite .pageFrame{inset:64px 8px 8px}body.ddayInvite .pageFrame i{width:22px;height:22px}}
 /* 당일 세 번째 화면(프로그램 카드): 가로형 반투명 카드 */
 .progSub,.num{display:none}
-body.cardsPage .progHead .overline,body.cardsPage .progHead .script{display:none}
 body.cardsPage .progHead{margin-bottom:0}
 body.cardsPage .progHead h1{font-size:clamp(28px,6vw,36px)}
 body.cardsPage .progSub{display:block;margin:10px 0 0;font-size:13px;font-weight:500;letter-spacing:.16em;color:var(--gold);opacity:.9}
@@ -219,9 +218,13 @@ body.cardsPage .groups{max-width:640px;margin:0 auto;grid-auto-rows:auto}
 body.cardsPage .tickets{grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:auto!important;gap:clamp(16px,3vw,22px);max-width:none}
 body.cardsPage .ticket{display:grid;grid-template-columns:52px minmax(0,1fr) 22px;grid-template-rows:auto auto auto;column-gap:clamp(14px,3vw,22px);align-items:start;
   padding:clamp(20px,4vw,26px) clamp(18px,4vw,26px);border-radius:14px;border:1px solid rgba(224,185,104,.5);
-  background:linear-gradient(135deg,color-mix(in srgb,var(--tone) 62%,transparent),color-mix(in srgb,var(--tone) 38%,transparent));
+  background:rgba(var(--cardRGB,42,9,18),.84);
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 20px 50px -26px rgba(0,0,0,.85)}
 body.cardsPage .ticket:hover{transform:translateY(-2px)}
+/* 와인색은 첫·두 번째 페이지와 같은 색(42,9,18), 초록·갈색은 채도·밝기를 똑같이 맞춘 색 */
+body.cardsPage .ticket[data-panel="dress"]{--cardRGB:42,9,18}
+body.cardsPage .ticket[data-panel="quiz"]{--cardRGB:9,42,26}
+body.cardsPage .ticket[data-panel="comment"]{--cardRGB:42,28,9}
 body.cardsPage .stub,body.cardsPage .stubTxt,body.cardsPage .tBody,body.cardsPage .tTitle{display:contents}
 body.cardsPage .stub::before,body.cardsPage .stub::after,body.cardsPage .spark,body.cardsPage .no,body.cardsPage .ticket .chip{display:none}
 body.cardsPage .num{display:block;grid-column:1;grid-row:1;justify-self:center;color:var(--gold);font-size:15px;font-weight:500;letter-spacing:.08em;line-height:1.5}
