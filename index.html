@@ -437,7 +437,7 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
     </header>
     <div class="phase" id="phase"><span class="dday" id="dday"></span><span id="phaseText"></span></div>
     <div class="groups" id="groups"></div>
-    <div class="pageNext" id="toCards" hidden><a class="entry" href="#cards">다음 페이지로<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+    <div class="pageNext" id="toCards" hidden><a class="entry" href="#cards">프로그램 시작<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
   </section>
   <svg class="scene front" id="front" aria-hidden="true"></svg>
 </main>
@@ -733,6 +733,7 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
       ['도전! 글앤그림 골든벨', '식사하며 가볍게 즐기는 퀴즈!'],
       ['즉석 복권', '꽝도 있다! 복권!'],
       ['시상식', '상품은 받기 전까지 비밀이에요.'],
+      ['2026년 나에게 남기는 한 줄', '올해의 나에게 한 마디'],
       ['단체사진·마무리 인사', '올해도 함께 해주어 고마워요. 단체사진!'],
     ];
     const sub = tl.querySelector('.tlSub');
@@ -765,7 +766,7 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
     document.getElementById('progTimeline').hidden = party && cardsPage;
     // 당일 프로그램 페이지 제목은 '오늘의 순서', 카드 페이지는 예전처럼 '파티 프로그램'에 D-DAY 문구 없이
     document.getElementById('progTitle').textContent = party && !cardsPage ? '오늘의 순서' : '파티 프로그램';
-    document.getElementById('phase').hidden = party && cardsPage;
+    document.getElementById('dday').hidden = party && cardsPage;
     document.getElementById('groups').hidden = party && !cardsPage;
     document.getElementById('toCards').hidden = !(party && !cardsPage);
     document.getElementById('backProgram').hidden = !(party && cardsPage);
@@ -773,6 +774,7 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
     document.getElementById('phaseText').innerHTML = m === 'prep'
       ? '<span class="pText"><span class="l1">송년회, 이렇게 함께해요!</span><span class="l2">사전 준비사항과 당일 프로그램을 아래 카드에서 확인해 주세요.</span></span>'
       : `<span class="pText"><span class="l1">오늘은 송년회! 이렇게 진행돼요</span>${preview ? '<span class="l2">당일 화면 미리보기 중이에요 (운영자에게만 보여요)</span>' : ''}</span>`;
+    if (party && cardsPage) document.getElementById('phaseText').innerHTML = '<span class="pText"><span class="l1">오늘 프로그램을 소개해요!</span></span>';
     // 카드 배치는 공지 페이지와 똑같이, 카드 안 설명은 날짜에 맞게
     drawGroups(document.getElementById('groups'), m, m === 'party' ? 'party' : 'prep'); // 당일에는 카드 위 제목 없이
   };
