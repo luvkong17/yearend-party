@@ -112,17 +112,17 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
 .tlSub li::before{content:"";flex:none;width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
 .timeline li.hasMascot{position:relative;padding-right:96px}
 .mascot{position:absolute;right:10px;bottom:6px;width:80px;pointer-events:none}
-.mascot .sheep{position:relative;display:block;transform-origin:50% 92%;animation:sheepWinkTilt 4.2s ease-in-out infinite}
+.mascot .sheep{position:relative;display:block;transform-origin:50% 100%;animation:sheepRoly 2.8s ease-in-out infinite}
 .mascot img{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
-.mascot img.wink{position:absolute;inset:0;opacity:0;animation:sheepWink 4.2s step-end infinite}
-.mascot i{position:absolute;width:10px;height:10px;background:#ffd977;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0;animation:sheepTwinkle 4.2s ease-out infinite}
+.mascot img.wink{position:absolute;inset:0;opacity:0;animation:sheepWink 2.8s step-end infinite}
+.mascot i{position:absolute;width:10px;height:10px;background:#ffd977;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0;animation:sheepTwinkle 2.8s ease-out infinite}
 .mascot i:nth-child(2){right:-6px;top:6%}
-.mascot i:nth-child(3){right:-12px;top:30%;width:7px;height:7px;animation-delay:.12s}
-.mascot i:nth-child(4){left:-8px;top:16%;width:6px;height:6px;animation-delay:.24s}
-/* 대부분 두 눈을 뜨고 있다가 4.2초마다 한 번 윙크 */
-@keyframes sheepWink{0%{opacity:0}62%{opacity:1}84%{opacity:0}}
-@keyframes sheepWinkTilt{0%,56%,92%,100%{transform:rotate(0)}64%,80%{transform:rotate(-7deg)}}
-@keyframes sheepTwinkle{0%,60%{opacity:0;transform:scale(.3)}68%{opacity:1;transform:scale(1.15)}86%,100%{opacity:0;transform:scale(.6)}}
+.mascot i:nth-child(3){right:-12px;top:30%;width:7px;height:7px;animation-delay:.08s}
+.mascot i:nth-child(4){left:-8px;top:16%;width:6px;height:6px;animation-delay:.16s}
+/* 오뚝이처럼 밑동을 축으로 갸우뚱 흔들리다 멈추고, 가장 크게 기울 때 짧게 윙크 */
+@keyframes sheepRoly{0%{transform:rotate(0)}14%{transform:rotate(-10deg)}30%{transform:rotate(8deg)}44%{transform:rotate(-5deg)}57%{transform:rotate(3deg)}68%{transform:rotate(-1.2deg)}78%,100%{transform:rotate(0)}}
+@keyframes sheepWink{0%{opacity:0}10%{opacity:1}22%{opacity:0}}
+@keyframes sheepTwinkle{0%,8%{opacity:0;transform:scale(.3)}14%{opacity:1;transform:scale(1.15)}28%,100%{opacity:0;transform:scale(.6)}}
 @media(max-width:600px){.timeline li.hasMascot{padding-right:78px}.mascot{width:64px;right:8px}}
 @media(max-width:360px){.timeline li.hasMascot{padding-right:58px}.mascot{width:48px;right:6px}}
 @media(prefers-reduced-motion:reduce){.mascot .sheep,.mascot img,.mascot i{animation:none}.mascot img.wink{opacity:1}.mascot i{opacity:.9}}
