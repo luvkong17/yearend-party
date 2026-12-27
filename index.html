@@ -207,13 +207,13 @@ body.ddayInvite #entryBtn:hover{background:rgba(224,185,104,.12);transform:none}
 @media(max-width:600px){body.ddayInvite #viewInvite .overline{letter-spacing:.06em;font-size:12px;gap:10px}body.ddayInvite #viewInvite .overline span{flex-basis:26px}body.ddayInvite .pageFrame{inset:64px 8px 8px}body.ddayInvite .pageFrame i{width:22px;height:22px}}
 /* 당일 세 번째 화면(프로그램 카드): 가로형 반투명 카드 */
 .progSub,.num{display:none}
-body.cardsPage .progHead{margin-bottom:0}
-body.cardsPage .progHead h1{font-size:clamp(28px,6vw,36px)}
-body.cardsPage .progSub{display:block;margin:10px 0 0;font-size:13px;font-weight:500;letter-spacing:.16em;color:var(--gold);opacity:.9}
-body.cardsPage .phase{position:relative;margin:0 auto clamp(28px,5vw,40px);padding-top:30px}
-body.cardsPage .phase::before{content:"";position:absolute;top:13px;left:50%;width:120px;height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--gold) 30%,var(--gold) 70%,transparent)}
-body.cardsPage .phase::after{content:"";position:absolute;top:10px;left:50%;width:6px;height:6px;margin-left:-3px;background:var(--gold);transform:rotate(45deg)}
-body.cardsPage .phase .l1{font-weight:500}
+body.siteMode .progHead{margin-bottom:0}
+body.siteMode .progHead h1{font-size:clamp(28px,6vw,36px)}
+body.siteMode .progSub{display:block;margin:10px 0 0;font-size:13px;font-weight:500;letter-spacing:.16em;color:var(--gold);opacity:.9}
+body.siteMode .phase{position:relative;margin:0 auto clamp(28px,5vw,40px);padding-top:40px}
+body.siteMode .phase::before{content:"";position:absolute;top:19px;left:50%;width:min(230px,62vw);height:1.5px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(224,185,104,.9) 25%,var(--gold) 50%,rgba(224,185,104,.9) 75%,transparent)}
+body.siteMode .phase::after{content:"";position:absolute;top:13px;left:50%;width:13px;height:13px;margin-left:-6.5px;background:var(--gold);border-radius:1.5px;transform:rotate(45deg);box-shadow:0 0 10px rgba(224,185,104,.35)}
+body.siteMode .phase .l1{font-weight:500}
 body.cardsPage .groups{max-width:640px;margin:0 auto;grid-auto-rows:auto}
 body.cardsPage .tickets{grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:auto!important;gap:clamp(16px,3vw,22px);max-width:none}
 body.cardsPage .ticket{display:grid;grid-template-columns:52px minmax(0,1fr) 22px;grid-template-rows:auto auto auto;column-gap:clamp(14px,3vw,22px);align-items:start;
@@ -917,7 +917,7 @@ body.ddayInvite #entryBtn{margin-top:clamp(26px,3.6vw,34px)}
     document.getElementById('progTimeline').hidden = party && cardsPage;
     // 당일 프로그램 페이지 제목은 '오늘의 순서', 카드 페이지는 예전처럼 '파티 프로그램'에 D-DAY 문구 없이
     document.getElementById('progTitle').textContent = party && !cardsPage ? '오늘의 순서' : '파티 프로그램';
-    document.getElementById('dday').hidden = party && cardsPage;
+    document.getElementById('dday').hidden = party; // 당일: D-DAY 표시 없이 제목·부제·나누는 줄
     document.getElementById('groups').hidden = party && !cardsPage;
     document.getElementById('toCards').hidden = true; // 당일에는 위쪽 메뉴 막대로 이동한다
     document.getElementById('backProgram').hidden = !(party && cardsPage);
@@ -926,6 +926,7 @@ body.ddayInvite #entryBtn{margin-top:clamp(26px,3.6vw,34px)}
     program.querySelector('.partyNav').hidden = party;
     document.body.classList.toggle('siteMode', party);
     document.body.classList.toggle('cardsPage', party && cardsPage);
+    program.querySelector('.progSub').textContent = cardsPage ? 'PARTY PROGRAM · 2026' : 'TODAY’S SCHEDULE · 2026';
     program.querySelectorAll('.siteMenu a').forEach(a => {
       const on = a.dataset.nav === (cardsPage ? 'cards' : 'program');
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
