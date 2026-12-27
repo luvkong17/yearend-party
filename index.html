@@ -802,7 +802,7 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
     document.getElementById('progTitle').textContent = party && !cardsPage ? '오늘의 순서' : '파티 프로그램';
     document.getElementById('dday').hidden = party && cardsPage;
     document.getElementById('groups').hidden = party && !cardsPage;
-    document.getElementById('toCards').hidden = !(party && !cardsPage);
+    document.getElementById('toCards').hidden = true; // 당일에는 위쪽 메뉴 막대로 이동한다
     document.getElementById('backProgram').hidden = !(party && cardsPage);
     // 당일: 홈페이지처럼 위쪽 메뉴 막대 (기존 홈 버튼 줄은 숨김)
     document.getElementById('siteNav').hidden = !party;
