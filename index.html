@@ -126,6 +126,11 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
 @media(max-width:600px){.timeline li.hasMascot{padding-right:78px}.mascot{width:64px;right:8px}}
 @media(max-width:360px){.timeline li.hasMascot{padding-right:58px}.mascot{width:48px;right:6px}}
 @media(prefers-reduced-motion:reduce){.mascot .sheep,.mascot img,.mascot i{animation:none}.mascot img.wink{opacity:1}.mascot i{opacity:.9}}
+.tlSub.tlSubDesc{gap:12px}
+.tlSub.tlSubDesc li{display:grid;grid-template-columns:6px 1fr;column-gap:10px;row-gap:2px;align-items:center}
+.tlSub.tlSubDesc li::before{grid-row:1}
+.tlSubName{grid-column:2}
+.tlSubText{grid-column:2;text-wrap:pretty;font-size:12.5px;font-weight:400;color:var(--soft);opacity:.85;line-height:1.45}
 .tlAddr{display:block;margin-top:2px;font-size:12.5px;color:var(--soft);opacity:.8}
 .eventFacts{margin:34px auto 0;padding:22px 0;max-width:360px;display:grid;gap:12px;
   border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -711,6 +716,24 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
     const tl = document.querySelector('#viewNotice .timeline').cloneNode(true);
     tl.setAttribute('aria-labelledby', 'tlTitle2');
     tl.querySelector('h2').id = 'tlTitle2';
+    // 당일 화면에만: 저녁 식사 아래 순서를 설명과 함께 보여준다
+    const DINNER = [
+      ['대표님 인사·건배', '한 해 감사 인사'],
+      ['드레스 코드', '서로의 착장 속 글앤그림을 찾고, 베스트 착장을 뽑아요.'],
+      ['도전! 글앤그림 골든벨', '식사하며 가볍게 즐기는 퀴즈!'],
+      ['즉석 복권', '꽝도 있다! 복권!'],
+      ['시상식', '상품은 받기 전까지 비밀이에요.'],
+      ['단체사진·마무리 인사', '올해도 함께 해주어 고마워요. 단체사진!'],
+    ];
+    const sub = tl.querySelector('.tlSub');
+    sub.classList.add('tlSubDesc');
+    sub.innerHTML = '';
+    DINNER.forEach(([name, desc]) => {
+      const li = document.createElement('li');
+      const b = document.createElement('span'); b.className = 'tlSubName'; b.textContent = name;
+      const d = document.createElement('span'); d.className = 'tlSubText'; d.textContent = desc;
+      li.append(b, d); sub.appendChild(li);
+    });
     // 당일 화면에만: 1번(트렌드 발표) 칸 오른쪽에 움직이는 양 마스코트
     const first = tl.querySelector('ol > li');
     first.classList.add('hasMascot');
