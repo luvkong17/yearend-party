@@ -181,8 +181,6 @@ body.ddayInvite .pageFrame i:nth-child(1){top:6px;left:6px;border-right:0;border
 body.ddayInvite .pageFrame i:nth-child(2){top:6px;right:6px;border-left:0;border-bottom:0;border-top-right-radius:14px}
 body.ddayInvite .pageFrame i:nth-child(3){bottom:6px;left:6px;border-right:0;border-top:0;border-bottom-left-radius:14px}
 body.ddayInvite .pageFrame i:nth-child(4){bottom:6px;right:6px;border-left:0;border-top:0;border-bottom-right-radius:14px}
-body.ddayInvite #viewInvite{width:min(620px,100%);padding:0 8px;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-body.ddayInvite #viewInvite .heroFrame{display:none}
 body.ddayInvite #viewInvite .overline{font-weight:500;letter-spacing:.2em;font-size:12.5px}
 body.ddayInvite #viewInvite .overline span{flex-basis:34px}
 body.ddayInvite #viewInvite .script{margin-top:10px}
@@ -196,7 +194,8 @@ body.ddayInvite #viewInvite .eventDate .when{border:0;padding:8px 0;font-weight:
 body.ddayInvite #viewInvite .eventDate .when svg{display:none}
 body.ddayInvite #entryBtn{background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:3px;box-shadow:none;min-height:48px;padding:0 28px;font-size:15.5px;font-weight:600;letter-spacing:.14em}
 body.ddayInvite #entryBtn:hover{background:rgba(224,185,104,.12);transform:none}
-@media(max-width:600px){body.ddayInvite .pageFrame{inset:64px 8px 8px}body.ddayInvite .pageFrame i{width:22px;height:22px}}
+@media(max-width:350px){body.ddayInvite #viewInvite .overline{letter-spacing:.03em!important;font-size:11px!important;gap:6px!important}body.ddayInvite #viewInvite .overline span{flex-basis:14px!important}}
+@media(max-width:600px){body.ddayInvite #viewInvite .overline{letter-spacing:.06em;font-size:12px;gap:10px}body.ddayInvite #viewInvite .overline span{flex-basis:26px}body.ddayInvite .pageFrame{inset:64px 8px 8px}body.ddayInvite .pageFrame i{width:22px;height:22px}}
 .pageNext{text-align:center;margin-top:clamp(4px,1vw,8px)}
 .pageNext .entry{margin-top:0}
 #backProgram{justify-self:start}
