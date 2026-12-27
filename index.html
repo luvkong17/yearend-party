@@ -131,14 +131,6 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
 .tlSub.tlSubDesc li::before{grid-row:1}
 .tlSubName{grid-column:2}
 .tlSubText{grid-column:2;text-wrap:pretty;font-size:12.5px;font-weight:400;color:var(--soft);opacity:.85;line-height:1.45}
-.dayCal{display:grid;justify-items:center;flex:0 0 96px;width:96px;margin:12px calc(50% - 48px) 4px;padding:0 0 10px;border-radius:12px;overflow:hidden;
-  background:linear-gradient(#fbf3e4,#f1e2c6);color:#3a0d18;text-shadow:none;box-shadow:0 14px 30px -12px rgba(0,0,0,.75),0 0 0 1px rgba(232,192,122,.6);position:relative}
-.dayCal::before,.dayCal::after{content:"";position:absolute;top:5px;width:7px;height:7px;border-radius:50%;background:#2a0912;box-shadow:inset 0 1px 1px rgba(0,0,0,.5)}
-.dayCal::before{left:22px}.dayCal::after{right:22px}
-.dcTop{display:block;width:100%;padding:15px 0 5px;background:#7a1a2c;color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.16em;text-align:center}
-.dcNum{display:block;margin-top:2px;font-size:44px;font-weight:800;line-height:1.05;letter-spacing:-.02em;color:#7a1a2c}
-.dcDay{font-size:11.5px;font-weight:700;color:#6b4a3a;letter-spacing:.04em}
-.dayCal:not([hidden])~.dday{margin-top:2px}
 .pageNext{text-align:center;margin-top:clamp(4px,1vw,8px)}
 .pageNext .entry{margin-top:0}
 #backProgram{justify-self:start}
@@ -443,7 +435,7 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
       <div class="script" lang="en" aria-hidden="true">Party Program</div>
       <h1 id="progTitle">파티 프로그램</h1>
     </header>
-    <div class="phase" id="phase"><span class="dayCal" id="dayCal" role="img" aria-label="2026년 12월 29일 화요일" hidden><span class="dcTop">DEC 2026</span><b class="dcNum">29</b><span class="dcDay">TUE · 화요일</span></span><span class="dday" id="dday"></span><span id="phaseText"></span></div>
+    <div class="phase" id="phase"><span class="dday" id="dday"></span><span id="phaseText"></span></div>
     <div class="groups" id="groups"></div>
     <div class="pageNext" id="toCards" hidden><a class="entry" href="#cards">다음 페이지로<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
   </section>
@@ -771,9 +763,8 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
     // 당일: 1페이지는 프로그램만, '다음 페이지로'를 누르면 2페이지에 세 가지 카드
     const party = m === 'party';
     document.getElementById('progTimeline').hidden = party && cardsPage;
-    // 2페이지: 제목은 '오늘의 순서', D-DAY 위에 당일 달력
+    // 2페이지: 제목은 '오늘의 순서'
     document.getElementById('progTitle').textContent = party && cardsPage ? '오늘의 순서' : '파티 프로그램';
-    document.getElementById('dayCal').hidden = !(party && cardsPage);
     document.getElementById('groups').hidden = party && !cardsPage;
     document.getElementById('toCards').hidden = !(party && !cardsPage);
     document.getElementById('backProgram').hidden = !(party && cardsPage);
