@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2026 글앤그림 송년의밤 연말파티</title>
-<meta name="claude:search" content="연말 송년회 초대장 한 장짜리 페이지. 행사 제목, 일시와 입장하기 버튼이 와인색 카드 안에 담겨 있고, 행사 전에는 열어보기 버튼이 준비 안내 공지 화면을 열고, 당일에는 입장하기를 누르면 이름과 4자리 입장 코드를 넣는 같은 디자인의 입장 카드가 열리고, 입장하면 파티 프로그램이 나오는데, 행사 전에는 D-day와 함께 드레스 코드 준비 안내를, 행사 당일에는 진행 순서를 티켓 카드로 보여준다. 운영자는 선물 뽑기 도구를 쓸 수 있다. 뒤로는 어두운 숲빛 밤에 전나무 가지와 따뜻한 보케 조명이 번진다. 본문은 하나의 글꼴로 통일되어 있고, Year-end Party 장식 문구만 뾰족한 펜 필기체다. 크리스마스 파티 초대장, 이벤트 안내 카드.">
+<meta name="claude:search" content="연말 송년회 초대장 페이지. 행사 제목과 일시, 입장 버튼이 와인색 카드 안에 담겨 있고, 행사 전에는 열어보기 버튼이 준비 안내 공지 화면을 열고, 당일에는 입장하기 버튼이 로그인 없이 바로 파티 프로그램을 연다. 프로그램은 금색 테두리 타임라인과 드레스 코드, 골든벨, 한 줄 댓글 티켓 카드로 보여준다. 뒤로는 어두운 숲빛 밤에 전나무 가지와 따뜻한 보케 조명이 번진다. 크리스마스 파티 초대장, 이벤트 안내 카드.">
 <meta name="description" content="우리의 한 페이지 · 글앤그림 송년회 초대장과 이벤트 안내">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -365,31 +365,13 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
         <p class="when"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.7 5.6 4.9 9.8 10.5 10.5-5.6.7-9.8 4.9-10.5 10.5C11.3 16.9 7.1 12.7 1.5 12 7.1 11.3 11.3 7.1 12 1.5z"/></svg><time datetime="2026-12-29T15:00">2026. 12. 29 화요일 · 3:00 PM ~</time><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.7 5.6 4.9 9.8 10.5 10.5-5.6.7-9.8 4.9-10.5 10.5C11.3 16.9 7.1 12.7 1.5 12 7.1 11.3 11.3 7.1 12 1.5z"/></svg></p>
       </div>
       <p class="inviteDday" id="inviteDday" hidden><span class="dday" id="inviteDdayBadge"></span><span id="inviteDdayText"></span></p>
-      <a class="entry" href="#login" id="entryBtn">
+      <a class="entry" href="#notice" id="entryBtn">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" id="entryIcon"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
         <span id="entryLabel">입장하기</span>
       </a>
     </div>
   </div>
 
-  <section class="card loginCard" id="viewLogin" aria-labelledby="loginTitle" hidden>
-    <div class="heroFrame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <div class="overline"><span></span>2026 YEAR-END PARTY<span></span></div>
-    <div class="script" lang="en" aria-hidden="true">Welcome</div>
-    <h1 id="loginTitle">송년회 입장</h1>
-    <form id="loginForm" novalidate>
-      <label for="fName">이름</label>
-      <input id="fName" autocomplete="name" maxlength="40" required placeholder="본인 이름" name="name">
-      <label for="fCode">입장 코드</label>
-      <input id="fCode" type="password" maxlength="20" required placeholder="입장 코드" name="code" autocapitalize="off" autocorrect="off" spellcheck="false">
-      <p class="error" id="loginError" role="alert"></p>
-      <button class="entry primary" type="submit">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
-        파티 프로그램 입장
-      </button>
-    </form>
-    <a class="plain" href="#invitation">초대장으로 돌아가기</a>
-  </section>
   <section class="program" id="viewNotice" aria-labelledby="noticeTitle" hidden>
     <nav class="partyNav" aria-label="송년회 페이지 이동">
       <a class="partyHome" href="#invitation" aria-label="홈 · 송년회 초대장">
@@ -421,8 +403,6 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
         홈
       </a>
-      <p class="who"><span class="role" id="whoRole" hidden>운영자</span><span><b id="whoName"></b>님, 환영해요</span></p>
-      <button class="partyHome ghost" type="button" id="logout">나가기</button>
     </nav>
     <header class="progHead">
       <div class="overline"><span></span>2026 YEAR-END PARTY<span></span></div>
@@ -431,16 +411,6 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
     </header>
     <div class="phase" id="phase"><span class="dday" id="dday"></span><span id="phaseText"></span></div>
     <div class="groups" id="groups"></div>
-
-    <section class="adminBox" id="adminBox" aria-labelledby="adminTitle" hidden>
-      <div class="adminHead">
-        <h2 id="adminTitle"><span class="role">운영자 전용</span> 진행 도구</h2>
-        <div class="adminBtns">
-          <button class="partyHome" type="button" id="previewToggle">당일 화면 미리보기</button>
-        </div>
-      </div>
-      <p class="adminHelp">당일 화면을 미리 볼 수 있어요. 이 상자는 운영자에게만 보여요.</p>
-    </section>
   </section>
   <svg class="scene front" id="front" aria-hidden="true"></svg>
 </main>
@@ -601,43 +571,25 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
 <script>
 {
   const invite = document.getElementById('viewInvite');
-  const login = document.getElementById('viewLogin');
-  const form = document.getElementById('loginForm');
-  const nameIn = document.getElementById('fName');
-  const codeIn = document.getElementById('fCode');
-  const err = document.getElementById('loginError');
   const program = document.getElementById('viewProgram');
   const notice = document.getElementById('viewNotice');
   const TICKET_ICON = '<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>';
   const NOTICE_ICON = '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h8"/><path d="M8 17h5"/>';
   const hero = document.getElementById('invitation');
 
-  // 로그인 상태: 이 탭에서만 유지 (sessionStorage가 막힌 환경이면 메모리에만)
-  let session = null;
-  try { session = JSON.parse(sessionStorage.getItem('snp2026-who') || 'null'); } catch (x) {}
-  const saveSession = v => {
-    session = v;
-    try { v ? sessionStorage.setItem('snp2026-who', JSON.stringify(v)) : sessionStorage.removeItem('snp2026-who'); } catch (x) {}
-  };
+  // 로그인 없이 누구나 볼 수 있다 (예전 로그인 기록은 지운다)
+  const session = null;
+  try { sessionStorage.removeItem('snp2026-who'); } catch (x) {}
 
   const route = () => {
     let view = location.hash.slice(1);
-    // 미리보기 주소(?preview)는 로그인 없이 파티 프로그램까지 볼 수 있다
-    if (view === 'program' && !session && !PREVIEW_URL) { location.replace('#login'); return; }
-    if (!['login', 'program', 'notice'].includes(view)) view = 'invitation';
+    if (!['program', 'notice'].includes(view)) view = 'invitation';
     invite.hidden = view !== 'invitation';
-    login.hidden = view !== 'login';
     program.hidden = view !== 'program';
     notice.hidden = view !== 'notice';
     hero.classList.toggle('wide', view === 'program' || view === 'notice');
     if (view === 'notice') renderNotice();
     if (view === 'program') {
-      document.querySelector('#viewProgram .who').hidden = !session;
-      document.getElementById('logout').hidden = !session;
-      if (session) {
-        document.getElementById('whoName').textContent = session.name;
-        document.getElementById('whoRole').hidden = session.role !== 'admin';
-      }
       renderProgram();
     }
     if (view === 'invitation') {
@@ -649,21 +601,14 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
         : '<span class="l1">오늘은 송년의밤! 모두 입장해 주세요</span>';
       // 29일 전에는 '확인하기'로 공지를, 당일부터는 '입장하기'로 로그인을 연다
       const entry = document.getElementById('entryBtn');
-      entry.href = left > 0 ? '#notice' : (PREVIEW_URL && !session ? '#program' : '#login');
+      entry.href = left > 0 ? '#notice' : '#program';
       document.getElementById('entryLabel').textContent = left > 0 ? '열어보기' : '입장하기';
       document.getElementById('entryIcon').innerHTML = left > 0 ? NOTICE_ICON : TICKET_ICON;
     }
     window.scrollTo(0, 0);
-    if (view === 'login') nameIn.focus({ preventScroll: true });
   };
   window.addEventListener('hashchange', route);
 
-  document.getElementById('logout').addEventListener('click', () => {
-    saveSession(null);
-    preview = null;
-    form.reset();
-    location.hash = '#invitation';
-  });
 
   // ── 파티 프로그램: 12월 28일까지는 '준비', 12월 29일부터는 '당일' 화면
   const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -766,10 +711,6 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
       : `<span class="pText"><span class="l1">오늘은 송년회! 이렇게 진행돼요</span>${preview ? '<span class="l2">당일 화면 미리보기 중이에요 (운영자에게만 보여요)</span>' : ''}</span>`;
     // 카드 배치는 공지 페이지와 똑같이, 카드 안 설명은 날짜에 맞게
     drawGroups(document.getElementById('groups'), m, m === 'party' ? 'party' : 'prep'); // 당일에는 카드 위 제목 없이
-    const isAdmin = session && session.role === 'admin';
-    document.getElementById('adminBox').hidden = !isAdmin || daysLeft() <= 0; // 당일에는 보여줄 도구가 없음
-    document.getElementById('previewToggle').textContent = preview ? '준비 화면으로 돌아가기' : '당일 화면 미리보기';
-    document.getElementById('previewToggle').hidden = daysLeft() <= 0;
   };
 
   const panel = document.getElementById('panel');
@@ -825,55 +766,6 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
 
   // 예전 선물 뽑기 결과가 이 기기에 남아 있으면 지운다
   try { localStorage.removeItem('snp2026-draw'); localStorage.removeItem('snp2026-quiz'); } catch (x) {}
-  document.getElementById('previewToggle').addEventListener('click', () => {
-    preview = preview ? null : 'party';
-    renderProgram();
-  });
-
-
-  // 운영자 명단: 이름과 코드는 원문 대신 해시로만 보관. 명단에 없는 이름은 누구든 일반 참여자로 공통 코드 입장
-  const SALT = 'snp2026-yearend:';
-  const ROSTER = {
-    "25e94298b76ce60dcda33bac8598d720b4d175c4aebb634ffa0008a828f55f0c": "admin",
-    "1c51d59d076ab28e1dcc59cffcd7b2765d0603dbc2467df0d35f3f512f2b11ea": "admin",
-    "951135e4032a3ca41dd79238a6e0b37eede8aa4dbe5a6c239c0729e9cec0a05c": "admin",
-    "babf81cf977bd6494eef76f6ca0dc717cd37ab77d405528fc6804e2c4fae6bae": "admin"
-  };
-  const CODES = {"participant": "adee29370cdee3b13407a886c670017b358bc38ca6dabdcd427df192cccf49d4", "admin": "858450230bc3b1ec4d23142de29134606d4f9e2f32acbed7f5c544350dfebd6a"}; // participant = 일반 참여자 공통 코드, admin = 운영자 코드
-  const sha = async v => {
-    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(SALT + v));
-    return Array.from(new Uint8Array(buf), x => x.toString(16).padStart(2, '0')).join('');
-  };
-  const btn = form.querySelector('button');
-  const fail = (input, msg) => {
-    err.textContent = msg;
-    input.setAttribute('aria-invalid', 'true');
-    input.focus();
-  };
-
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    const name = nameIn.value.replace(/\s+/g, '');
-    const code = codeIn.value.trim();
-    nameIn.removeAttribute('aria-invalid');
-    codeIn.removeAttribute('aria-invalid');
-    if (!name) return fail(nameIn, '이름을 입력해 주세요.');
-    if (!code) return fail(codeIn, '입장 코드를 입력해 주세요.');
-    btn.disabled = true;
-    try {
-      const role = ROSTER[await sha(name.toLowerCase())] || 'member';
-      const expected = role === 'admin' ? CODES.admin : CODES.participant;
-      if (await sha('code:' + code) !== expected) return fail(codeIn, '입장 코드가 맞지 않아요.');
-      err.textContent = '';
-      saveSession({ name, role });
-      codeIn.value = '';
-      location.hash = '#program';
-    } catch (x) {
-      err.textContent = '이 브라우저에서는 입장 확인을 할 수 없어요. 다른 브라우저로 열어 주세요.';
-    } finally {
-      btn.disabled = false;
-    }
-  });
 
 
   route();
