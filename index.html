@@ -763,8 +763,9 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
     // 당일: 1페이지는 프로그램만, '다음 페이지로'를 누르면 2페이지에 세 가지 카드
     const party = m === 'party';
     document.getElementById('progTimeline').hidden = party && cardsPage;
-    // 2페이지: 제목은 '오늘의 순서'
-    document.getElementById('progTitle').textContent = party && cardsPage ? '오늘의 순서' : '파티 프로그램';
+    // 당일 프로그램 페이지 제목은 '오늘의 순서', 카드 페이지는 예전처럼 '파티 프로그램'에 D-DAY 문구 없이
+    document.getElementById('progTitle').textContent = party && !cardsPage ? '오늘의 순서' : '파티 프로그램';
+    document.getElementById('phase').hidden = party && cardsPage;
     document.getElementById('groups').hidden = party && !cardsPage;
     document.getElementById('toCards').hidden = !(party && !cardsPage);
     document.getElementById('backProgram').hidden = !(party && cardsPage);
