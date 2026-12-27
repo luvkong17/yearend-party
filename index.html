@@ -131,6 +131,30 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
 .tlSub.tlSubDesc li::before{grid-row:1}
 .tlSubName{grid-column:2}
 .tlSubText{grid-column:2;text-wrap:pretty;font-size:12.5px;font-weight:400;color:var(--soft);opacity:.85;line-height:1.45}
+.siteMode .hero{overflow:clip}
+.siteNav{position:sticky;top:10px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 clamp(28px,5vw,48px);padding:8px 8px 8px 18px;
+  border:1px solid rgba(232,192,122,.45);border-radius:999px;background:rgba(30,6,13,.92);-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);
+  box-shadow:0 14px 34px -16px rgba(0,0,0,.8)}
+.siteNav[hidden]{display:none}
+.siteBrand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;min-width:0}
+.siteBrand svg{flex:none;width:22px;height:22px;fill:var(--gold)}
+.siteBrand span{display:grid;line-height:1.2}
+.siteBrand b{font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--gold)}
+.siteBrand small{font-size:11.5px;color:var(--soft);white-space:nowrap}
+.siteMenu{display:flex;gap:4px}
+.siteMenu a{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 16px;border-radius:999px;color:var(--soft);font-size:14.5px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+.siteMenu a svg{width:17px;height:17px;flex:none}
+.siteMenu a:hover{color:var(--ink);background:rgba(232,192,122,.12)}
+.siteMenu a[aria-current="page"]{background:var(--gold);color:var(--btnInk)}
+.siteMenu a:focus-visible,.siteBrand:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:860px){
+  .siteNav{flex-direction:column;align-items:stretch;gap:6px;padding:10px;border-radius:20px}
+  .siteBrand{justify-content:center}
+  .siteMenu{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+  .siteMenu a{flex-direction:column;justify-content:center;gap:3px;min-height:54px;padding:6px 2px;border-radius:14px;font-size:12px}
+  .siteMenu a svg{width:19px;height:19px}
+}
+@media(max-width:360px){.siteMenu a{font-size:11px}.siteBrand small{display:none}}
 .pageNext{text-align:center;margin-top:clamp(4px,1vw,8px)}
 .pageNext .entry{margin-top:0}
 #backProgram{justify-self:start}
@@ -423,6 +447,15 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
   </section>
 
   <section class="program" id="viewProgram" aria-labelledby="progTitle" hidden>
+    <header class="siteNav" id="siteNav" hidden>
+      <a class="siteBrand" href="#invitation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span><b lang="en">YEAR-END PARTY</b><small>2026 글앤그림 송년의밤</small></span></a>
+      <nav class="siteMenu" aria-label="당일 메뉴">
+        <a href="#invitation" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span lang="en">HOME</span></a>
+        <a href="#program" data-nav="program"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg><span>오늘의 순서</span></a>
+        <a href="#cards" data-nav="cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg><span>프로그램</span></a>
+        <a href="comment-2026.html" data-nav="comment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>한 줄 남기기</span></a>
+      </nav>
+    </header>
     <nav class="partyNav" aria-label="송년회 페이지 이동">
       <a class="partyHome" href="#invitation" aria-label="홈 · 송년회 초대장">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
@@ -618,6 +651,7 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
     program.hidden = view !== 'program';
     notice.hidden = view !== 'notice';
     hero.classList.toggle('wide', view === 'program' || view === 'notice');
+    if (view !== 'program') document.body.classList.remove('siteMode');
     if (view === 'notice') renderNotice();
     if (view === 'program') {
       renderProgram(cardsPage);
@@ -770,6 +804,14 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
     document.getElementById('groups').hidden = party && !cardsPage;
     document.getElementById('toCards').hidden = !(party && !cardsPage);
     document.getElementById('backProgram').hidden = !(party && cardsPage);
+    // 당일: 홈페이지처럼 위쪽 메뉴 막대 (기존 홈 버튼 줄은 숨김)
+    document.getElementById('siteNav').hidden = !party;
+    program.querySelector('.partyNav').hidden = party;
+    document.body.classList.toggle('siteMode', party);
+    program.querySelectorAll('.siteMenu a').forEach(a => {
+      const on = a.dataset.nav === (cardsPage ? 'cards' : 'program');
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
     document.getElementById('dday').textContent = left > 0 ? 'D-' + left : 'D-DAY';
     document.getElementById('phaseText').innerHTML = m === 'prep'
       ? '<span class="pText"><span class="l1">송년회, 이렇게 함께해요!</span><span class="l2">사전 준비사항과 당일 프로그램을 아래 카드에서 확인해 주세요.</span></span>'
