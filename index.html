@@ -131,6 +131,10 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
 .tlSub.tlSubDesc li::before{grid-row:1}
 .tlSubName{grid-column:2}
 .tlSubText{grid-column:2;text-wrap:pretty;font-size:12.5px;font-weight:400;color:var(--soft);opacity:.85;line-height:1.45}
+.pageNext{text-align:center;margin-top:clamp(4px,1vw,8px)}
+.pageNext .entry{margin-top:0}
+#backProgram{justify-self:start}
+#backProgram svg{width:16px;height:16px}
 .tlAddr{display:block;margin-top:2px;font-size:12.5px;color:var(--soft);opacity:.8}
 .eventFacts{margin:34px auto 0;padding:22px 0;max-width:360px;display:grid;gap:12px;
   border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -424,6 +428,7 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
         홈
       </a>
+      <a class="partyHome" id="backProgram" href="#program" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>프로그램</a>
     </nav>
     <header class="progHead">
       <div class="overline"><span></span>2026 YEAR-END PARTY<span></span></div>
@@ -432,6 +437,7 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
     </header>
     <div class="phase" id="phase"><span class="dday" id="dday"></span><span id="phaseText"></span></div>
     <div class="groups" id="groups"></div>
+    <div class="pageNext" id="toCards" hidden><a class="entry" href="#cards">다음 페이지로<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
   </section>
   <svg class="scene front" id="front" aria-hidden="true"></svg>
 </main>
@@ -604,6 +610,9 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
 
   const route = () => {
     let view = location.hash.slice(1);
+    // 당일 화면의 두 번째 페이지(세 가지 카드). 당일 전에는 프로그램 화면으로 보낸다
+    const cardsPage = view === 'cards' && mode() === 'party';
+    if (view === 'cards') view = 'program';
     if (!['program', 'notice'].includes(view)) view = 'invitation';
     invite.hidden = view !== 'invitation';
     program.hidden = view !== 'program';
@@ -611,7 +620,7 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
     hero.classList.toggle('wide', view === 'program' || view === 'notice');
     if (view === 'notice') renderNotice();
     if (view === 'program') {
-      renderProgram();
+      renderProgram(cardsPage);
     }
     if (view === 'invitation') {
       const left = daysLeft();
@@ -716,6 +725,7 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
     const tl = document.querySelector('#viewNotice .timeline').cloneNode(true);
     tl.setAttribute('aria-labelledby', 'tlTitle2');
     tl.querySelector('h2').id = 'tlTitle2';
+    tl.id = 'progTimeline';
     // 당일 화면에만: 저녁 식사 아래 순서를 설명과 함께 보여준다
     const DINNER = [
       ['대표님 인사·건배', '한 해 감사 인사'],
@@ -746,8 +756,17 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
     drawGroups(document.getElementById('noticeGroups'), 'prep');
   };
 
-  const renderProgram = () => {
+  let onCardsPage = false;
+  const renderProgram = (cardsPage = onCardsPage) => {
+    onCardsPage = cardsPage;
     const m = mode(), left = daysLeft();
+    // 당일: 1페이지는 프로그램만, '다음 페이지로'를 누르면 2페이지에 세 가지 카드
+    const party = m === 'party';
+    document.getElementById('progTimeline').hidden = party && cardsPage;
+    document.getElementById('phase').hidden = party && cardsPage;
+    document.getElementById('groups').hidden = party && !cardsPage;
+    document.getElementById('toCards').hidden = !(party && !cardsPage);
+    document.getElementById('backProgram').hidden = !(party && cardsPage);
     document.getElementById('dday').textContent = left > 0 ? 'D-' + left : 'D-DAY';
     document.getElementById('phaseText').innerHTML = m === 'prep'
       ? '<span class="pText"><span class="l1">송년회, 이렇게 함께해요!</span><span class="l2">사전 준비사항과 당일 프로그램을 아래 카드에서 확인해 주세요.</span></span>'
@@ -761,7 +780,7 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
   const pPairs = document.getElementById('panelPairs');
   let openKey = null;
   const closePanel = () => panel.close();
-  panel.addEventListener('close', () => { if (openKey) { if (!program.hidden) renderProgram(); if (!notice.hidden) renderNotice(); } openKey = null; });
+  panel.addEventListener('close', () => { if (openKey) { if (!program.hidden) renderProgram(onCardsPage); if (!notice.hidden) renderNotice(); } openKey = null; });
 
   const pairsHtml = list => list.map(([a, b]) => `<li><span>${esc(a)}</span><span>→</span><span>${esc(b)}</span></li>`).join('');
 
