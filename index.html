@@ -132,30 +132,25 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
 .tlSubName{grid-column:2}
 .tlSubText{grid-column:2;text-wrap:pretty;font-size:12.5px;font-weight:400;color:var(--soft);opacity:.85;line-height:1.45}
 .siteMode .hero{overflow:clip}
-.siteNav{position:sticky;top:10px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 clamp(28px,5vw,48px);padding:8px 8px 8px 18px;
-  border:1px solid rgba(232,192,122,.45);border-radius:999px;background:rgba(30,6,13,.92);-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);
-  box-shadow:0 14px 34px -16px rgba(0,0,0,.8)}
+body.siteMode .hero.wide{padding-top:calc(56px + clamp(22px,5vw,48px))}
+/* 당일 화면 상단 바: 얇은 가로 막대, 왼쪽 영문 이름, 오른쪽 영문 메뉴(점 구분, 마지막은 테두리 상자) */
+.siteNav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px;margin:0;padding:0 clamp(16px,3vw,34px);
+  border-bottom:1px solid rgba(224,185,104,.45);background:rgba(10,9,12,.84);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .siteNav[hidden]{display:none}
-.siteBrand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;min-width:0}
-.siteBrand svg{flex:none;width:22px;height:22px;fill:var(--gold)}
-.siteBrand span{display:grid;line-height:1.2}
-.siteBrand b{font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--gold)}
-.siteBrand small{font-size:11.5px;color:var(--soft);white-space:nowrap}
-.siteMenu{display:flex;gap:4px}
-.siteMenu a{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 16px;border-radius:999px;color:var(--soft);font-size:14.5px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
-.siteMenu a svg{width:17px;height:17px;flex:none}
-.siteMenu a:hover{color:var(--ink);background:rgba(232,192,122,.12)}
-.siteMenu a[aria-current="page"]{background:var(--gold);color:var(--btnInk)}
+.siteBrand{color:var(--ink);text-decoration:none;font-size:16px;font-weight:300;letter-spacing:.18em;white-space:nowrap}
+.siteMenu{display:flex;align-items:center}
+.siteMenu a{position:relative;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;color:var(--gold);font-size:12.5px;font-weight:500;letter-spacing:.12em;text-decoration:none;white-space:nowrap;opacity:.82;transition:opacity .2s,background .2s}
+.siteMenu a+a::before{content:"";position:absolute;left:-1.5px;top:50%;width:3px;height:3px;margin-top:-1.5px;border-radius:50%;background:var(--gold);opacity:.7}
+.siteMenu a:hover{opacity:1}
+.siteMenu a[aria-current="page"]{opacity:1;color:var(--ink)}
+.siteMenu a[aria-current="page"]::after{content:"";position:absolute;left:14px;right:14px;bottom:7px;height:1px;background:currentColor}
+.siteMenu a.cta{margin-left:12px;min-height:32px;padding:0 14px;border:1px solid rgba(224,185,104,.8);border-radius:2px;opacity:1}
+.siteMenu a.cta::before{left:-8px}
+.siteMenu a.cta[aria-current="page"]{background:var(--gold);color:var(--btnInk)}
+.siteMenu a.cta[aria-current="page"]::after{display:none}
 .siteMenu a:focus-visible,.siteBrand:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-@media(max-width:860px){
-  .siteNav{gap:6px;padding:5px 5px 5px 12px}
-  .siteBrand span{display:none}
-  .siteBrand svg{width:20px;height:20px}
-  .siteMenu{flex:1;justify-content:flex-end;gap:2px}
-  .siteMenu a{min-height:38px;padding:0 11px;font-size:13px}
-  .siteMenu a svg{display:none}
-}
-@media(max-width:360px){.siteNav{padding-left:6px}.siteBrand{display:none}.siteMenu{justify-content:space-between}.siteMenu a{padding:0 8px;font-size:12px}}
+@media(max-width:640px){.siteNav{justify-content:center;padding:0 8px}.siteBrand{display:none}.siteMenu a{padding:0 9px;font-size:11.5px;letter-spacing:.08em}.siteMenu a[aria-current="page"]::after{left:9px;right:9px}.siteMenu a.cta{margin-left:8px;padding:0 9px}.siteMenu a.cta::before{left:-6px}}
+@media(max-width:360px){.siteMenu a{padding:0 6px;font-size:10.5px;letter-spacing:.05em}.siteMenu a[aria-current="page"]::after{left:6px;right:6px}.siteMenu a.cta{margin-left:6px;padding:0 6px}}
 .timeline.tlRail{max-width:560px;text-align:left;padding:clamp(22px,4vw,32px) clamp(18px,4vw,30px);border:1px solid var(--line);border-radius:16px;background:rgba(30,6,13,.84);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 18px 40px -20px rgba(0,0,0,.8)}
 .timeline.tlRail h2{margin:0 0 22px;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-indent:0;text-transform:none;color:var(--gold);opacity:.9;text-shadow:none}
 .timeline.tlRail ol{gap:34px}
@@ -177,11 +172,10 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
 @media(max-width:600px){.timeline.tlRail ol>li{grid-template-columns:10px 54px minmax(0,1fr);column-gap:10px}.timeline.tlRail .tlDot{width:10px;height:10px;margin-top:9px}.timeline.tlRail ol>li:not(:last-child)::after{left:4.5px}
   .timeline.tlRail ol>li>time,.timeline.tlRail .tlTitle{font-size:17px}.timeline.tlRail ol>li.hasMascot{padding-right:40px}.timeline.tlRail .mascot{width:44px;top:-2px;right:-4px}.timeline.tlRail .tlDesc{font-size:14px}}
 @media(max-width:360px){.timeline.tlRail ol>li{grid-template-columns:8px 48px minmax(0,1fr);column-gap:8px}.timeline.tlRail ol>li>time,.timeline.tlRail .tlTitle{font-size:15.5px}.timeline.tlRail ol>li.hasMascot{padding-right:44px}.timeline.tlRail .mascot{width:42px}}
-.inviteArch,.pageFrame,#siteNavInvite{display:none}
-body.ddayInvite .hero{padding-top:clamp(100px,13vw,112px);padding-bottom:28px}
-body.ddayInvite .photoBg::after{opacity:1;background:radial-gradient(80% 60% at 50% 45%,rgba(10,13,15,.7),rgba(8,10,12,.9))}
-body.ddayInvite #siteNavInvite{display:flex;position:absolute;top:clamp(26px,4vw,40px);left:50%;transform:translateX(-50%);width:min(1080px,calc(100% - 56px));margin:0;z-index:5}
-body.ddayInvite .pageFrame{display:block;position:fixed;inset:12px;z-index:0;pointer-events:none;border:1px solid rgba(224,185,104,.4)}
+.pageFrame,#siteNavInvite{display:none}
+body.ddayInvite .hero{padding-top:clamp(96px,12vw,120px);padding-bottom:40px}
+body.ddayInvite #siteNavInvite{display:flex}
+body.ddayInvite .pageFrame{display:block;position:fixed;inset:68px 12px 12px;z-index:0;pointer-events:none;border:1px solid rgba(224,185,104,.4)}
 body.ddayInvite .pageFrame i{position:absolute;width:64px;height:64px;border:1px solid rgba(224,185,104,.75)}
 body.ddayInvite .pageFrame i:nth-child(1){top:6px;left:6px;border-right:0;border-bottom:0;border-top-left-radius:14px}
 body.ddayInvite .pageFrame i:nth-child(2){top:6px;right:6px;border-left:0;border-bottom:0;border-top-right-radius:14px}
@@ -191,12 +185,8 @@ body.ddayInvite #viewInvite{width:min(620px,100%);padding:0 8px;background:none;
 body.ddayInvite #viewInvite .heroFrame{display:none}
 body.ddayInvite #viewInvite .overline{font-weight:500;letter-spacing:.2em;font-size:12.5px}
 body.ddayInvite #viewInvite .overline span{flex-basis:34px}
-body.ddayInvite .inviteArch{display:block;position:relative;width:min(clamp(150px,30vw,200px),21svh);aspect-ratio:212/270;margin:18px auto 12px;padding:7px;border:1px solid rgba(224,185,104,.8);border-radius:999px 999px 4px 4px}
-body.ddayInvite .inviteArch i{display:block;width:100%;height:100%;border-radius:999px 999px 2px 2px;background:#0d1f18 url(bg-wide.webp) 100% 0/auto 100% no-repeat;box-shadow:inset 0 -40px 50px -20px rgba(0,0,0,.55)}
-body.ddayInvite .inviteArch>i{position:relative}
-body.ddayInvite .inviteArch .mascot{left:50%;right:auto;bottom:14px;width:48%;margin-left:-24%}
-body.ddayInvite #viewInvite .script{margin-top:0;font-size:clamp(50px,12vw,66px)}
-body.ddayInvite #viewInvite .sub{margin-top:10px}
+body.ddayInvite #viewInvite .script{margin-top:10px}
+body.ddayInvite #viewInvite .sub{display:none}
 body.ddayInvite #viewInvite .inviteDday{margin-top:16px}
 body.ddayInvite #entryBtn{margin-top:18px}
 body.ddayInvite #viewInvite .eventDate{position:relative;margin-top:20px;padding-top:16px}
@@ -206,7 +196,7 @@ body.ddayInvite #viewInvite .eventDate .when{border:0;padding:8px 0;font-weight:
 body.ddayInvite #viewInvite .eventDate .when svg{display:none}
 body.ddayInvite #entryBtn{background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:3px;box-shadow:none;min-height:48px;padding:0 28px;font-size:15.5px;font-weight:600;letter-spacing:.14em}
 body.ddayInvite #entryBtn:hover{background:rgba(224,185,104,.12);transform:none}
-@media(max-width:600px){body.ddayInvite #siteNavInvite{width:calc(100% - 40px);top:24px}body.ddayInvite .pageFrame{inset:8px}body.ddayInvite .pageFrame i{width:22px;height:22px}}
+@media(max-width:600px){body.ddayInvite .pageFrame{inset:64px 8px 8px}body.ddayInvite .pageFrame i{width:22px;height:22px}}
 .pageNext{text-align:center;margin-top:clamp(4px,1vw,8px)}
 .pageNext .entry{margin-top:0}
 #backProgram{justify-self:start}
@@ -460,7 +450,6 @@ body.ddayInvite #entryBtn:hover{background:rgba(224,185,104,.12);transform:none}
     <div class="heroFrame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="heroInner">
       <div class="overline"><span></span>2026 YEAR-END INVITATION<span></span></div>
-      <div class="inviteArch" aria-hidden="true"><i></i><span class="mascot"><span class="sheep"><img src="mascot-sheep-open.webp" alt="" width="307" height="320" loading="lazy" decoding="async"><img class="wink" src="mascot-sheep.webp" alt="" width="307" height="320" loading="lazy" decoding="async"></span><i></i><i></i><i></i></span></div>
       <div class="script" lang="en" aria-hidden="true">Year-end Party</div>
       <h1>2026 글앤그림 송년의밤 연말파티</h1>
       <p class="sub">우리의 한 페이지</p>
@@ -502,12 +491,12 @@ body.ddayInvite #entryBtn:hover{background:rgba(224,185,104,.12);transform:none}
 
   <section class="program" id="viewProgram" aria-labelledby="progTitle" hidden>
     <header class="siteNav" id="siteNav" hidden>
-      <a class="siteBrand" href="#invitation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span><b lang="en">YEAR-END PARTY</b><small>2026 글앤그림 송년의밤</small></span></a>
-      <nav class="siteMenu" aria-label="당일 메뉴">
-        <a href="#invitation" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span lang="en">HOME</span></a>
-        <a href="#program" data-nav="program"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg><span>오늘의 순서</span></a>
-        <a href="#cards" data-nav="cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg><span>프로그램</span></a>
-        <a href="comment-2026.html" data-nav="comment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>한 줄 남기기</span></a>
+      <a class="siteBrand" href="#invitation" lang="en">2026 YEAR-END PARTY</a>
+      <nav class="siteMenu" aria-label="당일 메뉴" lang="en">
+        <a href="#invitation" data-nav="home">HOME</a>
+        <a href="#program" data-nav="program">SCHEDULE</a>
+        <a href="#cards" data-nav="cards">PROGRAM</a>
+        <a class="cta" href="comment-2026.html" data-nav="comment">DEAR 2026</a>
       </nav>
     </header>
     <nav class="partyNav" aria-label="송년회 페이지 이동">
