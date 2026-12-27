@@ -156,6 +156,27 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
   .siteMenu a svg{display:none}
 }
 @media(max-width:360px){.siteNav{padding-left:6px}.siteBrand{display:none}.siteMenu{justify-content:space-between}.siteMenu a{padding:0 8px;font-size:12px}}
+.timeline.tlRail{max-width:560px;text-align:left;padding:clamp(22px,4vw,32px) clamp(18px,4vw,30px);border:1px solid var(--line);border-radius:16px;background:rgba(30,6,13,.84);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 18px 40px -20px rgba(0,0,0,.8)}
+.timeline.tlRail h2{margin:0 0 22px;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-indent:0;text-transform:none;color:var(--gold);opacity:.9;text-shadow:none}
+.timeline.tlRail ol{gap:34px}
+.timeline.tlRail ol>li{position:relative;display:grid;grid-template-columns:12px 64px minmax(0,1fr);column-gap:14px;align-items:start;padding:0;border:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.timeline.tlRail .tlDot{width:12px;height:12px;margin-top:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(224,185,104,.15)}
+.timeline.tlRail ol>li:not(:last-child)::after{content:"";position:absolute;left:5.5px;top:24px;bottom:-30px;width:1px;background:var(--gold);opacity:.75}
+.timeline.tlRail ol>li>time{font-size:19px;font-weight:600;line-height:28px;color:var(--gold);letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.timeline.tlRail .tlTitle{font-size:19px;line-height:28px}
+.timeline.tlRail .tlDesc{margin-top:6px}
+.timeline.tlRail .tlVenue{margin:14px 0 0 -6px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(232,192,122,.06)}
+.timeline.tlRail .tlVenue .tlDesc{margin:0;font-weight:700;color:var(--ink)}
+.timeline.tlRail .tlVenue .tlAddr{margin-top:3px}
+.timeline.tlRail .tlSub{position:relative;margin:20px 0 0;padding:0;border-top:0;gap:16px}
+.timeline.tlRail .tlSub::before{content:"";position:absolute;left:2.5px;top:10px;bottom:30px;width:1px;background:var(--gold);opacity:.4}
+.timeline.tlRail .tlSub li::before{position:relative;z-index:1;align-self:start;margin-top:9px}
+.timeline.tlRail .tlSub li{align-items:start}
+.timeline.tlRail ol>li.hasMascot{padding-right:88px}
+.timeline.tlRail .mascot{top:-8px;bottom:auto;right:0}
+@media(max-width:600px){.timeline.tlRail ol>li{grid-template-columns:10px 54px minmax(0,1fr);column-gap:10px}.timeline.tlRail .tlDot{width:10px;height:10px;margin-top:9px}.timeline.tlRail ol>li:not(:last-child)::after{left:4.5px}
+  .timeline.tlRail ol>li>time,.timeline.tlRail .tlTitle{font-size:17px}.timeline.tlRail ol>li.hasMascot{padding-right:40px}.timeline.tlRail .mascot{width:44px;top:-2px;right:-4px}.timeline.tlRail .tlDesc{font-size:14px}}
+@media(max-width:360px){.timeline.tlRail ol>li{grid-template-columns:8px 48px minmax(0,1fr);column-gap:8px}.timeline.tlRail ol>li>time,.timeline.tlRail .tlTitle{font-size:15.5px}.timeline.tlRail ol>li.hasMascot{padding-right:44px}.timeline.tlRail .mascot{width:42px}}
 .pageNext{text-align:center;margin-top:clamp(4px,1vw,8px)}
 .pageNext .entry{margin-top:0}
 #backProgram{justify-self:start}
@@ -784,6 +805,22 @@ body:has(.previewBadge) .hero{padding-bottom:84px}
     const first = tl.querySelector('ol > li');
     first.classList.add('hasMascot');
     first.insertAdjacentHTML('beforeend', '<span class="mascot" aria-hidden="true"><span class="sheep"><img src="mascot-sheep-open.webp" alt="" width="307" height="320" decoding="async"><img class="wink" src="mascot-sheep.webp" alt="" width="307" height="320" decoding="async"></span><i></i><i></i><i></i></span>');
+    // 당일 화면에만: 참고 이미지처럼 세로선 타임라인 (시간 열 · 장소 상자 · 마름모 목록)
+    tl.classList.add('tlRail');
+    tl.querySelector('.tlHead').remove();
+    const h2 = tl.querySelector('h2');
+    h2.removeAttribute('lang');
+    h2.innerHTML = '<span lang="en">SECTION II — SCHEDULE</span>';
+    tl.querySelectorAll('ol > li').forEach(li => {
+      const no = li.querySelector('.tlNo'); no.textContent = ''; no.className = 'tlDot';
+      const t = li.querySelector('.tlTitle time'); li.insertBefore(t, no.nextSibling);
+      const addr = li.querySelector('.tlAddr');
+      if (addr) {
+        const box = document.createElement('div'); box.className = 'tlVenue';
+        const place = addr.previousElementSibling; // '장소: 한남 북엇국 별관'
+        place.before(box); box.append(place, addr);
+      }
+    });
     document.getElementById('groups').before(tl);
   })();
   const renderNotice = () => {
