@@ -425,6 +425,14 @@ body.ddayInvite #entryBtn{margin-top:clamp(26px,3.6vw,34px)}
 @media(max-width:600px){.who{order:3;width:fit-content;margin:4px auto 0}.partyNav{justify-content:space-between}
 }
 @media(prefers-reduced-motion:reduce){.ticket,.ticket .tTitle svg{transition:none}.ticket:hover{transform:none}}
+/* 당일 약관 카드: 페이지에서는 잠금 (QR로만 열람) */
+.ticket.locked{cursor:default}
+body.cardsPage .ticket.locked:hover{transform:none;border-color:rgba(224,185,104,.5);box-shadow:0 20px 50px -26px rgba(0,0,0,.85)}
+.ticket.locked .tTitle svg.lock{width:17px;height:17px;transform:none;color:var(--gold);opacity:.85}
+.ticket.locked.nudge{animation:nudge .4s ease}
+@keyframes nudge{20%{transform:translateX(-5px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}100%{transform:none}}
+#lockToast{position:fixed;left:50%;bottom:28px;z-index:60;max-width:calc(100vw - 32px);padding:12px 18px;border:1px solid rgba(224,185,104,.6);border-radius:999px;background:rgba(20,6,10,.94);color:var(--ink);font-size:13.5px;font-weight:600;text-align:center;white-space:nowrap;box-shadow:0 14px 40px -12px rgba(0,0,0,.8);transform:translate(-50%,16px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+#lockToast.show{opacity:1;transform:translate(-50%,0)}
 /* 패널: 이동 버튼이 있을 때 확인 버튼은 보조 버튼으로 */
 .panel #panelGo:not([hidden])+#panelOk{margin-top:10px;background:transparent;color:var(--soft);border:1px solid var(--line);box-shadow:none}
 
@@ -935,6 +943,7 @@ body.ddayInvite #entryBtn{margin-top:clamp(26px,3.6vw,34px)}
   const mode = () => preview || (daysLeft() <= 0 ? 'party' : 'prep');
 
 
+  const LOCK = '<svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
   const CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
   const T = {
     dress: { en: 'Dress Code', ko: '드레스 코드', tone: '#5a1426',
@@ -968,7 +977,7 @@ body.ddayInvite #entryBtn{margin-top:clamp(26px,3.6vw,34px)}
   // 당일 세 번째 화면 마지막 카드: 복권 경품 약관 (당일에만 보임)
   T.rules = { en: 'Lottery Terms', ko: '글앤그림 경품 약관', tone: '#5a1426',
     art: '<path d="M10 20h44v8a4 4 0 0 0 0 8v8H10v-8a4 4 0 0 0 0-8z"/><path d="M40 20v24" stroke-dasharray="3 3"/><path d="M18 28h14M18 34h10"/><path d="M47 28.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.2-2.4 1.2.5-2.6-1.9-1.8 2.6-.4z"/>',
-    party: { card: '복권 경품 라인업과 약관을 꼭 확인해 주세요.', desc: '', note: '', terms: true } };
+    party: { card: '현장에 있는 QR 코드로만 확인할 수 있어요.', desc: '', note: '', terms: true, locked: true } };
   T.comment.prep = T.comment.party;
   const LAYOUT = {
     prep: [{ title: '미리 준비해 주세요', sub: '12.29(화)까지', keys: ['dress'] },
@@ -989,11 +998,12 @@ body.ddayInvite #entryBtn{margin-top:clamp(26px,3.6vw,34px)}
       const n = myChecks(k).filter(Boolean).length, all = d.checks.length;
       chip = `<span class="chip${n === all ? ' done' : ''}">준비 ${n}/${all}</span>`;
     } else if (d.chip) chip = `<span class="chip">${d.chip}</span>`;
-    return `<button class="ticket" type="button" data-panel="${k}" style="--tone:${t.tone}" aria-label="${t.ko} 안내 열기">
+    const lk = m === 'party' && d.locked;
+    return `<button class="ticket${lk ? ' locked' : ''}" type="button" data-panel="${k}" style="--tone:${t.tone}" aria-label="${t.ko} ${lk ? '(현장 QR 코드로만 확인 가능)' : '안내 열기'}">
       <span class="stub"><span class="stubTxt"><span class="spark" aria-hidden="true">✧</span><span class="en" lang="en">${t.en}</span></span>
         <svg class="art" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${t.art}</svg>
         <span class="no" aria-hidden="true">No.0${no}</span>${m === 'party' ? `<span class="num" aria-hidden="true">0${no}</span>` : ''}</span>
-      <span class="tBody"><span class="tTitle"><h3>${t.ko}</h3>${CHEV}</span><p>${d.card}</p>${chip}</span>
+      <span class="tBody"><span class="tTitle"><h3>${t.ko}</h3>${lk ? LOCK : CHEV}</span><p>${d.card}</p>${chip}</span>
     </button>`;
   };
 
@@ -1174,9 +1184,21 @@ body.ddayInvite #entryBtn{margin-top:clamp(26px,3.6vw,34px)}
     <ol class="prizes">${PRIZES.map(([a, c], i) => `<li><span class="pNo" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><div><b>${esc(a)}</b><p class="pNote">* ${esc(c)}</p></div></li>`).join('')}</ol>`;
   const pairsHtml = list => list.map(([a, b]) => `<li><span>${esc(a)}</span><span>→</span><span>${esc(b)}</span></li>`).join('');
 
+  const lockToast = () => {
+    let t = document.getElementById('lockToast');
+    if (!t) { t = document.createElement('div'); t.id = 'lockToast'; t.setAttribute('role', 'status'); document.body.append(t); }
+    t.textContent = '🔒 경품 약관은 현장 QR 코드로만 볼 수 있어요';
+    t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600);
+  };
   const onTicket = e => {
     const btn = e.target.closest('.ticket');
     if (!btn) return;
+    // 약관 카드는 페이지에서 열리지 않는다: 현장 QR(#terms)로만 확인
+    if (btn.classList.contains('locked')) {
+      btn.classList.remove('nudge'); void btn.offsetWidth; btn.classList.add('nudge');
+      lockToast();
+      return;
+    }
     openPanel(btn.dataset.panel, e.currentTarget.dataset.mode || mode());
   };
   function openPanel(k, m) {
