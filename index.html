@@ -281,7 +281,8 @@ body.cardsPage .ticket[data-panel="rules"]{--cardRGB:42,9,18}
 .crewTag{margin-top:0}
 .creditsPage h1{display:flex;align-items:center;justify-content:center;gap:10px}
 .creditsPage h1 .clap{width:.95em;height:.95em;flex:none;color:var(--gold)}
-.crewIntro span{max-width:560px;line-height:1.7;word-break:keep-all;text-align:center}
+.crewIntro .nw{white-space:nowrap}
+.crewIntro>span{max-width:560px;line-height:1.7;word-break:keep-all;text-align:center}
 @media(max-width:600px){.crewIntro .brD{display:none}}
 /* 휴대폰: 한 화면에 카드 2장씩 보이도록 카드를 촘촘하게 */
 @media(max-width:560px){
@@ -722,7 +723,7 @@ body.cardsPage .ticket.locked:hover{transform:none;border-color:rgba(224,185,104
       <h1 id="creditsTitle"><svg class="clap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m3.2 9.6-.5-2.4a1.5 1.5 0 0 1 1.2-1.8l13.4-2.8a1.5 1.5 0 0 1 1.8 1.2l.5 2.4z"/><path d="m7.5 4.6 2.6 3.2M12.4 3.6 15 6.8"/></svg>송년회 제작진</h1>
       <p class="progSub" lang="en">BEHIND THE SCENE · 2026</p>
     </header>
-    <div class="phase crewIntro"><span>분명 조용히 밥만 먹으려 했는데 어쩌다 이렇게 됐어요.<br class="brD"> 판을 키운 네 사람을 소개해요!</span></div>
+    <div class="phase crewIntro"><span>분명 처음엔 가볍게 시작했어요. <span class="nw">(결과는 직접 확인해 주세요!)</span></span></div>
     <h2 class="railTag creditsTag crewTag" lang="en">SECTION IV — SYNOPSIS</h2>
     <article class="synCard">
       <span class="synEn" lang="en">SPECIAL DRAMA</span>
