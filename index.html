@@ -206,7 +206,9 @@ body.ddayInvite #entryBtn:hover{background:rgba(224,185,104,.12);transform:none}
 @media(max-width:350px){body.ddayInvite #viewInvite .overline{letter-spacing:.03em!important;font-size:11px!important;gap:6px!important}body.ddayInvite #viewInvite .overline span{flex-basis:14px!important}}
 @media(max-width:600px){body.ddayInvite #viewInvite .overline{letter-spacing:.06em;font-size:12px;gap:10px}body.ddayInvite #viewInvite .overline span{flex-basis:26px}body.ddayInvite .pageFrame{inset:64px 8px 8px}body.ddayInvite .pageFrame i{width:22px;height:22px}}
 /* 당일 세 번째 화면(프로그램 카드): 가로형 반투명 카드 */
-.progSub,.num{display:none}
+.progSub,.num,.sectionTag{display:none}
+/* 당일 세 번째 화면 소제목: 두 번째 화면의 SECTION II — SCHEDULE과 같은 모양 */
+body.cardsPage .sectionTag{display:block;max-width:640px;margin:0 auto 16px;padding-left:4px;text-align:left;font-size:12.5px;font-weight:600;letter-spacing:.14em;color:var(--gold);opacity:.9;text-shadow:0 1px 10px rgba(0,0,0,.6)}
 body.siteMode .progHead{margin-bottom:0}
 body.siteMode .progHead h1{font-size:clamp(28px,6vw,36px)}
 body.siteMode .progSub{display:block;margin:10px 0 0;font-size:13px;font-weight:500;letter-spacing:.16em;color:var(--gold);opacity:.9}
@@ -560,6 +562,7 @@ body.ddayInvite #entryBtn{margin-top:clamp(26px,3.6vw,34px)}
       <p class="progSub" lang="en">PARTY PROGRAM · 2026</p>
     </header>
     <div class="phase" id="phase"><span class="dday" id="dday"></span><span id="phaseText"></span></div>
+    <h2 class="sectionTag" lang="en">SECTION III — PROGRAM</h2>
     <div class="groups" id="groups"></div>
     <div class="pageNext" id="toCards" hidden><a class="entry" href="#program">프로그램 시작<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
   </section>
