@@ -245,7 +245,10 @@ body.cardsPage .ticket[data-panel="rules"]{--cardRGB:42,9,18}
 .panel.wide{width:min(860px,calc(100vw - 24px))}
 .panel.wide h2{word-break:keep-all;font-size:clamp(21px,5.6vw,26px)}
 .terms{margin-top:22px;text-align:left}
-.termsNotice{margin:0;padding:16px 20px;list-style:none;display:grid;gap:6px;border:1px solid var(--gold);border-radius:10px;background:rgba(224,185,104,.08)}
+.termsBox{padding:16px 20px;border:1px solid var(--gold);border-radius:10px;background:rgba(224,185,104,.08)}
+.termsNotice{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.termsNotes{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);display:grid;gap:4px}
+.termsNotes p{margin:0;padding-left:1.15em;text-indent:-1.15em;font-size:13px;line-height:1.6;color:var(--soft);word-break:keep-all}
 .termsNotice li{position:relative;padding-left:16px;font-size:14.5px;line-height:1.6;color:var(--soft);word-break:keep-all}
 .termsNotice li::before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;background:var(--gold);transform:rotate(45deg)}
 .termsNotice li b{color:var(--ink);font-weight:700}
@@ -257,7 +260,7 @@ body.cardsPage .ticket[data-panel="rules"]{--cardRGB:42,9,18}
 .pNo{font-size:15px;font-weight:700;line-height:1.5;color:var(--gold);letter-spacing:.02em}
 .prizes b{display:block;font-size:15.5px;font-weight:700;line-height:1.5;color:var(--ink)}
 .pNote{margin:4px 0 0;padding-left:.9em;text-indent:-.9em;font-size:13.5px;line-height:1.6;color:var(--soft)}
-@media(max-width:640px){.termsNotice{padding:14px 16px}.prizes li{grid-template-columns:28px minmax(0,1fr);gap:8px}.termsHead{font-size:18px}}
+@media(max-width:640px){.termsBox{padding:14px 16px}.prizes li{grid-template-columns:28px minmax(0,1fr);gap:8px}.termsHead{font-size:18px}}
 /* 당일 첫 화면 카드 안 문구 간격 */
 body.ddayInvite #viewInvite{width:min(560px,calc(100% - 20px));padding:clamp(52px,7vw,68px) clamp(24px,6vw,56px) clamp(46px,6vw,60px)}
 body.ddayInvite #viewInvite .script{margin:clamp(14px,2vw,20px) 0 0;line-height:1}
@@ -992,7 +995,7 @@ body.ddayInvite #entryBtn{margin-top:clamp(26px,3.6vw,34px)}
 
   const TERMS_RULES = [
     ['유효기간', '2027년 12월 31일 23:59까지'],
-    ['사용 횟수', '모든 경품은 1회만 사용 가능'],
+    ['사용 횟수', '모든 경품은 1회만 사용 가능 (일부 경품 제외)'],
     ['양도 및 거래', '사내 암시장 적발 시 즉시 압수'],
     ['사용 절차', '사용 전 실물 제출 (사진 불인정)'],
   ];
@@ -1003,18 +1006,26 @@ body.ddayInvite #entryBtn{margin-top:clamp(26px,3.6vw,34px)}
     ['복권 한번 더 긁기 권', '연말이니까 따뜻한 재도전 기회. 1장 더 긁고 도파민 충전하세요!'],
     ['내 분량은 여기까지 입니다 (1시간 일찍 퇴근권)', '최소 1일 전 사전 고지 필수. 사용 시 당당하게 인사하고 퇴근할 수 있으며, 눈치 주는 자는 경영팀에 신고 바랍니다.'],
     ['영수증 늦게 제출해도 웃어주기 권', '찢어진 영수증은 웃으며 돌려드립니다.'],
-    ['팀장님이 직접 사다 주는 커피권', '기본 음료 기준이며, 휘핑·샷 추가 등 과도한 커스텀은 팀장님과의 원만한 협의를 권장합니다.'],
     ['편의점 5천 원 내 털기 권', '5천원 초과 금액은 본인 부담.'],
-    ['오늘은 바깥 커피 1회 구입권', '회사 근처 카페 1잔 한정.'],
+    ['회사가 사주는 바깥 커피 1회 구입권', '회사 근처 카페 1잔 한정.'],
     ['점심 메뉴 독재권 (반대 금지)', '거부권·투표권·민주주의 일절 불허.'],
     ['차기 간식 캐스팅권', '1인당 1품목 제안 가능. 예산 초과 시 캐스팅이 보류되거나 유사 간식으로 변경될 수 있습니다.'],
     ['탕비실 신상 간식 속보권', '누구보다 빠르게 최초 시식 기회를 드립니다.'],
     ['하루 동안 원하는 호칭으로 불리기 권', '외부 거래처 미팅 시에는 사용을 자제해 주세요.'],
     ['개인택배 자리까지 배달권', '생수 묶음, 냉동식품 제외. 책상 위까지 친절하게 모셔드립니다.'],
-    ['추운 날 손난로 협찬권', '오늘 좀 춥다 싶은 날, 이 쿠폰을 보여주세요. 핫팩 1개를 드립니다.'],
+    ['오늘은 제가 주연입니다 (칭찬받기 권)', '지정한 동료에게 최소 세 문장 이상의 진정성 있는 칭찬을 받을 수 있습니다. 영혼 없는 칭찬은 재촬영합니다.'],
+    ['경영팀 직통 핫라인 이용권', '업무 관련 문의 1건을 최우선으로 처리해 드립니다. 처리 순서만 보장하며 원하는 결과까지 보장하지는 않습니다.'],
+    ['꽝도 경력입니다 (위로금 지급권)', '당첨되지 못한 아쉬움을 달래기 위해 현금 1,000원을 지급합니다. 세상을 다 가진 표정으로 수령해 주세요.'],
+    ['캐스팅 디렉터 체험권', '심부름(1건)을 해줄 사내 인물 1인을 지정할 수 있습니다. 거절은 거절합니다.'],
   ];
   const TICKET_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5h19v3a1.8 1.8 0 0 0 0 3.6v3h-19v-3a1.8 1.8 0 0 0 0-3.6z"/><path d="M15.5 7.5v9.6" stroke-dasharray="1.6 1.8"/><path d="m8.9 9.9.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L6 12l2-.3z"/></svg>';
-  const TERMS_HTML = `<ul class="termsNotice" aria-label="복권 운영 약관">${TERMS_RULES.map(([k, v]) => `<li><b>${esc(k)}:</b> ${esc(v)}</li>`).join('')}</ul>
+  const TERMS_NOTES = [
+    '본 경품에 명시되지 않은 사항은 경영팀의 자의적이고 주관적인 해석에 따릅니다.',
+    '본 복권은 회사의 취업규칙 및 근로계약서에 우선하지 않습니다.',
+    '경영팀의 체력 및 정신적 여유에 따라 이행 일정이 조정될 수 있습니다.',
+  ];
+  const TERMS_HTML = `<div class="termsBox" aria-label="복권 운영 약관"><ul class="termsNotice">${TERMS_RULES.map(([k, v]) => `<li><b>${esc(k)}:</b> ${esc(v)}</li>`).join('')}</ul>
+    <div class="termsNotes">${TERMS_NOTES.map(t => `<p>※ ${esc(t)}</p>`).join('')}</div></div>
     <h3 class="termsHead"><span class="termsIcon">${TICKET_SVG}</span>복권 경품 라인업</h3>
     <ol class="prizes">${PRIZES.map(([a, c], i) => `<li><span class="pNo" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><div><b>${esc(a)}</b><p class="pNote">* ${esc(c)}</p></div></li>`).join('')}</ol>`;
   const pairsHtml = list => list.map(([a, b]) => `<li><span>${esc(a)}</span><span>→</span><span>${esc(b)}</span></li>`).join('');
