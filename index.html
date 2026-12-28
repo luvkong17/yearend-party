@@ -245,30 +245,19 @@ body.cardsPage .ticket[data-panel="rules"]{--cardRGB:42,9,18}
 .panel.wide{width:min(860px,calc(100vw - 24px))}
 .panel.wide h2{word-break:keep-all;font-size:clamp(21px,5.6vw,26px)}
 .terms{margin-top:22px;text-align:left}
-.termsNotice{padding:18px 20px;border:1px solid var(--gold);border-radius:10px;background:rgba(224,185,104,.08)}
-.termsNotice h3{margin:0;font-size:16px;font-weight:800;color:var(--gold);word-break:keep-all}
-.termsWarn{margin:10px 0 0;font-size:14.5px;line-height:1.65;word-break:keep-all}
-.termsNotice ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.termsNotice{margin:0;padding:16px 20px;list-style:none;display:grid;gap:6px;border:1px solid var(--gold);border-radius:10px;background:rgba(224,185,104,.08)}
 .termsNotice li{position:relative;padding-left:16px;font-size:14.5px;line-height:1.6;color:var(--soft);word-break:keep-all}
 .termsNotice li::before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;background:var(--gold);transform:rotate(45deg)}
 .termsNotice li b{color:var(--ink);font-weight:700}
-.termsHead{margin:26px 0 10px;font-size:17px;font-weight:800}
-.prizes{width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;word-break:keep-all}
-.prizes thead th{padding:9px 10px;border-bottom:1px solid var(--gold);color:var(--gold);font-size:13px;font-weight:700;text-align:left;white-space:nowrap}
-.prizes tbody th,.prizes td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
-.prizes tbody th{width:36%;font-weight:700;color:var(--ink)}
-.prizes td{color:var(--soft)}
-@media(max-width:640px){
-  .prizes thead{display:none}
-  .prizes,.prizes tbody,.prizes tr,.prizes tbody th,.prizes td{display:block;width:auto}
-  .prizes tr{padding:12px 0;border-bottom:1px solid var(--line)}
-  .prizes tbody th,.prizes td{padding:0;border:0}
-  .prizes tbody th{width:auto}
-  .prizes tbody th{font-size:15px}
-  .prizes td{margin-top:5px;font-size:13.5px}
-  .prizes td::before{content:attr(data-label);display:inline-block;margin-right:8px;padding:0 7px;border:1px solid var(--line);border-radius:999px;font-size:11.5px;color:var(--gold);vertical-align:1px}
-  .termsNotice{padding:16px}
-}
+.termsHead{display:flex;align-items:center;gap:10px;margin:28px 0 6px;padding-bottom:12px;border-bottom:1px solid var(--gold);font-size:19px;font-weight:800;color:var(--gold)}
+.termsIcon{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:var(--gold);color:var(--btnInk);box-shadow:0 0 18px -4px rgba(243,162,90,.6)}
+.termsIcon svg{width:22px;height:22px}
+.prizes{margin:0;padding:0;list-style:none;word-break:keep-all}
+.prizes li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:13px 2px;border-bottom:1px solid var(--line)}
+.pNo{font-size:15px;font-weight:700;line-height:1.5;color:var(--gold);letter-spacing:.02em}
+.prizes b{display:block;font-size:15.5px;font-weight:700;line-height:1.5;color:var(--ink)}
+.pNote{margin:4px 0 0;padding-left:.9em;text-indent:-.9em;font-size:13.5px;line-height:1.6;color:var(--soft)}
+@media(max-width:640px){.termsNotice{padding:14px 16px}.prizes li{grid-template-columns:28px minmax(0,1fr);gap:8px}.termsHead{font-size:18px}}
 /* 당일 첫 화면 카드 안 문구 간격 */
 body.ddayInvite #viewInvite{width:min(560px,calc(100% - 20px));padding:clamp(52px,7vw,68px) clamp(24px,6vw,56px) clamp(46px,6vw,60px)}
 body.ddayInvite #viewInvite .script{margin:clamp(14px,2vw,20px) 0 0;line-height:1}
@@ -1002,10 +991,9 @@ body.ddayInvite #entryBtn{margin-top:clamp(26px,3.6vw,34px)}
   panel.addEventListener('close', () => { if (openKey) { if (!program.hidden) renderProgram(onCardsPage); if (!notice.hidden) renderNotice(); } openKey = null; });
 
   const TERMS_RULES = [
-    ['유효기간', '2027년 12월 31일 23:59까지 (해 넘기면 얄짤없이 휴지 조각)'],
-    ['분실 시', '재발급 불가 (찾아주기 없음, 항상 내 품에)'],
-    ['양도 및 거래', '동료 간 물물교환 가능 (단, 사내 암시장 적발 시 즉시 압수)'],
-    ['사용 절차', '사용 전 경영지원팀에 실물 제출 (사진으로 찍어와서 우기기 금지)'],
+    ['유효기간', '2027년 12월 31일 23:59까지'],
+    ['양도 및 거래', '사내 암시장 적발 시 즉시 압수'],
+    ['사용 절차', '사용 전 실물 제출 (사진 불인정)'],
   ];
   // 경품명 · 깨알 주의사항 (유효기간은 라인업에서 뺌)
   const PRIZES = [
@@ -1024,16 +1012,10 @@ body.ddayInvite #entryBtn{margin-top:clamp(26px,3.6vw,34px)}
     ['개인택배 자리까지 배달권 (1회)', '생수 묶음, 냉동식품 제외. 책상 위까지 친절하게 모셔드립니다.'],
     ['추운 날 손난로 협찬권', '오늘 좀 춥다 싶은 날, 이 쿠폰을 보여주세요. 핫팩 1개를 드립니다.'],
   ];
-  const TERMS_HTML = `<section class="termsNotice" aria-label="복권 운영 약관">
-      <h3>[제1회 글앤그림 송년회 복권 운영 약관 (필독)]</h3>
-      <p class="termsWarn">※ 본 복권은 100% 당첨이며, 아래 약관을 미확인하여 발생하는 웃픈 상황에 대해 경영지원팀은 책임지지 않습니다.</p>
-      <ul>${TERMS_RULES.map(([k, v]) => `<li><b>${esc(k)}:</b> ${esc(v)}</li>`).join('')}</ul>
-    </section>
-    <h3 class="termsHead">복권 경품 라인업</h3>
-    <table class="prizes">
-      <thead><tr><th scope="col">경품명</th><th scope="col">깨알 주의사항 (필독)</th></tr></thead>
-      <tbody>${PRIZES.map(([a, c]) => `<tr><th scope="row">${esc(a)}</th><td data-label="깨알 주의사항">${esc(c)}</td></tr>`).join('')}</tbody>
-    </table>`;
+  const TICKET_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5h19v3a1.8 1.8 0 0 0 0 3.6v3h-19v-3a1.8 1.8 0 0 0 0-3.6z"/><path d="M15.5 7.5v9.6" stroke-dasharray="1.6 1.8"/><path d="m8.9 9.9.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L6 12l2-.3z"/></svg>';
+  const TERMS_HTML = `<ul class="termsNotice" aria-label="복권 운영 약관">${TERMS_RULES.map(([k, v]) => `<li><b>${esc(k)}:</b> ${esc(v)}</li>`).join('')}</ul>
+    <h3 class="termsHead"><span class="termsIcon">${TICKET_SVG}</span>복권 경품 라인업</h3>
+    <ol class="prizes">${PRIZES.map(([a, c], i) => `<li><span class="pNo" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><div><b>${esc(a)}</b><p class="pNote">* ${esc(c)}</p></div></li>`).join('')}</ol>`;
   const pairsHtml = list => list.map(([a, b]) => `<li><span>${esc(a)}</span><span>→</span><span>${esc(b)}</span></li>`).join('');
 
   const onTicket = e => {
