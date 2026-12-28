@@ -241,6 +241,12 @@ body.cardsPage .tTitle svg{grid-column:3;grid-row:1/span 3;align-self:center;wid
 @media(max-width:600px){body.cardsPage .ticket{grid-template-columns:38px minmax(0,1fr) 16px;column-gap:14px;padding:20px 16px 20px 14px}body.cardsPage .tTitle h3{font-size:18.5px}body.cardsPage .tBody p{font-size:14.5px}body.cardsPage .art{width:34px;height:34px}}
 @media(max-width:360px){body.cardsPage .tTitle h3{font-size:17px}body.cardsPage .tBody p{font-size:14px}body.cardsPage .ticket{column-gap:10px}}
 body.cardsPage .ticket[data-panel="rules"]{--cardRGB:42,9,18}
+/* 경품 약관 전용 페이지 (#terms, QR 코드용) */
+.termsPage .progHead{margin-bottom:clamp(20px,4vw,32px)}
+.termsCard{width:min(760px,100%);margin:0 auto;padding:clamp(22px,4vw,36px) clamp(18px,4vw,36px);border:1px solid var(--line);border-radius:14px;background:var(--card);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 24px 60px -24px rgba(0,0,0,.8)}
+.termsCard .terms{margin-top:0}
+.termsBack{text-align:center;margin-top:clamp(22px,4vw,32px)}
+.termsBack .entry{margin-top:0}
 /* 경품 약관 창: 넓게, 위에 약관 상자, 아래 라인업 표 (휴대폰에서는 경품마다 한 칸) */
 .panel.wide{width:min(860px,calc(100vw - 24px))}
 .panel.wide h2{word-break:keep-all;font-size:clamp(21px,5.6vw,26px)}
@@ -562,6 +568,15 @@ body.ddayInvite #entryBtn{margin-top:clamp(26px,3.6vw,34px)}
     <div class="groups" id="noticeGroups"></div>
   </section>
 
+  <section class="program termsPage" id="viewTerms" aria-labelledby="termsPageTitle" hidden>
+    <header class="progHead">
+      <div class="overline"><span></span>2026 YEAR-END PARTY<span></span></div>
+      <div class="script" lang="en" aria-hidden="true">Lottery Terms</div>
+      <h1 id="termsPageTitle">글앤그림 경품 약관</h1>
+    </header>
+    <div class="termsCard"><div class="terms" id="termsPageBody"></div></div>
+    <div class="termsBack"><a class="entry" id="termsHome" href="#invitation">송년회 페이지로 가기</a></div>
+  </section>
   <section class="program" id="viewProgram" aria-labelledby="progTitle" hidden>
     <header class="siteNav" id="siteNav" hidden>
       <a class="siteBrand" href="#invitation" lang="en">2026 YEAR-END PARTY</a>
@@ -765,18 +780,23 @@ body.ddayInvite #entryBtn{margin-top:clamp(26px,3.6vw,34px)}
     // 당일 주소: #timetable = 오늘의 순서, #program = 프로그램 카드 (#cards는 예전 주소라 #program과 같게)
     // 당일 전에는 공지한 그대로 #program이 예전 프로그램 화면이다 (#timetable·#cards도 그 화면으로)
     let cardsPage = false;
-    // #terms: 경품 약관 창을 바로 연다 (QR 코드용). 당일부터는 프로그램 카드 화면 위에, 당일 전에는 첫 화면 위에
-    const termsLink = view === 'terms';
-    if (termsLink) view = mode() === 'party' ? 'program' : 'invitation';
     if (mode() === 'party') {
       if (view === 'program' || view === 'cards') { cardsPage = true; view = 'program'; }
       else if (view === 'timetable') view = 'program';
     } else if (view === 'timetable' || view === 'cards') view = 'program';
-    if (!['program', 'notice'].includes(view)) view = 'invitation';
+    if (!['program', 'notice', 'terms'].includes(view)) view = 'invitation';
     invite.hidden = view !== 'invitation';
     program.hidden = view !== 'program';
     notice.hidden = view !== 'notice';
-    hero.classList.toggle('wide', view === 'program' || view === 'notice');
+    // #terms: QR 코드로 들어오는 경품 약관 전용 페이지 (다른 화면 없이 약관만)
+    const termsView = document.getElementById('viewTerms');
+    termsView.hidden = view !== 'terms';
+    if (view === 'terms') {
+      document.getElementById('termsPageBody').innerHTML = TERMS_HTML;
+      document.getElementById('termsHome').href = mode() === 'party' ? '#program' : '#invitation';
+      if (panel.open) panel.close();
+    }
+    hero.classList.toggle('wide', view === 'program' || view === 'notice' || view === 'terms');
     if (view !== 'program') document.body.classList.remove('siteMode');
     // 당일 첫 화면만 홈페이지·초대장 느낌으로 (당일 전에는 공지한 화면 그대로)
     document.body.classList.toggle('ddayInvite', view === 'invitation' && mode() === 'party');
@@ -798,7 +818,6 @@ body.ddayInvite #entryBtn{margin-top:clamp(26px,3.6vw,34px)}
       document.getElementById('entryIcon').innerHTML = left > 0 ? NOTICE_ICON : TICKET_ICON;
     }
     window.scrollTo(0, 0);
-    if (termsLink) openPanel('rules', 'party');
   };
   window.addEventListener('hashchange', route);
 
