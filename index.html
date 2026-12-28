@@ -541,8 +541,8 @@ body.ddayInvite #entryBtn{margin-top:clamp(26px,3.6vw,34px)}
       <a class="siteBrand" href="#invitation" lang="en">2026 YEAR-END PARTY</a>
       <nav class="siteMenu" aria-label="당일 메뉴" lang="en">
         <a href="#invitation" data-nav="home">HOME</a>
-        <a href="#program" data-nav="program">SCHEDULE</a>
-        <a href="#cards" data-nav="cards">PROGRAM</a>
+        <a href="#timetable" data-nav="program">SCHEDULE</a>
+        <a href="#program" data-nav="cards">PROGRAM</a>
         <a class="cta" href="comment-2026.html" data-nav="comment">DEAR 2026</a>
       </nav>
     </header>
@@ -551,7 +551,7 @@ body.ddayInvite #entryBtn{margin-top:clamp(26px,3.6vw,34px)}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
         홈
       </a>
-      <a class="partyHome" id="backProgram" href="#program" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>프로그램</a>
+      <a class="partyHome" id="backProgram" href="#timetable" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>프로그램</a>
     </nav>
     <header class="progHead">
       <div class="overline"><span></span>2026 YEAR-END PARTY<span></span></div>
@@ -561,7 +561,7 @@ body.ddayInvite #entryBtn{margin-top:clamp(26px,3.6vw,34px)}
     </header>
     <div class="phase" id="phase"><span class="dday" id="dday"></span><span id="phaseText"></span></div>
     <div class="groups" id="groups"></div>
-    <div class="pageNext" id="toCards" hidden><a class="entry" href="#cards">프로그램 시작<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+    <div class="pageNext" id="toCards" hidden><a class="entry" href="#program">프로그램 시작<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
   </section>
   <svg class="scene front" id="front" aria-hidden="true"></svg>
 </main>
@@ -734,9 +734,13 @@ body.ddayInvite #entryBtn{margin-top:clamp(26px,3.6vw,34px)}
 
   const route = () => {
     let view = location.hash.slice(1);
-    // 당일 화면의 두 번째 페이지(세 가지 카드). 당일 전에는 프로그램 화면으로 보낸다
-    const cardsPage = view === 'cards' && mode() === 'party';
-    if (view === 'cards') view = 'program';
+    // 당일 주소: #timetable = 오늘의 순서, #program = 프로그램 카드 (#cards는 예전 주소라 #program과 같게)
+    // 당일 전에는 공지한 그대로 #program이 예전 프로그램 화면이다 (#timetable·#cards도 그 화면으로)
+    let cardsPage = false;
+    if (mode() === 'party') {
+      if (view === 'program' || view === 'cards') { cardsPage = true; view = 'program'; }
+      else if (view === 'timetable') view = 'program';
+    } else if (view === 'timetable' || view === 'cards') view = 'program';
     if (!['program', 'notice'].includes(view)) view = 'invitation';
     invite.hidden = view !== 'invitation';
     program.hidden = view !== 'program';
@@ -758,7 +762,7 @@ body.ddayInvite #entryBtn{margin-top:clamp(26px,3.6vw,34px)}
         : '<span class="l1">오늘은 송년의밤! 모두 입장해 주세요</span>';
       // 29일 전에는 '확인하기'로 공지를, 당일부터는 '입장하기'로 로그인을 연다
       const entry = document.getElementById('entryBtn');
-      entry.href = left > 0 ? '#notice' : '#program';
+      entry.href = left > 0 ? '#notice' : '#timetable';
       document.getElementById('entryLabel').textContent = left > 0 ? '열어보기' : '입장하기';
       document.getElementById('entryIcon').innerHTML = left > 0 ? NOTICE_ICON : TICKET_ICON;
     }
@@ -849,6 +853,12 @@ body.ddayInvite #entryBtn{margin-top:clamp(26px,3.6vw,34px)}
   };
   // 파티 프로그램(당일) 화면의 PROGRAM은 항상 공지 페이지의 것을 그대로 복사해 보여준다
   (() => {
+    // 당일 전에는 공지 페이지 일정 그대로 (원본 복사본, 손대지 않음)
+    const plain = document.querySelector('#viewNotice .timeline').cloneNode(true);
+    plain.setAttribute('aria-labelledby', 'tlTitle3');
+    plain.querySelector('h2').id = 'tlTitle3';
+    plain.id = 'prepTimeline';
+    document.getElementById('groups').before(plain);
     const tl = document.querySelector('#viewNotice .timeline').cloneNode(true);
     tl.setAttribute('aria-labelledby', 'tlTitle2');
     tl.querySelector('h2').id = 'tlTitle2';
@@ -914,7 +924,8 @@ body.ddayInvite #entryBtn{margin-top:clamp(26px,3.6vw,34px)}
     const m = mode(), left = daysLeft();
     // 당일: 1페이지는 프로그램만, '다음 페이지로'를 누르면 2페이지에 세 가지 카드
     const party = m === 'party';
-    document.getElementById('progTimeline').hidden = party && cardsPage;
+    document.getElementById('progTimeline').hidden = !party || cardsPage; // 당일 화면용 일정
+    document.getElementById('prepTimeline').hidden = party; // 당일 전에는 예전 일정 그대로
     // 당일 프로그램 페이지 제목은 '오늘의 순서', 카드 페이지는 예전처럼 '파티 프로그램'에 D-DAY 문구 없이
     document.getElementById('progTitle').textContent = party && !cardsPage ? '오늘의 순서' : '파티 프로그램';
     document.getElementById('dday').hidden = party; // 당일: D-DAY 표시 없이 제목·부제·나누는 줄
