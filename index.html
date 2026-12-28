@@ -765,6 +765,9 @@ body.ddayInvite #entryBtn{margin-top:clamp(26px,3.6vw,34px)}
     // 당일 주소: #timetable = 오늘의 순서, #program = 프로그램 카드 (#cards는 예전 주소라 #program과 같게)
     // 당일 전에는 공지한 그대로 #program이 예전 프로그램 화면이다 (#timetable·#cards도 그 화면으로)
     let cardsPage = false;
+    // #terms: 경품 약관 창을 바로 연다 (QR 코드용). 당일부터는 프로그램 카드 화면 위에, 당일 전에는 첫 화면 위에
+    const termsLink = view === 'terms';
+    if (termsLink) view = mode() === 'party' ? 'program' : 'invitation';
     if (mode() === 'party') {
       if (view === 'program' || view === 'cards') { cardsPage = true; view = 'program'; }
       else if (view === 'timetable') view = 'program';
@@ -795,6 +798,7 @@ body.ddayInvite #entryBtn{margin-top:clamp(26px,3.6vw,34px)}
       document.getElementById('entryIcon').innerHTML = left > 0 ? NOTICE_ICON : TICKET_ICON;
     }
     window.scrollTo(0, 0);
+    if (termsLink) openPanel('rules', 'party');
   };
   window.addEventListener('hashchange', route);
 
@@ -1033,7 +1037,11 @@ body.ddayInvite #entryBtn{margin-top:clamp(26px,3.6vw,34px)}
   const onTicket = e => {
     const btn = e.target.closest('.ticket');
     if (!btn) return;
-    const k = btn.dataset.panel, t = T[k], m = e.currentTarget.dataset.mode || mode(), d = t[m];
+    openPanel(btn.dataset.panel, e.currentTarget.dataset.mode || mode());
+  };
+  function openPanel(k, m) {
+    const t = T[k], d = t[m];
+    if (panel.open) panel.close();
     openKey = k;
     document.getElementById('panelArt').innerHTML = t.art;
     document.getElementById('panelEn').textContent = t.en;
