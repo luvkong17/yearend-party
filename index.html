@@ -265,6 +265,8 @@ body.cardsPage .ticket[data-panel="rules"]{--cardRGB:42,9,18}
 .cHead{margin:64px 0 0;font-size:16px;font-weight:700;letter-spacing:.14em;text-indent:.14em;color:#f7f2e8}
 .cCast{margin:12px 0 0;font-size:15.5px;font-weight:600;color:#f7f2e8}
 @media(min-width:861px){.screen{height:clamp(420px,calc(100svh - 316px),720px)}}
+@media(max-width:600px){.creditsPage .progHead{margin-bottom:10px}.creditsPage .progHead .script{font-size:44px;margin-top:2px}}
+@media(max-width:600px){.cLead .brD{display:none}}
 .screenHint{margin:12px 0 0;text-align:center;font-size:12.5px;color:var(--soft);text-shadow:0 1px 8px rgba(0,0,0,.6)}
 @media(prefers-reduced-motion:reduce){.roll{animation:none;transform:none;position:static;padding:40px 18px}.screen{height:auto}}
 /* 경품 약관 전용 페이지 (#terms, QR 코드용) */
@@ -603,7 +605,7 @@ body.ddayInvite #entryBtn{margin-top:clamp(26px,3.6vw,34px)}
     <div class="screen" id="creditScreen" title="눌러서 멈추기 / 다시 재생">
       <div class="roll" id="creditRoll">
         <p class="cTitle" lang="en">2026 YEAR-END PARTY</p>
-        <p class="cLead">본 송년회는 ‘올해는 간단하게 하자’는 취지로 기획되었으나,<br>제작진의 욕심으로 인해 당초 계획보다 규모가 커졌음을 알려드립니다.</p>
+        <p class="cLead">본 송년회는 ‘올해는 간단하게 하자’는 취지로 기획되었으나,<br class="brD"> 제작진의 욕심으로 인해 당초 계획보다 규모가 커졌음을 알려드립니다.</p>
         <dl class="cList"><div class="cRow"><dt>제작지원</dt><dd>글앤그림</dd></div></dl>
         <h2 class="cHead">출연진</h2>
         <p class="cCast">글앤그림 임직원</p>
@@ -1031,6 +1033,12 @@ body.ddayInvite #entryBtn{margin-top:clamp(26px,3.6vw,34px)}
     const scr = document.getElementById('creditScreen'), roll = document.getElementById('creditRoll');
     scr.classList.remove('paused');
     requestAnimationFrame(() => {
+      // 휴대폰마다 보이는 높이가 달라서, 검은 화면이 남은 높이를 딱 채우게 맞춘다 (스크롤 없이)
+      const hint = document.querySelector('.screenHint');
+      const top = scr.getBoundingClientRect().top + window.scrollY;
+      const padB = parseFloat(getComputedStyle(document.getElementById('invitation')).paddingBottom) || 0;
+      const room = window.innerHeight - top - hint.offsetHeight - 14 - padB;
+      scr.style.height = Math.max(260, Math.min(720, Math.round(room))) + 'px';
       const h = scr.clientHeight, total = h + roll.offsetHeight;
       roll.style.setProperty('--from', h + 'px');
       roll.style.setProperty('--dur', Math.round(total / 32) + 's');
