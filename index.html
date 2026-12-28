@@ -207,6 +207,9 @@ body.ddayInvite #entryBtn:hover{background:rgba(224,185,104,.12);transform:none}
 @media(max-width:600px){body.ddayInvite #viewInvite .overline{letter-spacing:.06em;font-size:12px;gap:10px}body.ddayInvite #viewInvite .overline span{flex-basis:26px}body.ddayInvite .pageFrame{inset:64px 8px 8px}body.ddayInvite .pageFrame i{width:22px;height:22px}}
 /* 당일 세 번째 화면(프로그램 카드): 가로형 반투명 카드 */
 .progSub,.num,.sectionTag{display:none}
+.railTag[hidden]{display:none}
+/* 당일 두 번째 화면 소제목: 일정 상자 밖 (세 번째 화면 SECTION III와 같은 모양) */
+.railTag{max-width:560px;margin:0 auto 16px;padding-left:4px;text-align:left;font-size:12.5px;font-weight:600;letter-spacing:.14em;color:var(--gold);opacity:.9;text-shadow:0 1px 10px rgba(0,0,0,.6)}
 /* 당일 세 번째 화면 소제목: 두 번째 화면의 SECTION II — SCHEDULE과 같은 모양 */
 body.cardsPage .sectionTag{display:block;max-width:640px;margin:0 auto 16px;padding-left:4px;text-align:left;font-size:12.5px;font-weight:600;letter-spacing:.14em;color:var(--gold);opacity:.9;text-shadow:0 1px 10px rgba(0,0,0,.6)}
 body.siteMode .progHead{margin-bottom:0}
@@ -941,6 +944,8 @@ body.ddayInvite #entryBtn{margin-top:clamp(26px,3.6vw,34px)}
       }
     });
     document.getElementById('groups').before(tl);
+    // 소제목은 세 번째 화면처럼 와인색 상자 밖, 상자 위에
+    h2.id = 'tlTitle2'; h2.className = 'railTag'; tl.before(h2);
   })();
   // 당일 첫 화면에도 같은 메뉴 막대 (HOME에 표시)
   (() => {
@@ -963,6 +968,7 @@ body.ddayInvite #entryBtn{margin-top:clamp(26px,3.6vw,34px)}
     // 당일: 1페이지는 프로그램만, '다음 페이지로'를 누르면 2페이지에 세 가지 카드
     const party = m === 'party';
     document.getElementById('progTimeline').hidden = !party || cardsPage; // 당일 화면용 일정
+    document.getElementById('tlTitle2').hidden = !party || cardsPage;
     document.getElementById('prepTimeline').hidden = party; // 당일 전에는 예전 일정 그대로
     // 당일 프로그램 페이지 제목은 '오늘의 순서', 카드 페이지는 예전처럼 '파티 프로그램'에 D-DAY 문구 없이
     document.getElementById('progTitle').textContent = party && !cardsPage ? '오늘의 순서' : '파티 프로그램';
