@@ -160,6 +160,10 @@ body.siteMode .hero.wide{padding-top:calc(56px + clamp(22px,5vw,48px))}
 .siteMenu a.cta::before{left:-16.5px}
 @media(max-width:640px){.siteNav{height:54px}.siteMenu{gap:22px}.siteMenu a{padding:0 1px;font-size:12.5px;letter-spacing:.04em}.siteMenu a+a::before,.siteMenu a.cta::before{left:-12.5px}.siteMenu a[aria-current="page"]::after{left:1px;right:1px;bottom:6px}.siteMenu a.cta{margin-left:0;min-height:32px;padding:0 12px}}
 @media(max-width:370px){.siteMenu{gap:14px}.siteMenu a{font-size:11.5px;letter-spacing:.02em}.siteMenu a+a::before,.siteMenu a.cta::before{left:-8.5px}.siteMenu a.cta{padding:0 9px}}
+/* 메뉴 5개(CREDITS 추가): 휴대폰에서도 한 줄에 들어가게 */
+@media(max-width:640px){.siteMenu{gap:14px}.siteMenu a{font-size:11.5px;letter-spacing:.02em}.siteMenu a+a::before,.siteMenu a.cta::before{left:-8.5px}.siteMenu a.cta{padding:0 9px}}
+@media(max-width:370px){.siteMenu{gap:9px}.siteMenu a{font-size:10.5px;letter-spacing:0}.siteMenu a+a::before,.siteMenu a.cta::before{left:-6px}.siteMenu a.cta{padding:0 6px}}
+@media(max-width:330px){.siteMenu{gap:7px}.siteMenu a{font-size:10px}.siteMenu a+a::before,.siteMenu a.cta::before{left:-5px}.siteMenu a.cta{padding:0 5px}}
 .timeline.tlRail{max-width:560px;text-align:left;padding:clamp(22px,4vw,32px) clamp(18px,4vw,30px);border:1px solid var(--line);border-radius:16px;background:rgba(30,6,13,.84);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 18px 40px -20px rgba(0,0,0,.8)}
 .timeline.tlRail h2{margin:0 0 22px;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-indent:0;text-transform:none;color:var(--gold);opacity:.9;text-shadow:none}
 .timeline.tlRail ol{gap:34px}
@@ -241,6 +245,27 @@ body.cardsPage .tTitle svg{grid-column:3;grid-row:1/span 3;align-self:center;wid
 @media(max-width:600px){body.cardsPage .ticket{grid-template-columns:38px minmax(0,1fr) 16px;column-gap:14px;padding:20px 16px 20px 14px}body.cardsPage .tTitle h3{font-size:18.5px}body.cardsPage .tBody p{font-size:14.5px}body.cardsPage .art{width:34px;height:34px}}
 @media(max-width:360px){body.cardsPage .tTitle h3{font-size:17px}body.cardsPage .tBody p{font-size:14px}body.cardsPage .ticket{column-gap:10px}}
 body.cardsPage .ticket[data-panel="rules"]{--cardRGB:42,9,18}
+/* 당일 CREDITS 페이지: 만든 사람들 (역할 색 띠 + 반투명 카드) */
+.creditsPage .progHead{margin-bottom:0}
+.creditsPage h1{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:clamp(24px,5.4vw,34px);word-break:keep-all}
+.creditsPage h1 .clap{width:1.05em;height:1.05em;flex:none;color:var(--gold)}
+.creditsPage .nw{white-space:nowrap}
+.creditsLead{margin:12px 0 0;font-size:clamp(15px,3.6vw,17px);font-weight:600;color:var(--gold)}
+.creditsIntro{position:relative;max-width:620px;margin:0 auto clamp(30px,5vw,44px);padding-top:30px;text-align:center;font-size:15px;line-height:1.75;color:var(--ink);word-break:keep-all;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.creditsIntro::before{content:"";position:absolute;top:13px;left:50%;width:120px;height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--gold) 30%,var(--gold) 70%,transparent)}
+.creditsIntro::after{content:"";position:absolute;top:10px;left:50%;width:6px;height:6px;margin-left:-3px;background:var(--gold);transform:rotate(45deg)}
+.creditsPage .creditsTag{max-width:1080px}
+.crew{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;text-align:left}
+.crewCard{display:flex;flex-direction:column;border:1px solid rgba(224,185,104,.5);border-radius:14px;overflow:hidden;background:rgba(42,9,18,.84);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 20px 50px -26px rgba(0,0,0,.85)}
+.crewBand{padding:14px 18px;background:var(--band);border-bottom:1px solid rgba(224,185,104,.45);color:var(--ink);font-size:14.5px;font-weight:700;letter-spacing:.01em;word-break:keep-all}
+.crewBody{padding:16px 18px 20px}
+.crewTeam{display:block;font-size:12.5px;font-weight:600;letter-spacing:.04em;color:var(--gold)}
+.crewBody h3{margin:3px 0 0;padding-bottom:14px;border-bottom:1px solid var(--line);font-size:19px;font-weight:800}
+.crewBody ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.crewBody li{position:relative;padding-left:15px;font-size:14px;line-height:1.55;color:var(--soft);word-break:keep-all}
+.crewBody li::before{content:"";position:absolute;left:1px;top:.6em;width:5px;height:5px;background:var(--gold);transform:rotate(45deg)}
+@media(max-width:980px){.crew{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.crew{grid-template-columns:minmax(0,1fr);gap:14px}.creditsIntro{font-size:14.5px}.creditsIntro .brD{display:none}}
 /* 경품 약관 전용 페이지 (#terms, QR 코드용) */
 .termsPage .progHead{margin-bottom:clamp(20px,4vw,32px)}
 .termsCard{width:min(760px,100%);margin:0 auto;padding:clamp(22px,4vw,36px) clamp(18px,4vw,36px);border:1px solid var(--line);border-radius:14px;background:var(--card);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 24px 60px -24px rgba(0,0,0,.8)}
@@ -568,6 +593,50 @@ body.ddayInvite #entryBtn{margin-top:clamp(26px,3.6vw,34px)}
     <div class="groups" id="noticeGroups"></div>
   </section>
 
+  <section class="program creditsPage" id="viewCredits" aria-labelledby="creditsTitle" hidden>
+    <header class="progHead">
+      <div class="overline"><span></span>2026 YEAR-END PARTY<span></span></div>
+      <div class="script" lang="en" aria-hidden="true">Credits</div>
+      <h1 id="creditsTitle"><svg class="clap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m3.2 9.6-.5-2.4a1.5 1.5 0 0 1 1.2-1.8l13.4-2.8a1.5 1.5 0 0 1 1.8 1.2l.5 2.4z"/><path d="m7.5 4.6 2.6 3.2M12.4 3.6 15 6.8"/></svg><span>글앤그림 송년회 <span lang="en" class="nw">BEHIND THE SCENE</span></span></h1>
+      <p class="creditsLead">오늘의 장면을 만든 사람들을 소개합니다.</p>
+    </header>
+    <p class="creditsIntro">한 편의 드라마를 만들듯, 오늘의 한 장면을 위해 네 사람이 모였습니다.<br class="brD"> 바쁜 업무 틈틈이 아이디어를 나누어 준비했습니다.</p>
+    <h2 class="railTag creditsTag" lang="en">SECTION IV — CREDITS</h2>
+    <div class="crew">
+      <article class="crewCard" style="--band:#5a1426">
+        <div class="crewBand">행사 총괄 · 예산 관리</div>
+        <div class="crewBody">
+          <span class="crewTeam">경영관리팀</span>
+          <h3>박신이 실장</h3>
+          <ul><li>송년회 전체 일정 및 운영 관리</li><li>행사 예산 편성 및 확정</li><li>대표이사 보고 및 결재 진행</li><li>퀴즈 프로그램 기획·제작</li><li>행사 당일 진행 총괄</li></ul>
+        </div>
+      </article>
+      <article class="crewCard" style="--band:#6a4316">
+        <div class="crewBand">프로그램 기획 · 웹페이지 제작</div>
+        <div class="crewBody">
+          <span class="crewTeam">경영관리팀</span>
+          <h3>정연정 과장</h3>
+          <ul><li>송년회 프로그램 기획 및 구성</li><li>송년회 웹페이지 기획·디자인·제작</li><li>웹페이지 콘텐츠 구성 및 운영 관리</li><li>복권·카드·행사 소품 구입 및 제작</li></ul>
+        </div>
+      </article>
+      <article class="crewCard" style="--band:#1d3a2c">
+        <div class="crewBand">트렌드 인사이트 · 행사 준비</div>
+        <div class="crewBody">
+          <span class="crewTeam">경영관리팀</span>
+          <h3>이민아 대리</h3>
+          <ul><li>2027 트렌드 인사이트 기획 및 발표</li><li>경품·카드·행사 소품 구입 및 제작</li><li>케이터링용 소품 준비 및 배치</li></ul>
+        </div>
+      </article>
+      <article class="crewCard" style="--band:#1c2a4a">
+        <div class="crewBand">드레스 코드 기획 · 행사 총괄</div>
+        <div class="crewBody">
+          <span class="crewTeam">제작총괄</span>
+          <h3>박희선 본부장</h3>
+          <ul><li>송년회 드레스 코드 기획 및 구성</li><li>송년회 초대 페이지 사내 공지</li><li>행사 당일 진행 총괄</li></ul>
+        </div>
+      </article>
+    </div>
+  </section>
   <section class="program termsPage" id="viewTerms" aria-labelledby="termsPageTitle" hidden>
     <header class="progHead">
       <div class="overline"><span></span>2026 YEAR-END PARTY<span></span></div>
@@ -583,6 +652,7 @@ body.ddayInvite #entryBtn{margin-top:clamp(26px,3.6vw,34px)}
       <nav class="siteMenu" aria-label="당일 메뉴" lang="en">
         <a href="#invitation" data-nav="home">HOME</a>
         <a href="#timetable" data-nav="program">SCHEDULE</a>
+        <a href="#credits" data-nav="credits">CREDITS</a>
         <a href="#program" data-nav="cards">PROGRAM</a>
         <a class="cta" href="comment-2026.html" data-nav="comment">DEAR 2026</a>
       </nav>
@@ -784,7 +854,8 @@ body.ddayInvite #entryBtn{margin-top:clamp(26px,3.6vw,34px)}
       if (view === 'program' || view === 'cards') { cardsPage = true; view = 'program'; }
       else if (view === 'timetable') view = 'program';
     } else if (view === 'timetable' || view === 'cards') view = 'program';
-    if (!['program', 'notice', 'terms'].includes(view)) view = 'invitation';
+    if (view === 'credits' && mode() !== 'party') view = 'invitation'; // 만든 사람들 페이지는 당일부터
+    if (!['program', 'notice', 'terms', 'credits'].includes(view)) view = 'invitation';
     invite.hidden = view !== 'invitation';
     program.hidden = view !== 'program';
     notice.hidden = view !== 'notice';
@@ -796,8 +867,10 @@ body.ddayInvite #entryBtn{margin-top:clamp(26px,3.6vw,34px)}
       document.getElementById('termsHome').href = mode() === 'party' ? '#program' : '#invitation';
       if (panel.open) panel.close();
     }
-    hero.classList.toggle('wide', view === 'program' || view === 'notice' || view === 'terms');
+    document.getElementById('viewCredits').hidden = view !== 'credits';
+    hero.classList.toggle('wide', view === 'program' || view === 'notice' || view === 'terms' || view === 'credits');
     if (view !== 'program') document.body.classList.remove('siteMode');
+    if (view === 'credits') document.body.classList.add('siteMode');
     // 당일 첫 화면만 홈페이지·초대장 느낌으로 (당일 전에는 공지한 화면 그대로)
     document.body.classList.toggle('ddayInvite', view === 'invitation' && mode() === 'party');
     if (view === 'notice') renderNotice();
@@ -968,6 +1041,14 @@ body.ddayInvite #entryBtn{margin-top:clamp(26px,3.6vw,34px)}
     nav.querySelector('.siteMenu').setAttribute('aria-label', '당일 메뉴 (첫 화면)');
     nav.querySelector('[data-nav="home"]').setAttribute('aria-current', 'page');
     hero.prepend(nav);
+  })();
+  // CREDITS 페이지에도 같은 메뉴 막대 (CREDITS에 표시)
+  (() => {
+    const nav = document.getElementById('siteNav').cloneNode(true);
+    nav.id = 'siteNavCredits'; nav.removeAttribute('hidden');
+    nav.querySelector('.siteMenu').setAttribute('aria-label', '당일 메뉴 (만든 사람들)');
+    nav.querySelector('[data-nav="credits"]').setAttribute('aria-current', 'page');
+    document.getElementById('viewCredits').prepend(nav);
   })();
   const renderNotice = () => {
     const left = daysLeft();
