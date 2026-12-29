@@ -135,11 +135,19 @@ main{height:max(640px,calc(100dvh - 56px))}
   .note{bottom:12px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* 상단 바: 로고만 (휴대폰은 로고 한 줄 + 메뉴 한 줄) */
+.siteBrand span{display:none!important}
+@media(max-width:640px){
+  .siteNav{flex-direction:column;justify-content:center;height:auto!important;padding:9px 8px 1px;gap:1px}
+  .siteBrand{display:flex!important}
+  .siteBrand img{height:19px}
+  .siteMenu{min-height:42px}
+}
 </style>
 </head>
 <body>
 <div class="siteWrap"><header class="siteNav">
-  <a class="siteBrand" href="index.html#invitation" aria-label="글앤그림 2026 YEAR-END PARTY 홈"><img src="gg-logo.png" alt="" width="270" height="67"><span lang="en">2026 YEAR-END PARTY</span></a>
+  <a class="siteBrand" href="index.html#invitation" aria-label="글앤그림 홈"><img src="gg-logo.png" alt="" width="270" height="67"></a>
   <nav class="siteMenu" aria-label="당일 메뉴" lang="en">
     <a href="index.html#invitation">HOME</a>
     <a href="index.html#timetable">SCHEDULE</a>
