@@ -212,6 +212,8 @@ body.ddayInvite #entryBtn:hover{background:rgba(224,185,104,.12);transform:none}
 /* 당일 세 번째 화면(프로그램 카드): 가로형 반투명 카드 */
 .progSub,.num,.sectionTag{display:none}
 .railTag[hidden]{display:none}
+/* 당일 두 번째 화면: SECTION II — SCHEDULE 글자는 화면에서 숨김 (읽기 프로그램용 이름으로만 남김) */
+#tlTitle2{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 /* 당일 두 번째 화면 소제목: 일정 상자 밖 (세 번째 화면 SECTION III와 같은 모양) */
 .railTag{max-width:560px;margin:0 auto 16px;padding-left:4px;text-align:left;font-size:12.5px;font-weight:600;letter-spacing:.14em;color:var(--gold);opacity:.9;text-shadow:0 1px 10px rgba(0,0,0,.6)}
 /* 당일 세 번째 화면 소제목: 두 번째 화면의 SECTION II — SCHEDULE과 같은 모양 */
@@ -1353,6 +1355,8 @@ body.cardsPage .ticket.locked:hover{transform:none;border-color:rgba(224,185,104
     program.querySelector('.partyNav').hidden = party;
     document.body.classList.toggle('siteMode', party);
     document.body.classList.toggle('cardsPage', party && cardsPage);
+    // 당일 두 번째 화면만 필기체 제목을 Today’s Schedule로 (당일 전 화면은 Party Program 그대로)
+    program.querySelector('.progHead .script').textContent = party && !cardsPage ? 'Today’s Schedule' : 'Party Program';
     program.querySelector('.progSub').textContent = cardsPage ? 'PARTY PROGRAM · 2026' : 'TODAY’S SCHEDULE · 2026';
     program.querySelectorAll('.siteMenu a').forEach(a => {
       const on = a.dataset.nav === (cardsPage ? 'cards' : 'program');
