@@ -206,6 +206,8 @@ main{background:transparent;max-width:1120px;padding:clamp(0px,3vw,36px) clamp(0
 #gg-drama .gg26-credits{background:radial-gradient(ellipse 90% 60% at 50% 40%,#2a0912,#0b0406);border:1px solid var(--line);border-radius:4px;color:var(--ink)}
 #gg-drama .gg26-credits h3,#gg-drama .gg26-credits dt{color:var(--gold)}
 #gg-drama .gg26-credits em{color:var(--gold)}
+#gg-drama .gg26-intentStory{margin-top:8px}
+#gg-drama .gg26-intentStory br{display:inline!important}
 </style>
 </head>
 <body>
@@ -215,7 +217,8 @@ main{background:transparent;max-width:1120px;padding:clamp(0px,3vw,36px) clamp(0
     <div class="gg26-headmark"><span aria-hidden="true" class="gg26-round"></span><h1>2026 FINAL SCENE</h1><span class="gg26-series">글앤그림 연말 특별기획</span></div>
     <nav class="gg26-menu" aria-label="송년회 홈페이지">
       <button class="gg26-topLink" type="button" aria-pressed="true" aria-controls="gg26-about">프로그램 소개</button>
-      <button class="gg26-topLink" type="button" aria-pressed="false" aria-controls="gg26-cast">등장인물</button>
+      <button class="gg26-topLink" type="button" aria-pressed="false" aria-controls="gg26-intent">기획 의도</button>
+      <button class="gg26-topLink" type="button" aria-pressed="false" aria-controls="gg26-cast">인물 소개</button>
       <button class="gg26-topLink" type="button" aria-pressed="false" aria-controls="gg26-ending">엔딩 크레딧</button>
     </nav>
   </header>
@@ -245,7 +248,16 @@ main{background:transparent;max-width:1120px;padding:clamp(0px,3vw,36px) clamp(0
         <p class="gg26-closing">2026년의 마지막 장면에는 우리 모두가 출연합니다.</p>
       </article>
     </section>
-    <section class="gg26-pane" id="gg26-cast" aria-label="등장인물" hidden>
+    <section class="gg26-pane" id="gg26-intent" aria-label="기획 의도" hidden>
+      <article class="gg26-story gg26-intentStory">
+        <h3>“올해 송년회는 간단하게 하자.”</h3>
+        <p>분명 그렇게 시작했다.</p>
+        <p>그러나 아이디어가 하나둘 더해지고,<br>회의가 거듭될수록 하고 싶은 것은 늘어만 갔다.</p>
+        <p>누군가는 예산을 계산하고,<br>누군가는 웹페이지를 만들고,<br>누군가는 내년의 트렌드를 공부하고,<br>누군가는 모두의 옷장을 고민하기 시작했다.</p>
+        <p class="gg26-closing">이것은 적당히 하는 법을 잠시 잊어버린<br>네 사람의 좌충우돌 송년회 제작기다.</p>
+      </article>
+    </section>
+    <section class="gg26-pane" id="gg26-cast" aria-label="인물 소개" hidden>
       <div class="gg26-castPane" id="gg26-bio">
         <div class="gg26-personRow" role="group" aria-label="등장인물 선택">
           <button type="button" class="gg26-person" aria-pressed="true"><span aria-hidden="true" class="gg26-prop"></span>박신이</button>
