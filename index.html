@@ -215,6 +215,8 @@ body.ddayInvite #entryBtn:hover{background:rgba(224,185,104,.12);transform:none}
 /* 당일 세 번째 화면(프로그램 카드): 가로형 반투명 카드 */
 .progSub,.num,.sectionTag{display:none}
 .railTag[hidden]{display:none}
+/* 당일 두·세 번째 화면: 영어 부제(TODAY’S SCHEDULE · 2026 / PARTY PROGRAM · 2026)와 SECTION III 글자 숨김 */
+body.siteMode #viewProgram .progSub,body.siteMode #viewProgram .sectionTag{display:none!important}
 /* 당일 두 번째 화면: SECTION II — SCHEDULE 글자는 화면에서 숨김 (읽기 프로그램용 이름으로만 남김) */
 #tlTitle2{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 /* 당일 두 번째 화면 소제목: 일정 상자 밖 (세 번째 화면 SECTION III와 같은 모양) */
@@ -754,7 +756,6 @@ body.cardsPage .ticket.locked:hover{transform:none;border-color:rgba(224,185,104
       <h1 id="creditsTitle"><svg class="clap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m3.2 9.6-.5-2.4a1.5 1.5 0 0 1 1.2-1.8l13.4-2.8a1.5 1.5 0 0 1 1.8 1.2l.5 2.4z"/><path d="m7.5 4.6 2.6 3.2M12.4 3.6 15 6.8"/></svg>송년회 제작진</h1>
     </header>
     <div class="phase crewIntro"><span>송년회 제작진 스토리를 확인해 주세요!</span></div>
-    <h2 class="railTag creditsTag crewTag" lang="en">SECTION IV</h2>
     <article class="synCard">
       <span class="synEn" lang="en">SPECIAL DRAMA</span>
       <h3>〈간단하게 하자던 네 사람〉</h3>
