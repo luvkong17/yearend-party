@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101d33">
+<meta name="theme-color" content="#0b1412">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
@@ -146,6 +146,66 @@ main{max-width:1200px;margin:0 auto;min-height:100vh;background:#fff}
 /* 폰트: 노토 산스(Noto Sans KR)로 일괄 */
 #gg-drama{--d-serif:"Noto Sans KR","Noto Sans",sans-serif}
 #gg-drama,#gg-drama *{font-family:"Noto Sans KR","Noto Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif!important}
+</style>
+<style>
+/* 송년회 사이트와 같은 분위기: 밤 숲 사진 배경 + 반투명 와인 카드 + 금색 선 + 샴페인 글자 */
+:root{color-scheme:dark}
+html{background:#0b1412}
+body{position:relative;background:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:#0d1f18 url(bg-wide.webp) center/cover no-repeat}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(90% 70% at 50% 40%,rgba(6,14,11,.55),rgba(6,14,11,.3) 75%)}
+@media (max-aspect-ratio:1/1){body::before{background-image:url(bg-tall.webp)}}
+main{background:transparent;max-width:1120px;padding:clamp(0px,3vw,36px) clamp(0px,3vw,28px) 40px}
+#gg-drama{--gold:#d9b46a;--ink:#f3e6c9;--soft:#cbb592;--line:rgba(217,180,106,.4);--wine:#1d0a0f;
+  color-scheme:dark;color:var(--ink);background:rgba(29,10,15,.9);border:1px solid var(--line);border-radius:6px;overflow:hidden;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 30px 80px -30px rgba(0,0,0,.9)}
+@media(max-width:600px){#gg-drama{border-radius:0;border-left:0;border-right:0;border-top:0}}
+#gg-drama button:focus-visible{outline-color:var(--gold)}
+#gg-drama .gg26-mast{background:linear-gradient(180deg,rgba(8,12,11,.92),rgba(14,10,11,.88));border-bottom:1px solid var(--line)}
+#gg-drama h1{color:var(--ink);letter-spacing:.06em}
+#gg-drama .gg26-series{color:var(--gold);border-left-color:var(--line)}
+#gg-drama .gg26-headmark .gg26-round{box-shadow:0 0 0 1px var(--gold)}
+#gg-drama .gg26-menu button{color:var(--soft)}
+#gg-drama .gg26-menu button:hover{color:var(--ink)}
+#gg-drama .gg26-menu button[aria-pressed=true]{color:var(--ink)}
+#gg-drama .gg26-menu button[aria-pressed=true]::after{background:var(--gold)}
+#gg-drama h2{color:var(--ink)}
+#gg-drama .gg26-crumb{color:var(--soft);opacity:.8}
+#gg-drama .gg26-keyArt{border:1px solid var(--line);border-radius:4px}
+#gg-drama .gg26-facts h3{color:var(--gold);letter-spacing:.04em}
+#gg-drama .gg26-facts :is(dt,dd){border-bottom-color:rgba(217,180,106,.22)}
+#gg-drama .gg26-facts dt{color:var(--gold)}
+#gg-drama .gg26-facts dd{color:var(--ink)}
+#gg-drama .gg26-bar,#gg-drama .gg26-subMenu{border-bottom-color:var(--line)}
+#gg-drama .gg26-bar h3{color:var(--ink)}
+#gg-drama .gg26-bar h3:after,#gg-drama .gg26-subMenu button[aria-pressed=true]::after{background:var(--gold)}
+#gg-drama .gg26-story{color:var(--soft)}
+#gg-drama .gg26-story h3{color:var(--ink)}
+#gg-drama .gg26-story .gg26-closing{color:var(--gold)}
+#gg-drama .gg26-subMenu button{color:var(--soft)}
+#gg-drama .gg26-subMenu button[aria-pressed=true]{color:var(--ink)}
+#gg-drama .gg26-person{color:var(--soft)}
+#gg-drama .gg26-person[aria-pressed=true]{color:var(--ink)}
+#gg-drama .gg26-person .gg26-prop{box-shadow:0 0 0 1px var(--line)}
+#gg-drama .gg26-person[aria-pressed=true] .gg26-prop{box-shadow:0 0 0 3px var(--wine),0 0 0 5px var(--gold)}
+#gg-drama .gg26-profile{border-top-color:var(--line)}
+#gg-drama .gg26-profile h3{color:var(--ink)}
+#gg-drama .gg26-profile .gg26-job{color:var(--soft)}
+#gg-drama .gg26-profile .gg26-nick{color:var(--gold)}
+#gg-drama .gg26-profile p{color:var(--soft)}
+#gg-drama .gg26-mapHead{color:var(--gold)}
+#gg-drama .gg26-relationship .gg26-node{background:rgba(42,9,18,.9);border:1px solid var(--line);color:var(--ink)}
+#gg-drama .gg26-relationship .gg26-node:hover{background:rgba(70,18,32,.95)}
+#gg-drama .gg26-relationship .gg26-node small{color:var(--soft)}
+#gg-drama .gg26-relationship .gg26-edge{color:var(--gold)}
+#gg-drama .gg26-edge span{background:var(--wine)}
+#gg-drama .gg26-across:before,#gg-drama .gg26-down:before{border-color:rgba(217,180,106,.6)}
+#gg-drama .gg26-centerMark{color:var(--gold)}
+#gg-drama .gg26-mapEnd{color:var(--soft);border-top-color:var(--line)}
+#gg-drama .gg26-mapEnd b{color:var(--ink)}
+#gg-drama .gg26-credits{background:radial-gradient(ellipse 90% 60% at 50% 40%,#2a0912,#0b0406);border:1px solid var(--line);border-radius:4px;color:var(--ink)}
+#gg-drama .gg26-credits h3,#gg-drama .gg26-credits dt{color:var(--gold)}
+#gg-drama .gg26-credits em{color:var(--gold)}
 </style>
 </head>
 <body>
