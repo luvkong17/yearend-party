@@ -162,7 +162,7 @@ main{height:max(640px,calc(100dvh - 56px))}
     <h1><span>2026년 나에게 남기는</span><span>한 줄 댓글</span></h1>
     <form id="form" autocomplete="off">
       <div class="text"><input id="text" maxlength="60" placeholder="올 한 해의 나에게 한마디" aria-label="한 줄 댓글" required><span id="count">0/60</span></div>
-      <input id="name" maxlength="12" placeholder="이름 (비우면 익명)" aria-label="이름, 비우면 익명">
+      <input id="name" maxlength="12" placeholder="이름 (필수)" aria-label="이름, 필수" required>
       <button class="btn" id="send">트리에 달기</button>
     </form>
     <p class="mine" id="mine" role="status"></p>
@@ -311,7 +311,9 @@ const INFO = SHARED ? '남긴 댓글은 모두에게 보여요. 올린 뒤에는
 $('form').onsubmit = async e => {
   e.preventDefault();
   const text = $('text').value.trim().replace(/\s+/g, ' '); if (!text) { $('text').value = ''; count(); return; }
-  const name = $('name').value.trim(), c = {year: YEAR, text, who: name || '익명', at: Date.now()};
+  const name = $('name').value.trim();
+  if (!name) { $('name').value = ''; say('이름을 적어 주세요.'); $('name').focus(); return; }
+  const c = {year: YEAR, text, who: name, at: Date.now()};
   let id = 'c' + c.at.toString(36);
   if (SHARED) {
     $('send').disabled = true;
