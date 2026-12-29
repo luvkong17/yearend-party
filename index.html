@@ -351,7 +351,8 @@ body.theaterOpen{overflow:hidden}
 .synLog{margin-top:26px;padding:22px 18px;text-align:center;border-top:1px solid rgba(224,185,104,.45);border-bottom:1px solid rgba(224,185,104,.45)}
 .synLog span{display:block;font-size:11.5px;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:var(--gold)}
 .synLog p{font-size:clamp(17px,4.6vw,20px);font-weight:700;line-height:1.7;color:#fff5e0}
-.synCard .synSub{margin:24px auto 0;max-width:460px}
+.synCard .synSub{margin:24px auto 0;max-width:340px}
+.synTabs[hidden]{display:none!important}
 .synCard .synSub button{flex:1 1 0;padding-left:6px;padding-right:6px}
 .synCard .synBtn{margin-top:24px}
 .fsView{position:fixed;inset:0;z-index:95;background:#0b1412;opacity:0;transition:opacity .35s}
@@ -754,7 +755,7 @@ body.cardsPage .ticket.locked:hover{transform:none;border-color:rgba(224,185,104
       <span class="synEn" lang="en">SPECIAL DRAMA</span>
       <h3>〈간단하게 하자던 네 사람〉</h3>
       <p class="synMeta"><b>오피스 코미디 · 휴먼 · 리얼리티</b><span aria-hidden="true">｜</span><b>12월 29일 특별 단막극</b></p>
-      <div class="synSub"><button type="button" id="synOpen" data-tab="syn" aria-haspopup="dialog">줄거리</button><button type="button" data-tab="intent" aria-haspopup="dialog">기획 의도</button><button type="button" id="fsOpen" aria-haspopup="dialog">프로그램 소개</button></div>
+      <div class="synSub"><button type="button" id="synOpen" data-tab="syn" aria-haspopup="dialog">줄거리</button><button type="button" id="fsOpen" aria-haspopup="dialog">프로그램 소개</button></div>
     </article>
     <h2 class="railTag creditsTag crewTag" lang="en" hidden>SECTION IV — THE CREW</h2>
     <div class="crew" hidden><!-- 4인 소개 카드: 일단 숨김 (hidden 지우면 다시 보임) -->
@@ -797,9 +798,8 @@ body.cardsPage .ticket.locked:hover{transform:none;border-color:rgba(224,185,104
         <article class="synDoc">
           <p class="synEn" lang="en">SYNOPSIS · 2026 SPECIAL DRAMA</p>
           <h2 id="synTitle">〈간단하게 하자던 네 사람〉</h2>
-          <div class="synTabs" role="tablist" aria-label="시놉시스 메뉴">
+          <div class="synTabs" role="tablist" aria-label="시놉시스 메뉴" hidden>
             <button type="button" role="tab" data-tab="syn" id="tab-syn" aria-controls="pane-syn">줄거리</button>
-            <button type="button" role="tab" data-tab="intent" id="tab-intent" aria-controls="pane-intent">기획 의도</button>
           </div>
           <section class="synPane" id="pane-syn" role="tabpanel" aria-labelledby="tab-syn">
           <div class="synLog"><p>“올해 송년회는 간단하게 하자.”<br>분명 그렇게 시작했다.</p></div>
@@ -853,17 +853,6 @@ body.cardsPage .ticket.locked:hover{transform:none;border-color:rgba(224,185,104
               <div><dt>주연</dt><dd>글앤그림 임직원 전원</dd></div>
             </dl>
           </div>
-          </section>
-          <section class="synPane" id="pane-intent" role="tabpanel" aria-labelledby="tab-intent" hidden>
-          <h3 class="synH">기획 의도</h3>
-          <div class="synPoem">
-            <p class="synQuote">“올해 송년회는 간단하게 하자.”</p>
-            <p>분명 그렇게 시작했다.</p>
-            <p>그러나 아이디어가 하나둘 더해지고,<br>회의가 거듭될수록 하고 싶은 것은 늘어만 갔다.</p>
-            <p>누군가는 예산을 계산하고,<br>누군가는 웹페이지를 만들고,<br>누군가는 내년의 트렌드를 공부하고,<br>누군가는 모두의 옷장을 고민하기 시작했다.</p>
-            <p>이것은 적당히 하는 법을 잠시 잊어버린<br>네 사람의 좌충우돌 송년회 제작기다.</p>
-          </div>
-
           </section>
         </article>
       </div>
