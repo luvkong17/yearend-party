@@ -207,6 +207,24 @@ main{background:transparent;max-width:1120px;padding:clamp(0px,3vw,36px) clamp(0
 #gg-drama .gg26-credits h3,#gg-drama .gg26-credits dt{color:var(--gold)}
 #gg-drama .gg26-credits em{color:var(--gold)}
 #gg-drama .gg26-intentStory{margin-top:8px}
+#gg-drama .gg26-plot{max-width:720px;margin:44px auto 0;padding-top:36px;border-top:1px solid var(--line);color:var(--soft);font-size:15.5px;line-height:1.85;word-break:keep-all}
+#gg-drama .gg26-plot p{margin:0 0 14px}
+#gg-drama .gg26-plot .synH{margin:0 0 18px;color:var(--gold);font-size:14px;font-weight:700;letter-spacing:.3em}
+#gg-drama .gg26-plot .synQuote{margin:22px 0;text-align:center;color:var(--ink);font-weight:700;font-size:17px}
+#gg-drama .gg26-plot br{display:inline!important}
+#gg-drama .synScene{margin-top:30px;padding:22px 22px 10px;background:rgba(0,0,0,.25);border:1px solid rgba(217,180,106,.25);border-radius:4px}
+#gg-drama .synScene h4{margin:0 0 14px;color:var(--ink);font-size:16px;font-weight:700}
+#gg-drama .synScene h4 span{color:var(--gold);margin-right:4px}
+#gg-drama .synAct{color:var(--soft);font-style:normal;opacity:.9}
+#gg-drama .synDl{display:grid;grid-template-columns:5.2em 1fr;gap:12px;margin:0 0 12px}
+#gg-drama .synDl b{color:var(--gold);font-weight:700}
+#gg-drama .synDl p{margin:0;color:var(--ink)}
+#gg-drama .synFile{font-family:ui-monospace,Menlo,Consolas,monospace!important;font-size:13px;color:var(--ink);background:rgba(217,180,106,.12);border:1px dashed rgba(217,180,106,.45);padding:8px 10px;border-radius:3px;overflow-wrap:anywhere;text-align:center}
+#gg-drama .synNA{margin:20px 0 14px;padding:16px 0 4px;border-top:1px dashed rgba(217,180,106,.35);text-align:center}
+#gg-drama .synNA b{display:block;color:var(--gold);letter-spacing:.2em;margin-bottom:8px}
+#gg-drama .synNA p{color:var(--ink);font-weight:700}
+@media(max-width:600px){#gg-drama .gg26-plot{font-size:14.5px;margin-top:32px;padding-top:28px}#gg-drama .synScene{padding:18px 14px 6px}#gg-drama .synDl{grid-template-columns:4.6em 1fr;gap:8px}}
+
 #gg-drama .gg26-intentStory br{display:inline!important}
 </style>
 </head>
@@ -217,7 +235,7 @@ main{background:transparent;max-width:1120px;padding:clamp(0px,3vw,36px) clamp(0
     <div class="gg26-headmark"><span aria-hidden="true" class="gg26-round"></span><h1>2026 FINAL SCENE</h1><span class="gg26-series">글앤그림 연말 특별기획</span></div>
     <nav class="gg26-menu" aria-label="송년회 홈페이지">
       <button class="gg26-topLink" type="button" aria-pressed="true" aria-controls="gg26-about">프로그램 소개</button>
-      <button class="gg26-topLink" type="button" aria-pressed="false" aria-controls="gg26-intent">기획 의도</button>
+      <button class="gg26-topLink" type="button" aria-pressed="false" aria-controls="gg26-intent">줄거리</button>
       <button class="gg26-topLink" type="button" aria-pressed="false" aria-controls="gg26-cast">인물 소개</button>
       <button class="gg26-topLink" type="button" aria-pressed="false" aria-controls="gg26-ending">엔딩 크레딧</button>
     </nav>
@@ -232,7 +250,7 @@ main{background:transparent;max-width:1120px;padding:clamp(0px,3vw,36px) clamp(0
           <dl>
             <dt>행사일</dt><dd>2026. 12. 29. (화)</dd>
             <dt>장소</dt><dd>한남 북엇국</dd>
-            <dt>제작사</dt><dd>㈜글앤그림</dd>
+            <dt>제작사</dt><dd>글앤그림</dd>
             <dt>기획·제작</dt><dd>박신이, 정연정, 이민아, 박희선</dd>
             <dt>진행 총괄</dt><dd>박신이, 박희선</dd>
             <dt>출연</dt><dd>글앤그림 임직원 전원</dd>
@@ -248,7 +266,7 @@ main{background:transparent;max-width:1120px;padding:clamp(0px,3vw,36px) clamp(0
         <p class="gg26-closing">2026년의 마지막 장면에는 우리 모두가 출연합니다.</p>
       </article>
     </section>
-    <section class="gg26-pane" id="gg26-intent" aria-label="기획 의도" hidden>
+    <section class="gg26-pane" id="gg26-intent" aria-label="줄거리" hidden>
       <article class="gg26-story gg26-intentStory">
         <h3>“올해 송년회는 간단하게 하자.”</h3>
         <p>분명 그렇게 시작했다.</p>
@@ -256,6 +274,48 @@ main{background:transparent;max-width:1120px;padding:clamp(0px,3vw,36px) clamp(0
         <p>누군가는 예산을 계산하고,<br>누군가는 웹페이지를 만들고,<br>누군가는 내년의 트렌드를 공부하고,<br>누군가는 모두의 옷장을 고민하기 시작했다.</p>
         <p class="gg26-closing">이것은 적당히 하는 법을 잠시 잊어버린<br>네 사람의 좌충우돌 송년회 제작기다.</p>
       </article>
+      <div class="gg26-plot">
+          <h3 class="synH">줄거리</h3>
+          <div class="synStory">
+            <p>2026년의 어느 겨울.</p>
+            <p>바쁜 연말 업무 속에서 송년회를 준비하게 된 네 사람은 올해만큼은 부담 없이 소소하게 진행하기로 뜻을 모은다.</p>
+            <p>그러나 평화로운 회의는 한마디로 인해 새로운 국면을 맞는다.</p>
+            <p class="synQuote">“근데, 우리 이런 것도 하면 재밌지 않을까요?”</p>
+            <p>그렇게 퀴즈가 생겼다.<br>드레스 코드가 정해졌다.<br>초대 웹페이지가 만들어졌다.<br>복권에는 약관까지 생겼다.</p>
+            <p>과연 네 사람은 무사히 송년회를 마칠 수 있을까?</p>
+            <p>그리고 그들이 그토록 원했던 ‘간단한 송년회’는 어디로 사라진 것일까?</p>
+          </div>
+
+          <div class="synScene">
+            <h4><span>S#1.</span> 글앤그림 회의실 / 낮</h4>
+            <p class="synAct">네 사람, 올해 송년회는 간단하게 하자는 데 만장일치로 동의한다.</p>
+            <div class="synDl"><b>박신이</b><p>일단 예산이랑 일정은 제가 정리할게요. 퀴즈 정도는 있어야겠죠?</p></div>
+            <div class="synDl"><b>정연정</b><p>그럼 제가 초대 페이지 만들어 볼게요. 아, 복권도 직접 만들면 재밌을 것 같은데!</p></div>
+            <div class="synDl"><b>이민아</b><p>그러면 경품이랑 카드는 같이 만들어요. 트렌드 발표도 준비할게요.</p></div>
+            <div class="synDl"><b>박희선</b><p>우리 드레스 코드도 정해보는 건 어때요?</p></div>
+            <p class="synAct">(잠시 정적.)</p>
+            <p class="synAct">네 사람, 각자의 노트북을 다시 펼친다.</p>
+          </div>
+          <div class="synScene">
+            <h4><span>S#2.</span> 송년회 전날 / 밤</h4>
+            <p class="synAct">화면 가득 펼쳐진 송년회 웹페이지.</p>
+            <p class="synAct">정연정, 파일 하나를 조용히 다시 연다.</p>
+            <p class="synFile">최종_진짜최종_최종수정_이게진짜최종</p>
+            <div class="synDl"><b>정연정</b><p><i>(혼잣말로)</i> 아… 이것만 하나 더 바꾸자.</p></div>
+            <p class="synAct">화면 암전.</p>
+          </div>
+          <div class="synScene">
+            <h4><span>S#3.</span> 12월 29일, 한남 북엇국 / 저녁</h4>
+            <p class="synAct">하나둘 도착하는 글앤그림 임직원들.</p>
+            <p class="synAct">누군가는 서로의 드레스 코드를 살펴보고, 누군가는 경품에 눈독을 들인다.</p>
+            <p class="synAct">그리고 마침내 기다리던 첫 번째 퀴즈가 시작된다.</p>
+            <div class="synDl"><b>임직원 A</b><p>저요!!!</p></div>
+            <div class="synDl"><b>임직원 B</b><p>아, 그거 나도 알았는데!</p></div>
+            <p class="synAct">곳곳에서 웃음소리가 터져 나온다.</p>
+            <p class="synAct">그 모습을 바라보는 네 사람.</p>
+            <div class="synNA"><b lang="en">NA.</b><p>그제야 알았다.<br>오늘 가장 즐거운 장면은<br>우리가 준비한 대본 어디에도 없었다는 것을.</p></div>
+          </div>
+      </div>
     </section>
     <section class="gg26-pane" id="gg26-cast" aria-label="인물 소개" hidden>
       <div class="gg26-castPane" id="gg26-bio">
@@ -298,20 +358,13 @@ main{background:transparent;max-width:1120px;padding:clamp(0px,3vw,36px) clamp(0
     </section>
     <section class="gg26-pane" id="gg26-ending" aria-label="엔딩 크레딧" hidden>
       <article class="gg26-credits">
-        <h3>FINAL SCENE</h3>
+        <h3>ENDING CREDIT</h3>
         <dl>
-          <dt>제작 지원</dt><dd>㈜글앤그림</dd>
-          <dt>의상 협찬</dt><dd>출연진 전원 본인 소장</dd>
-          <dt>소품 협찬</dt><dd>각자의 옷장과 서랍 속 어딘가</dd>
-          <dt>각본</dt><dd>끝없이 이어진 아이디어 회의</dd>
-          <dt>각색</dt><dd>예산과 현실</dd>
-          <dt>특수효과</dt><dd>복권을 긁을 때 발생하는 은빛 가루</dd>
-          <dt>음향 효과</dt><dd>정답을 외치는 임직원 여러분</dd>
-          <dt>편집 · 디자인</dt><dd>정연정과 인공지능 친구들<br><small style="overflow-wrap:anywhere;font-size:12px">(최종_진짜최종_최종수정_이게진짜최종)</small></dd>
+          <dt>기획 · 제작</dt><dd>박신이　정연정　이민아　박희선</dd>
+          <dt>편집 · 디자인</dt><dd>정연정과 인공지능 친구들</dd>
         </dl>
         <em>주연</em>
         <div class="gg26-topBill">글앤그림 임직원 전원</div>
-        <p>여러분 덕분에 올해도 좋은 장면이 많았습니다.</p>
       </article>
     </section>
   </div>
