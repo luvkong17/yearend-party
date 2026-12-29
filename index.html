@@ -351,9 +351,14 @@ body.theaterOpen{overflow:hidden}
 .synLog{margin-top:26px;padding:22px 18px;text-align:center;border-top:1px solid rgba(224,185,104,.45);border-bottom:1px solid rgba(224,185,104,.45)}
 .synLog span{display:block;font-size:11.5px;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:var(--gold)}
 .synLog p{font-size:clamp(17px,4.6vw,20px);font-weight:700;line-height:1.7;color:#fff5e0}
-.synCard .synSub{margin:24px auto 0;max-width:440px}
+.synCard .synSub{margin:24px auto 0;max-width:580px}
 .synCard .synSub button{flex:1 1 0;padding-left:6px;padding-right:6px}
 .synCard .synBtn{margin-top:24px}
+.fsView{position:fixed;inset:0;z-index:95;background:#0b1424;opacity:0;transition:opacity .35s}
+.fsView.on{opacity:1}
+.fsView iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#f4f5f7}
+.fsClose{position:fixed;top:max(10px,env(safe-area-inset-top));right:12px;background:rgba(14,27,49,.92);border-color:rgba(247,220,174,.55);color:#fff7ea}
+@media(max-width:480px){.synCard .synSub{display:grid;grid-template-columns:1fr 1fr;gap:8px}.synCard .synSub button{width:100%}}
 .synView{position:fixed;inset:0;z-index:90;background:radial-gradient(ellipse at 50% 0,#2a0c14 0,#120609 55%,#0a0405 100%);opacity:0;transition:opacity .4s}
 .synView.on{opacity:1}
 .synScroll{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
@@ -748,7 +753,7 @@ body.cardsPage .ticket.locked:hover{transform:none;border-color:rgba(224,185,104
       <span class="synEn" lang="en">SPECIAL DRAMA</span>
       <h3>〈간단하게 하자던 네 사람〉</h3>
       <p class="synMeta"><b>오피스 코미디 · 휴먼 · 리얼리티</b><span aria-hidden="true">｜</span><b>12월 29일 특별 단막극</b></p>
-      <div class="synSub"><button type="button" id="synOpen" data-tab="syn" aria-haspopup="dialog">줄거리</button><button type="button" data-tab="intent" aria-haspopup="dialog">기획 의도</button><button type="button" data-tab="chars" aria-haspopup="dialog">인물 소개</button></div>
+      <div class="synSub"><button type="button" id="synOpen" data-tab="syn" aria-haspopup="dialog">줄거리</button><button type="button" data-tab="intent" aria-haspopup="dialog">기획 의도</button><button type="button" data-tab="chars" aria-haspopup="dialog">인물 소개</button><button type="button" id="fsOpen" aria-haspopup="dialog">프로그램 소개</button></div>
     </article>
     <h2 class="railTag creditsTag crewTag" lang="en" hidden>SECTION IV — THE CREW</h2>
     <div class="crew" hidden><!-- 4인 소개 카드: 일단 숨김 (hidden 지우면 다시 보임) -->
@@ -1108,7 +1113,7 @@ body.cardsPage .ticket.locked:hover{transform:none;border-color:rgba(224,185,104
     hero.classList.toggle('wide', view === 'program' || view === 'notice' || view === 'terms' || view === 'credits');
     if (view !== 'program') document.body.classList.remove('siteMode');
     if (view === 'credits') document.body.classList.add('siteMode');
-    if (view !== 'credits') closeSyn();
+    if (view !== 'credits') { closeSyn(); closeFs(); }
     // 당일 첫 화면만 홈페이지·초대장 느낌으로 (당일 전에는 공지한 화면 그대로)
     document.body.classList.toggle('ddayInvite', view === 'invitation' && mode() === 'party');
     if (view === 'notice') renderNotice();
@@ -1319,8 +1324,30 @@ body.cardsPage .ticket.locked:hover{transform:none;border-color:rgba(224,185,104
     if (synFrom && synFrom.focus) synFrom.focus();
   }
   document.querySelectorAll('#viewCredits .synCard [data-tab]').forEach(b => b.addEventListener('click', openSyn));
+  // 프로그램 소개(2026 FINAL SCENE): 별도 페이지를 사이트 안의 전체 화면 창으로 연다 (처음 누를 때 불러옴)
+  const fsView = document.createElement('div');
+  fsView.className = 'fsView'; fsView.id = 'fsView'; fsView.hidden = true;
+  fsView.setAttribute('role', 'dialog'); fsView.setAttribute('aria-modal', 'true'); fsView.setAttribute('aria-label', '프로그램 소개 · 2026 FINAL SCENE');
+  fsView.innerHTML = '<button class="theaterClose fsClose" type="button" id="fsClose" aria-label="프로그램 소개 닫기">×</button><iframe id="fsFrame" title="프로그램 소개 · 2026 FINAL SCENE"></iframe>';
+  document.body.append(fsView);
+  let fsFrom = null;
+  const openFs = () => {
+    fsFrom = document.activeElement;
+    const f = document.getElementById('fsFrame');
+    if (!f.getAttribute('src')) f.setAttribute('src', 'final-scene-2026.html');
+    fsView.hidden = false; document.body.classList.add('theaterOpen');
+    requestAnimationFrame(() => { fsView.classList.add('on'); document.getElementById('fsClose').focus(); });
+  };
+  function closeFs() {
+    if (fsView.hidden) return;
+    fsView.classList.remove('on'); fsView.hidden = true; document.body.classList.remove('theaterOpen');
+    if (fsFrom && fsFrom.focus) fsFrom.focus();
+  }
+  document.getElementById('fsOpen').addEventListener('click', openFs);
+  document.getElementById('fsClose').addEventListener('click', closeFs);
+  window.addEventListener('message', e => { if (e.data === 'gg26-close') closeFs(); });
   document.getElementById('synClose').addEventListener('click', closeSyn);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSyn(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeSyn(); closeFs(); } });
   const renderNotice = () => {
     const left = daysLeft();
     document.getElementById('noticeDday').textContent = left > 0 ? 'D-' + left : 'D-DAY';
