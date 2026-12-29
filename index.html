@@ -1310,7 +1310,7 @@ body.cardsPage .ticket.locked:hover{transform:none;border-color:rgba(224,185,104
   fsView.innerHTML = '<button class="theaterClose fsClose" type="button" id="fsClose" aria-label="프로그램 소개 닫기">×</button><iframe id="fsFrame" title="프로그램 소개 · 2026 FINAL SCENE"></iframe>';
   document.body.append(fsView);
   let fsFrom = null;
-  const FS_VER = '20261229c'; // 프로그램 소개 페이지를 고칠 때마다 바꾸면, 휴대폰에 남은 예전 화면 대신 새 화면을 불러온다
+  const FS_VER = '20261229d'; // 프로그램 소개 페이지를 고칠 때마다 바꾸면, 휴대폰에 남은 예전 화면 대신 새 화면을 불러온다
   const openFs = () => {
     fsFrom = document.activeElement;
     const f = document.getElementById('fsFrame');
