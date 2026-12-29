@@ -137,7 +137,10 @@ body.siteMode .hero.wide{padding-top:calc(56px + clamp(22px,5vw,48px))}
 .siteNav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px;margin:0;padding:0 clamp(16px,3vw,34px);
   border-bottom:1px solid rgba(224,185,104,.45);background:rgba(10,9,12,.84);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .siteNav[hidden]{display:none}
-.siteBrand{color:var(--ink);text-decoration:none;font-size:16px;font-weight:300;letter-spacing:.18em;white-space:nowrap}
+.siteBrand{display:flex;align-items:center;gap:14px;color:var(--gold);text-decoration:none;font-size:12px;font-weight:500;letter-spacing:.18em;white-space:nowrap}
+.siteBrand img{display:block;height:26px;width:auto}
+.siteBrand span{padding-left:14px;border-left:1px solid var(--line);line-height:1.2}
+@media(max-width:1000px){.siteBrand span{display:none}}
 .siteMenu{display:flex;align-items:center}
 .siteMenu a{position:relative;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;color:var(--gold);font-size:12.5px;font-weight:500;letter-spacing:.12em;text-decoration:none;white-space:nowrap;opacity:.82;transition:opacity .2s,background .2s}
 .siteMenu a+a::before{content:"";position:absolute;left:-1.5px;top:50%;width:3px;height:3px;margin-top:-1.5px;border-radius:50%;background:var(--gold);opacity:.7}
@@ -870,7 +873,7 @@ body.cardsPage .ticket.locked:hover{transform:none;border-color:rgba(224,185,104
   </section>
   <section class="program" id="viewProgram" aria-labelledby="progTitle" hidden>
     <header class="siteNav" id="siteNav" hidden>
-      <a class="siteBrand" href="#invitation" lang="en">2026 YEAR-END PARTY</a>
+      <a class="siteBrand" href="#invitation" aria-label="글앤그림 2026 YEAR-END PARTY 홈"><img src="gg-logo.png" alt="" width="270" height="67"><span lang="en">2026 YEAR-END PARTY</span></a>
       <nav class="siteMenu" aria-label="당일 메뉴" lang="en">
         <a href="#invitation" data-nav="home">HOME</a>
         <a href="#timetable" data-nav="program">SCHEDULE</a>
